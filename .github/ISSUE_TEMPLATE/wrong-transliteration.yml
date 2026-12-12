@@ -1,0 +1,23 @@
+name: Wrong transliteration
+description: Report an incorrect Roman Nepali conversion
+title: "[Transliteration] "
+labels: ["bug", "linguistics"]
+body:
+  - type: input
+    id: input
+    attributes:
+      label: Roman Nepali input
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: Expected Devanagari output
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Regional spelling or context
+    validations:
+      required: false
