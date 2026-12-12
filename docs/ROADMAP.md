@@ -9,8 +9,9 @@
 - [x] Native Nepali-speaker review performed (maintainer-attested; see docs/MANUAL_QA_ATTESTATION.md)
 - [x] Real desktop GUI testing performed (maintainer-attested; see docs/MANUAL_QA_ATTESTATION.md)
 - [x] GitHub Pages enabled and deployment workflow successful
-- [ ] Verify live browser demo manually, including mobile layout and console/network errors
-- [ ] Resolve or explicitly scope context-sensitive postposition handling for ma
+- [x] Context-sensitive `ma` behavior explicitly scoped to dictionary-backed locative fusion; unknown hosts remain unresolved and tested conservatively
+- [x] Automated Chromium smoke test added after each Pages deployment (first run pending)
+- [ ] Verify deployed browser demo in a real browser, including mobile layout and console/network errors; automated smoke now covers core behavior
 - [ ] Re-check and publish the v0.1.0 preview release
 - [ ] Confirm PyPI trusted publishing configuration and maintainer approval
 - [ ] Run full validation on the exact stable release candidate
