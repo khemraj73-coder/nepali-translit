@@ -18,9 +18,12 @@ Last updated: 2026-12-12
 - Extracted browser known-locative phrase detection into the pure helper `findKnownLocativePhrase` in `web/translit.js`.
 - Updated `web/app.js` to render known dictionary-backed `host + ma` pairs as one output unit through that helper.
 - Added Node.js tests for known `gharma`, multi-space handling, unknown hosts, sentence-initial `ma`, and invalid separators.
-- The browser still does not claim full grammatical understanding; unknown host combinations remain separate.
-- CI run 49014764405 and Pages run 49014764407 were triggered by the latest commits; at the time of this update, CI was queued and Pages was in progress. Do not treat either as passed until checked.
-- Prior baseline CI run 49014414221 passed Python 3.10–3.13, pytest, Ruff, wheel build/install, installed-wheel smoke test and Node.js tests. This prior run does not validate the new commits.
+- Scoped the `ma` behavior explicitly: known dictionary-backed locatives fuse; unknown hosts remain separate; this is not a full grammar rule.
+- Added `scripts/browser-smoke.mjs` using Playwright and extended the Pages workflow to run Chromium against the deployed site after every deployment. It checks HTTP 200, phrase conversion, suggestions, mobile overflow, desktop columns, console errors and failed asset requests.
+- The browser smoke workflow has been committed but its first run is pending; do not report it as passed yet.
+- CI run 49014764405 passed Python 3.10–3.13, Ruff, package build/install, installed-wheel smoke test and Node.js tests.
+- Pages deployment run 49014764407 passed before the new Chromium smoke step was added.
+- A new CI/Pages run is triggered by the current workflow and documentation commits; verify its final result before claiming validation.
 
 ## Manual validation
 The maintainer confirmed native Nepali-speaker review and real-desktop GUI testing on 2026-12-12. Do not ask for these activities to be repeated. Case-by-case variants and environment metadata remain unrecorded.
@@ -40,7 +43,8 @@ The maintainer confirmed native Nepali-speaker review and real-desktop GUI testi
 - Python and browser JavaScript share the same dictionary and orthography rules.
 
 ## Remaining release gates
-1. Expand native-speaker verified phrase corpus without inventing per-case approvals.
-2. Verify deployed Pages site in a real browser, including mobile layout and console/network errors.
-3. Confirm preview release and PyPI trusted publishing.
-4. Run full release-candidate checks on the exact v1.0 commit.
+1. Confirm latest CI and the new post-deploy Chromium browser smoke workflow pass.
+2. Verify deployed browser demo visually; automated smoke is now added for repeatable core checks.
+3. Expand native-speaker verified phrase corpus without inventing per-case approvals.
+4. Re-check the v0.1.0 tag and GitHub prerelease state; confirm PyPI trusted publishing and credentials.
+5. Run full release-candidate checks on the exact v1.0 commit.
