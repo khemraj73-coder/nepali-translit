@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Khemraj Bhattarai
 import { findKnownLocativePhrase, translit } from "./translit.js";
+import { clearUserDictionary, loadUserDictionary, saveUserDictionary } from "./user-dictionary.js";
 
 const [mapping, dictionary, orthographyCorrections] = await Promise.all([
   fetch("../data/mapping.json").then((r) => { if (!r.ok) throw new Error("Could not load mapping data"); return r.json(); }),
@@ -14,7 +15,10 @@ const suggestions = document.querySelector("#suggestions");
 const choices = document.querySelector("#choices");
 const status = document.querySelector("#status");
 const wordCount = document.querySelector("#word-count");
-const overrides = new Map();
+const storage = (() => {
+  try { return window.localStorage; } catch { return null; }
+})();
+const overrides = loadUserDictionary(storage);
 const englishWords = new Set("a an and are as at be by can class do for from good have hello how i in is it meeting my of on or photo please project school so the this to today tomorrow we what with you your".split(" "));
 const specialChoices = { pani: ["पानी", "पनि", "pani"] };
 
@@ -42,7 +46,11 @@ function showChoices(span, key, current, alternatives = []) {
     button.addEventListener("click", () => {
       if (candidate === key) overrides.delete(key);
       else overrides.set(key, candidate);
+      const saved = saveUserDictionary(storage, overrides);
       render();
+      status.textContent = saved
+        ? "तपाईंको शब्द छनोट यही उपकरणमा सुरक्षित भयो"
+        : "यो ब्राउजरमा सुरक्षित गर्न सकिएन";
     });
     choices.append(button);
   }
@@ -61,7 +69,6 @@ function render() {
     }
     words += 1;
     const locative = findKnownLocativePhrase(parts, i, dictionary);
-
     const span = document.createElement("span");
     span.className = "word";
     if (locative) {
@@ -84,18 +91,22 @@ function render() {
   wordCount.textContent = words + " शब्द";
   status.textContent = source.value ? "रूपान्तरण पूरा भयो" : "तयार";
 }
-source.addEventListener("input", () => { overrides.clear(); render(); });
+source.addEventListener("input", render);
 mode.addEventListener("change", render);
 document.querySelector("#example").addEventListener("click", () => {
   source.value = "ma ghar ma baschu\nTapaiko ghar ramro xa\npani";
-  overrides.clear();
   render();
 });
 document.querySelector("#clear").addEventListener("click", () => {
   source.value = "";
-  overrides.clear();
   render();
   source.focus();
+});
+document.querySelector("#reset-dictionary").addEventListener("click", () => {
+  overrides.clear();
+  clearUserDictionary(storage);
+  render();
+  status.textContent = "व्यक्तिगत शब्द छनोट हटाइयो";
 });
 document.querySelector("#copy").addEventListener("click", async () => {
   try {
