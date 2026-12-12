@@ -41,7 +41,7 @@ export function translit(text, mode, mapping, dictionary, userDict = {}) {
   return String(text).replace(pattern, (token) => {
     if (mapping.special[token]) return mapping.special[token];
     if (token.startsWith("{") || /^(https?:\/\/|www\.)/.test(token)) return token;
-    if (/^\\d/.test(token)) return token;
+    if (/^\d/.test(token)) return token;
     if (!/[A-Za-z]/.test(token[0])) return Array.from(token, (char) => mapping.special[char] ?? char).join("");
     const key = token.toLowerCase();
     return userDict[key] ?? dictionary[key] ?? word(token);
