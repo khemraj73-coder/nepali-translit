@@ -6,6 +6,8 @@
 - [x] pytest, Ruff, package build, wheel installation, installed-wheel smoke test and Node.js tests passed in all matrix jobs.
 - [x] GitHub Pages deployment passed on the same commit: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49010264803
 - [x] Pages configure, artifact upload and deploy-pages steps completed successfully.
+- [ ] Latest browser phrase-scanner change: CI run 49014764405 pending at documentation update time; verify before marking complete.
+- [ ] Latest browser phrase-scanner change: Pages run 49014764407 pending at documentation update time; verify before marking complete.
 
 ## Manual validation — maintainer-attested
 - [x] Native Nepali-speaker review performed (maintainer confirmation, 2026-12-12).
@@ -34,8 +36,9 @@
 - [ ] Verify public release/package artifacts after publication.
 
 ## Current evidence and blockers
-- Latest CI passed on 1f1a8753a5d804ef3e5900e8c8728dad90210f31: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49010264787.
+- Latest fully verified baseline CI passed on 1f1a8753a5d804ef3e5900e8c8728dad90210f31: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49010264787.
 - Pages deployment passed on the same commit: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49010264803.
+- The latest phrase-scanner changes are covered by CI run 49014764405; that run must finish before their validation can be claimed.
 - The live site is configured at https://khemraj73-coder.github.io/nepali-translit/. Automated deployment is verified; browser-level rendering has not yet been verified.
 - The Releases API audit returned no published GitHub release, and the `v0.1.0` tag lookup previously returned 404.
 - PyPI publication has not been performed; trusted publishing/credentials need confirmation.
