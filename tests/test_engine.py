@@ -2,7 +2,7 @@
 # Copyright (c) 2026 Khemraj Bhattarai
 import pytest
 from nepali_translit import translit
-@pytest.mark.parametrize(("source","expected"),[("ma","म"),("ghar","घर"),("timi","तिमी"),("nepal","नेपाल"),("ramro","राम्रो"),("kaathmaadau","काठमाडौं"),("ma ghar jaanchu","म घर जान्छु"),("namaste","नमस्ते")])
+@pytest.mark.parametrize(("source","expected"),[("ma","म"),("ghar","घर"),("timi","तिमी"),("nepal","नेपाल"),("ramro","राम्रो"),("kaathmaadau","काठमाडौं"),("ma ghar jaanchu","म घर जान्छु"),("namaste","नमस्ते"),("Tapaiko","तपाईंको"),("hajurko","हजुरको"),("sampurna","सम्पूर्ण"),("sampoorna","सम्पूर्ण"),("xa","छ"),("Tapaiko ghar ramro xa","तपाईंको घर राम्रो छ")])
 def test_seed_cases(source,expected): assert translit(source)==expected
 def test_user_dictionary_precedence(): assert translit("namaste",user_dict={"namaste":"नमस्कार"})=="नमस्कार"
 def test_strict_and_lenient_modes_differ():
