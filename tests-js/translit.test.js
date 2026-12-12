@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { correctOrthography, translit } from "../web/translit.js";
+import { correctOrthography, findKnownLocativePhrase, translit } from "../web/translit.js";
 const mapping = JSON.parse(await readFile(new URL("../data/mapping.json", import.meta.url), "utf8"));
 const dictionary = JSON.parse(await readFile(new URL("../data/dictionary.json", import.meta.url), "utf8"));
 const corrections = JSON.parse(await readFile(new URL("../data/orthography_corrections.json", import.meta.url), "utf8"));
@@ -50,4 +50,15 @@ test("user dictionary overrides built-in dictionary and spelling layer", () => {
 test("applies exact orthography corrections only to complete Devanagari words", () => {
   assert.equal(correctOrthography("महत्व र सामाग्री", corrections), "महत्त्व र सामग्री");
   assert.equal(correctOrthography("महत्वपूर्ण", corrections), "महत्वपूर्ण");
+});
+
+test("browser phrase scanner fuses only known locative dictionary entries", () => {
+  const parts = ["ghar", "  ", "ma", "\n", "mero", " ", "ghar", " ", "ma", " ", "unknownhost", " ", "ma"];
+  assert.deepEqual(findKnownLocativePhrase(parts, 0, dictionary), {
+    key: "gharma", phrase: "ghar  ma", whitespace: "  ", postposition: "ma", nextIndex: 2,
+  });
+  assert.equal(findKnownLocativePhrase(parts, 4, dictionary), null);
+  assert.equal(findKnownLocativePhrase(parts, 10, dictionary), null);
+  assert.equal(findKnownLocativePhrase(["ra", " ", "ma"], 0, dictionary), null);
+  assert.equal(findKnownLocativePhrase(["ghar", "-", "ma"], 0, dictionary), null);
 });
