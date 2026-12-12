@@ -23,15 +23,17 @@ Last updated: 2026-12-12
 The maintainer confirmed on 2026-12-12 that native Nepali-speaker review and real-desktop GUI testing have already been completed. Both activities are recorded as complete in docs/MANUAL_QA_ATTESTATION.md. Do not ask for these tests to be repeated merely to fill in missing metadata. Reviewer identity, detailed case-by-case variants, desktop OS and dependency versions have not been supplied and are not invented.
 
 ## Latest automated validation
-Main commit: 02ea0eacf44950d4a5873ce87cd95555ba37fcba.
-- CI run 49009876789 completed successfully.
+Main commit: 1f1a8753a5d804ef3e5900e8c8728dad90210f31.
+- CI run 49010264787 completed successfully.
 - All four Python matrix jobs (3.10–3.13) passed.
 - pytest, Ruff, package build, wheel install, installed-wheel smoke test and Node.js tests passed in all matrix jobs.
-- Pages run 49009876724 failed at actions/configure-pages@v5 before artifact creation/deployment. Repository metadata reports has_pages=false.
+- Pages deployment run 49010264803 completed successfully after the maintainer enabled GitHub Pages with GitHub Actions as the source. Configure Pages, site artifact upload and deploy-pages steps all passed.
+- Public URL: https://khemraj73-coder.github.io/nepali-translit/
+- Live browser verification is still pending; the available browser inspection returned an access error, which is not evidence that the deployed site is broken. Verify the site manually in a browser, including mobile layout and console/network errors.
 
 ## Remaining Phase 7 gates
 1. Record a defensible decision for the context-sensitive token `ma`; do not globally map it to `मा` because that breaks the pronoun `म`.
-2. Enable GitHub Pages in repository settings, deploy successfully and verify the live browser demo.
+2. Verify the deployed Pages site in a real browser, including mobile layout and console/network errors.
 3. Re-check the v0.1.0 tag/release and publish the preview through the configured workflow if appropriate.
 4. Confirm PyPI trusted publishing/credentials without placing secrets in Git.
 5. Run the full release-candidate checks on the exact v1.0 commit and verify the published artifacts.
