@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- Added an explicit Phase 7 stable-release validation prompt and evidence-based release gates.
+- Updated progress, roadmap, decisions and release checklist to distinguish green automated CI from still-pending human, desktop, browser and publication checks.
+- Recorded the latest successful CI run and the latest failed GitHub Pages configuration run without claiming stable-release readiness.
+
 ## 0.1.0 — 2026-12-12 (preview)
 - Added Python 3.10+ transliteration API, JSON mappings and lexical dictionary.
 - Added user dictionary overrides, strict/lenient modes and CLI.

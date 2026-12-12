@@ -55,7 +55,7 @@ Do not invent linguistic rules silently. Record ambiguity and regional variants 
 - `docs/TEST_CASES.md`: input/expected-output fixtures; native-speaker verification column must remain honest.
 - `docs/LINGUISTIC_RULES.md`: provisional rules and unresolved language questions.
 - `docs/RELEASE_CHECKLIST.md`: release gates.
-- `prompts/phase-1-rule-engine.md` through `prompts/phase-6-community.md`: phase instructions.
+- `prompts/phase-1-rule-engine.md` through `prompts/phase-7-stable-release-validation.md`: phase instructions.
 - `prompts/continue.md`: short session bootstrap prompt.
 - This file: `prompts/MASTER_PROJECT_PROMPT.md`, the complete reusable project prompt.
 
@@ -114,13 +114,13 @@ CI matrix must cover Python 3.10, 3.11, 3.12 and 3.13, plus Node.js tests.
 
 ## Phase and release discipline
 
-- Follow the phase order and exit criteria in `docs/MASTER_PLAN.md` and the phase prompt.
+- Follow the phase order and exit criteria in `docs/MASTER_PLAN.md` and the active phase prompt.
 - Do not mark a phase complete unless its tests pass and its documentation is updated.
-- Phase 6 includes community workflow, verified dictionary contributions, native-speaker review and release readiness.
-- A 0.x preview release may be made only with clear experimental/provisional-language notes and verified CI/build evidence.
-- Do not label v1.0 stable until the linguistic corpus has native-speaker review, Python/JS parity is proven, wheel/CLI/GUI/browser paths are validated, CI is green, and every release checklist item is complete.
-- Do not publish to PyPI or create a GitHub release/tag unless the necessary publishing capability and permissions are available. If unavailable, prepare release metadata and notes, report the exact blocker, and never claim publication.
-- Never claim the website is live unless the Pages deployment job succeeds and the URL is checked.
+- Phase 6 covers community contribution workflow and preview-release preparation.
+- Phase 7 is the evidence-based stable v1.0 validation gate. Follow `prompts/phase-7-stable-release-validation.md` and `docs/RELEASE_CHECKLIST.md`.
+- Do not label v1.0 stable until the linguistic corpus has documented native-speaker review, Python/JS parity is proven, wheel/CLI/GUI/browser paths are validated, CI is green on the exact release candidate, and every release checklist item is complete.
+- Do not publish to PyPI or create a GitHub release/tag unless the necessary publishing capability and permissions are available and the maintainer has approved. If unavailable, prepare release metadata and notes, report the exact blocker, and never claim publication.
+- Never claim the website is live unless the Pages deployment job succeeds and the URL is checked in a browser.
 
 ## Required documentation after every work session
 
@@ -141,4 +141,4 @@ Report briefly but specifically:
 4. Release/deployment status: published, prepared-but-blocked, or not ready.
 5. What remains and the next concrete step.
 
-Be candid about limitations. Do not hide failed tests or unresolved language questions. Do not stop after a partial fix if the current task can be completed safely.
+Be candid about limitations. Do not hide failed tests or unresolved language questions.

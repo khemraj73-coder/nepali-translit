@@ -13,15 +13,19 @@ Machine translation, grammar correction, speech recognition, cloud dependencies,
 Protected-span scanner -> user dictionary -> built-in dictionary -> longest-match rules. Shared JSON data powers Python and JavaScript.
 
 ## Phases
-1. Rule engine and tests. 2. Dictionary and modes. 3. CLI and packaging. 4. Optional GUI. 5. JavaScript and web demo. 6. Community review and v1.0.
+1. Rule engine and tests.
+2. Dictionary and modes.
+3. CLI and packaging.
+4. Optional GUI.
+5. JavaScript and web demo.
+6. Community review workflow and preview-release preparation.
+7. Stable v1.0 release validation and evidence-backed publication.
 
 ## Exit criteria
-All tests and CI pass, package builds, Python/JS parity verified, native-speaker review completed, release notes and contribution guide ready.
+All tests and CI pass on the release candidate, package builds and installed-wheel resource loading work, Python/JavaScript parity is verified, the linguistic corpus and dictionary receive documented native-speaker review, GUI interaction is tested on a real desktop, GitHub Pages deployment and browser behavior are verified, and every release checklist item is complete. Publication requires maintainer approval and working permissions/credentials.
 
 ## Risks
-Roman Nepali has no universal spelling standard. Schwa deletion, vowel length and aspirated consonants are ambiguous.
-
+Roman Nepali has no universal spelling standard. Schwa deletion, vowel length, aspirated consonants and context-sensitive postpositions are ambiguous. Human review and external configuration cannot be replaced by automated CI.
 
 ## Reusable master prompt
-
-The complete, copy-ready project continuation prompt is maintained at [`prompts/MASTER_PROJECT_PROMPT.md`](../prompts/MASTER_PROJECT_PROMPT.md). Start every new AI coding session with that file and then follow [`prompts/continue.md`](../prompts/continue.md).
+The complete, copy-ready project continuation prompt is maintained at [prompts/MASTER_PROJECT_PROMPT.md](../prompts/MASTER_PROJECT_PROMPT.md). Start every new AI coding session with that file and then follow [prompts/continue.md](../prompts/continue.md).

@@ -1,20 +1,38 @@
 # Release checklist
 
-## Verified in GitHub Actions (commit ddbabe61)
-- [x] Python tests pass on Python 3.10, 3.11, 3.12 and 3.13 (18 tests per version).
-- [x] Ruff reports no issues.
-- [x] Wheel and source distribution build successfully.
-- [x] Built wheel installs and bundled mapping/dictionary data loads correctly.
-- [x] JavaScript tests pass (15 tests per matrix job), including protected spans, punctuation, numeric values and mode validation.
-- [x] README, changelog, citation and version metadata agree on 0.1.0.
+## Verified automated checks
+
+### Latest documentation-audit commit
+- [x] GitHub Actions CI passed on commit b13782b360c5eb45c74fd127840281a627d65690: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49008225105
+- [x] All four Python matrix jobs (3.10, 3.11, 3.12, 3.13) completed successfully.
+- [ ] Do not treat the above as evidence for human review, GUI interaction, browser testing, or release publication.
+
+### Detailed earlier baseline (commit ddbabe61f187351bc5c02e61e8ea4b9e7c14fc74)
+- [x] Python tests passed on Python 3.10, 3.11, 3.12 and 3.13 (18 tests per version).
+- [x] Ruff reported no issues.
+- [x] Wheel and source distribution built successfully.
+- [x] Built wheel installed and bundled mapping/dictionary data loaded correctly.
+- [x] JavaScript tests passed (15 tests per matrix job), including protected spans, punctuation, numeric values and mode validation.
+- [x] README, changelog, citation and version metadata agreed on 0.1.0.
 - [x] Preview release notes prepared at docs/releases/v0.1.0.md.
 
-## Still open before stable v1.0
-- [ ] Native Nepali speakers review the test corpus and dictionary.
-- [ ] GUI interaction verified on a real desktop environment.
-- [ ] GitHub Pages demo deployed and browser-tested.
-- [ ] Confirm public PyPI release workflow and publishing credentials.
-- [ ] Create the GitHub v0.1.0 preview tag/release; this requires a GitHub release/tag action not available through the current connection.
+## Mandatory open gates before stable v1.0
+- [ ] Native Nepali speaker review of every test corpus case and shipped dictionary entry; record reviewer, date, scope and accepted variants.
+- [ ] Written decision for context-sensitive ma behavior; implement and add Python/JavaScript parity tests, or document a reviewed limitation if no reliable rule is agreed.
+- [ ] Optional GUI launched and interactively tested on a real desktop; record OS, Python/dependency versions and results.
+- [ ] GitHub Pages enabled/configured; successful deployment on the release candidate commit.
+- [ ] Deployed browser demo manually tested for conversion, assets, console/network errors and mobile layout.
+- [ ] Re-check v0.1.0 tag and GitHub prerelease; create/publish only after maintainer review and approval.
+- [ ] Confirm PyPI workflow and trusted publishing configuration without storing credentials in the repository.
+- [ ] Explicit maintainer approval for stable release and package publication.
+- [ ] Full test/build/CI validation on the exact stable release candidate.
+- [ ] Public GitHub release and package artifacts verified after publication.
+
+## Current blockers / evidence
+- Latest CI is green on b13782b360c5eb45c74fd127840281a627d65690: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49008225105.
+- Latest Pages workflow failed at `actions/configure-pages@v5`: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49008225201. Repository Pages configuration/permissions need maintainer/admin action.
+- Linguistic review and interactive GUI/browser tests require real people/environments; no completion is claimed.
+- Preview tag/release and PyPI state must be re-checked live before any publication action.
 
 ## Release policy
-A 0.x preview may be published with explicit provisional-language and testing limitations. Do not label v1.0 stable until all open checks above are complete.
+A 0.x preview may be published with explicit provisional-language and testing limitations. Do not label v1.0 stable until every mandatory item above is complete and supported by evidence. Never commit publishing tokens or claim publication without verifying the public artifacts.

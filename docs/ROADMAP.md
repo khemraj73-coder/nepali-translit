@@ -6,8 +6,13 @@
 - [x] Optional CustomTkinter GUI implementation
 - [x] JavaScript engine and cross-runtime regression tests
 - [x] Community contribution workflow and 0.1.0 preview preparation
-- [ ] Publish the v0.1.0 GitHub preview release by creating its tag
+- [ ] Publish the v0.1.0 GitHub preview release by creating its tag (re-check live state first)
 - [ ] Activate and verify GitHub Pages deployment
-- [ ] Native-speaker review of linguistic test corpus
-- [ ] Verify GUI interaction on a desktop environment
+- [ ] Native-speaker review of the complete linguistic test corpus and dictionary
+- [ ] Decide and test context-sensitive postposition handling for ma
+- [ ] Verify GUI interaction on a real desktop environment
+- [ ] Confirm PyPI trusted publishing configuration and maintainer approval
+- [ ] Run full validation on the exact stable release candidate
 - [ ] Publish stable v1.0 only after every release gate is satisfied
+
+Current active phase: Phase 7 — stable v1.0 release validation. See [the Phase 7 prompt](../prompts/phase-7-stable-release-validation.md) and [release checklist](RELEASE_CHECKLIST.md).

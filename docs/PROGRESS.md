@@ -3,11 +3,11 @@
 Last updated: 2026-12-12
 
 ## Current release state
-- Version: 0.1.0 preview.
+- Version: 0.1.0 preview; stable v1.0 is not ready.
 - Preview notes: docs/releases/v0.1.0.md.
 - GitHub release automation is configured for tag v0.1.0 in .github/workflows/release.yml.
-- The tag/release itself is not yet published: the connected GitHub actions do not expose tag or release creation. Use GitHub's Releases page to create tag v0.1.0; the workflow will then publish the preview release.
-- PyPI publication has not been performed.
+- The v0.1.0 tag/release has not been published according to the last recorded repository audit; re-check GitHub tags/releases before any release action.
+- PyPI publication has not been performed; publishing workflow/credentials still require confirmation.
 
 ## Phase status
 - [x] Step 0 — project foundation and governance files
@@ -17,33 +17,32 @@ Last updated: 2026-12-12
 - [x] Phase 4 — optional CustomTkinter GUI implementation
 - [x] Phase 5 — JavaScript engine and cross-runtime regression tests
 - [x] Phase 6 — community issue templates, contribution docs, preview release notes and automation
-- [ ] Stable v1.0 release validation
+- [ ] Phase 7 — stable v1.0 release validation (blocked by human review, desktop/browser verification and publication configuration)
+
+Phase 7 instructions: prompts/phase-7-stable-release-validation.md. The phase is intentionally open; documentation preparation does not equal release validation.
 
 ## Latest linguistic corpus audit
 - Expanded docs/TEST_CASES.md from 9 to 16 provisional basic cases, plus mode-specific cases and a context-sensitive review queue.
 - All expected outputs remain marked as not native-speaker verified.
 - Documented the ma ambiguity: ma ghar jaanchu means म घर जान्छु, while ghar ma is expected as घरमा; the current token-by-token dictionary mapping can produce घर म.
-- No engine behavior was changed in this documentation-only audit. A context-aware fix requires a clearly specified rule and matching Python/JavaScript regression coverage.
+- No engine behavior was changed in the documentation-only audit. A context-aware fix requires a clearly specified rule and matching Python/JavaScript regression coverage.
 
 ## Verified CI
-Commit: ddbabe61f187351bc5c02e61e8ea4b9e7c14fc74
-Workflow: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49007619392
-- Python 3.10, 3.11, 3.12 and 3.13: all jobs passed.
-- pytest: 18 passed per Python version.
-- Ruff: passed.
-- Source distribution and wheel: built successfully.
-- Wheel installation: passed; installed package successfully loaded bundled mapping/dictionary JSON.
-- Node.js: 15 tests passed per matrix job.
-- Additional coverage: punctuation mapping, Unicode anusvara, chandrabindu, decimal/grouped numbers, protected brace text, URLs, emoji, user dictionary precedence, strict/lenient behavior, CLI text/file/about.
-- The above CI evidence predates this documentation-only audit; no new test run is claimed for these documentation edits.
+Latest repository commit at phase start: b13782b360c5eb45c74fd127840281a627d65690.
+- Latest CI run: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49008225105 — completed successfully on the commit above.
+- All four matrix jobs passed: Python 3.10, 3.11, 3.12 and 3.13. This run is a fresh CI confirmation for the documentation audit commit; do not infer additional test counts beyond the workflow evidence.
+- Earlier detailed baseline: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49007619392 on ddbabe61f187351bc5c02e61e8ea4b9e7c14fc74; 18 pytest tests per Python version, Ruff passed, wheel/sdist build and installed-wheel smoke test passed, and 15 JavaScript tests passed.
+- Latest Pages run: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49008225201 — failed at `actions/configure-pages@v5`. Pages configuration/permission must be corrected before deployment can be verified.
+- A green CI run does not satisfy linguistic, GUI, browser, or publication gates.
 
-## Remaining before stable v1.0
-1. Native Nepali speakers review the test corpus and dictionary. Existing expected outputs remain marked unverified.
-2. Specify and implement context-sensitive postposition handling for ma, with Python/JavaScript parity tests.
-3. Test the optional GUI interactively on a desktop.
-4. Enable GitHub Pages in Settings → Pages → Build and deployment → GitHub Actions, then verify the deployed site.
-5. Publish the 0.1.0 preview tag/release through GitHub Releases.
-6. Configure PyPI publishing credentials and publish only when explicitly approved.
+## Phase 7 release gates still open
+1. Native Nepali speaker reviews every corpus case and shipped dictionary entry; record actual approvals and accepted variants.
+2. Decide context-sensitive postposition handling for ma; implement only with a defensible specification and Python/JavaScript parity tests.
+3. Test the optional GUI interactively on a real desktop and record environment/results.
+4. Enable/configure GitHub Pages, obtain a successful deployment, and verify the site in a real browser.
+5. Re-check and publish the v0.1.0 preview tag/release if still absent and approved by the maintainer.
+6. Confirm PyPI publishing workflow and trusted-publishing credentials; publish only with explicit approval.
+7. Run full release-candidate validation on the exact commit intended for v1.0, then publish and verify stable artifacts.
 
 ## Community
 - Wrong-transliteration issue template and PR template exist.
