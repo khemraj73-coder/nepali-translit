@@ -1,6 +1,6 @@
 # Release checklist
 
-## Verified in GitHub Actions (commit 9b9ee0aa)
+## Verified in GitHub Actions (commit ddbabe61)
 - [x] Python tests pass on Python 3.10, 3.11, 3.12 and 3.13 (18 tests per version).
 - [x] Ruff reports no issues.
 - [x] Wheel and source distribution build successfully.
