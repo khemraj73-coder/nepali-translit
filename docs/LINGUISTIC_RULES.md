@@ -11,6 +11,21 @@
 
 These are implementation rules, not a claim that every Roman Nepali writer follows the same convention.
 
+## Imported everyday spelling dictionary
+
+The active `data/dictionary.json` includes the first preferred spelling for
+1,652 Roman keys from NepType's project-authored common spelling preferences.
+The upstream project code and authored vocabulary are MIT-licensed; this
+repository preserves the required attribution and license in
+`data/NEPTYPE_ATTRIBUTION.md` and `data/NEPTYPE-MIT-LICENSE.txt`.
+Third-party corpus/index data from NepType is not imported.
+
+The import is a first-choice lexical layer, not a claim that all entries are
+formal, contextually correct, or universally preferred. Existing local entries
+win; local corrections include `hajurko` → `हजुरको` and
+`sampurna` / `sampoorna` → `सम्पूर्ण`. Python and browser JavaScript use
+the same JSON dictionary, so both runtimes receive the same lexical fixes.
+
 ## Confirmed implementation limitation: context-sensitive ma
 
 The dictionary currently maps the standalone token ma to म. This is appropriate in a sentence such as ma ghar jaanchu (म घर जान्छु), but the same Roman token can represent the locative postposition मा, as in ghar ma (घरमा).
