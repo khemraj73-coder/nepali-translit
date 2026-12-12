@@ -14,6 +14,11 @@ def test_nasalization_markers():
     assert translit("ma~") == "मँ"
     assert translit("maH") == "मः"
 
+def test_punctuation_and_unicode_nasal_markers():
+    assert translit("namaste.") == "नमस्ते।"
+    assert translit("maṃ") == "मं"
+    assert translit("2026.12") == "2026.12"
+
 def test_preserves_protected_content():
     output=translit("hello {World} https://example.com 2026 😊")
     for part in ("{World}","https://example.com","2026","😊"): assert part in output
