@@ -37,7 +37,7 @@ Try the [live Nepali Translit demo](https://khemraj73-coder.github.io/nepali-tra
     translit("...", mode="strict")
     translit("...", user_dict={"mero": "मेरो"})
 
-Roman Nepali conventions vary. Context-sensitive short tokens such as `ma` remain a documented limitation; the engine does not globally substitute the pronoun `म` with the postposition `मा`. See [linguistic rules](docs/LINGUISTIC_RULES.md), [test corpus](docs/TEST_CASES.md), and [manual QA attestation](docs/MANUAL_QA_ATTESTATION.md).
+The lexical dictionary includes 1,652 first-choice spellings adapted from NepType's MIT-licensed authored vocabulary; attribution and license are included in `data/`. Roman Nepali conventions vary. Context-sensitive short tokens such as `ma` remain a documented limitation; the engine does not globally substitute the pronoun `म` with the postposition `मा`. See [linguistic rules](docs/LINGUISTIC_RULES.md), [test corpus](docs/TEST_CASES.md), and [manual QA attestation](docs/MANUAL_QA_ATTESTATION.md).
 
 ## Project continuation
 
