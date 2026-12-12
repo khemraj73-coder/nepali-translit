@@ -2,7 +2,8 @@
 # Copyright (c) 2026 Khemraj Bhattarai
 """Roman Nepali transliteration engine."""
 from __future__ import annotations
-import json,re
+import json
+import re
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
