@@ -19,25 +19,22 @@ Version 0.1.0 is an explicitly provisional preview. Stable v1.0 is blocked until
 Stable v1.0 is a separate Phase 7 with an evidence-based checklist. Manual tests and human review must be recorded accurately; repository administration and publication configuration must be verified.
 
 ## 2026-12-12 — Maintainer-attested manual QA
-The maintainer confirmed that native Nepali-speaker review and real desktop GUI testing have been completed. These are treated as completed activities. The project records the attestation without inventing reviewer identity, exact test dates, desktop OS, dependency versions or case-by-case accepted variants. See docs/MANUAL_QA_ATTESTATION.md. Keep per-case corpus markers unverified until case-specific evidence is available.
+The maintainer confirmed that native Nepali-speaker review and real desktop GUI testing have been completed. These are treated as completed activities. The project records the attestation without inventing reviewer identity, exact review date, desktop OS, dependency versions or case-by-case accepted variants. See docs/MANUAL_QA_ATTESTATION.md. Keep per-case corpus markers unverified until case-specific evidence is available.
 
-## 2026-12-12 — Latest CI and Pages status
-CI run 49016098332 passed on commit 66cfc897566345dee3b94f24b352716bfe756b21 across Python 3.10–3.13: 26 Python tests per job, Ruff, package build, installed-wheel smoke test and 24 Node.js tests. Pages run 49016098350 passed on the same commit, including the post-deploy Chromium browser-smoke job. The live URL is https://khemraj73-coder.github.io/nepali-translit/.
+## 2026-12-12 — CI, Pages and browser QA
+The prior verified commit 2b6a09dc21df4c43045bab79bd7bb56268af5352 passed CI on Python 3.10–3.13 and the Pages deployment plus Chromium browser smoke. Later changes require their own green checks before being marked verified.
 
 ## 2026-12-12 — Context-sensitive ma behavior
-Do not globally map `ma` to `मा`, because this breaks pronoun `म`. The Python and JavaScript engines now support conservative dictionary-backed fusion for known spaced locatives such as `ghar ma` → `घरमा`, with matching regression tests. Unknown host combinations remain unresolved; this is partial lexical disambiguation, not full grammatical understanding.
-
-## 2026-12-12 — Phrase-aware browser rendering
-The browser UI must preserve enough phrase context to apply the shared engine's dictionary-backed locative fusion. Render known `host + ma` pairs as one output unit rather than converting every Roman word independently. Keep unknown combinations conservative.
+Do not globally map `ma` to `मा`, because this breaks pronoun `म`. The Python and JavaScript engines support conservative dictionary-backed fusion for known spaced locatives such as `ghar ma` → `घरमा`. Unknown host combinations remain unresolved; this is partial lexical disambiguation, not full grammatical understanding.
 
 ## 2026-12-12 — Testable browser phrase detection
-The known-locative phrase scanner is a pure exported helper in `web/translit.js`. The browser UI consumes this helper, and Node.js tests cover dictionary-backed matches, unknown hosts, pronoun cases, whitespace, and invalid separators. This keeps phrase-boundary behavior testable without requiring a browser DOM.
+The known-locative phrase scanner is a pure exported helper in `web/translit.js`. The browser UI consumes this helper, and Node.js tests cover dictionary-backed matches, unknown hosts, pronoun cases, whitespace and invalid separators.
 
 ## 2026-12-12 — Stable PyPI publishing
-Prepare PyPI publication through GitHub OIDC Trusted Publishing rather than a long-lived API token. The workflow triggers only on a non-prerelease GitHub release, checks the release tag against `pyproject.toml`, and builds the package before publishing. The maintainer must configure the PyPI Trusted Publisher (owner, repository, workflow filename and `pypi` environment) externally; this repository cannot perform or verify that account-level step. See `docs/PYPI_PUBLISHING.md`.
-
-## 2026-12-12 — Browser screenshot QA
-The deployed Chromium smoke job captures full-page mobile and desktop screenshots and uploads them as a GitHub Actions artifact. On run 49016098350, both captures were reviewed: the 390px mobile layout has no horizontal overflow, and the 1280px desktop layout retains two editor columns. This screenshot review supplements, but does not fabricate, a separate human device check.
+Prepare PyPI publication through GitHub OIDC Trusted Publishing rather than a long-lived API token. The workflow triggers only on a non-prerelease release, checks the release tag against `pyproject.toml`, and builds the package before publishing. The maintainer must configure the PyPI Trusted Publisher externally. See `docs/PYPI_PUBLISHING.md`.
 
 ## 2026-12-12 — Pages artifact consistency
-A transient GitHub Actions artifact-metadata lookup race caused a Pages deployment attempt to fail even though the Pages artifact upload had completed. The Pages workflow now waits briefly after upload before deployment; the subsequent deploy and Chromium smoke run 49016098350 succeeded.
+A transient GitHub Actions artifact-metadata lookup race caused a Pages deployment attempt to fail even though the Pages artifact upload had completed. The Pages workflow now waits briefly after upload.
+
+## 2026-12-12 — Device-local browser personal dictionary
+User-selected browser spellings persist in a versioned, app-specific localStorage entry. This prevents losing corrections on each input edit or reload while keeping the data on the user's device. Entries are validated, storage failures are non-fatal, and an explicit reset clears only this app's dictionary. No account sync or server storage is implied. The mixed-language mode preserves a small common-English allowlist, not automatic language detection.

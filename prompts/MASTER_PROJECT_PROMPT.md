@@ -47,7 +47,7 @@ Do not invent linguistic rules silently. Record ambiguity and regional variants 
 - `src/nepali_translit/cli.py`: command line interface.
 - `src/nepali_translit/gui.py`: optional CustomTkinter desktop GUI.
 - `data/mapping.json`, `data/dictionary.json`: shared linguistic data.
-- `web/`: static browser demo and JavaScript engine.
+- `web/`: static browser demo, JavaScript engine, and validated device-local personal dictionary (`web/user-dictionary.js`).
 - `tests/`, `tests-js/`: Python and JavaScript tests.
 - `scripts/browser-smoke.mjs`: automated Chromium smoke test for deployed Pages.
 - `docs/MASTER_PLAN.md`: vision, architecture and phases.

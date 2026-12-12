@@ -8,10 +8,11 @@
 - [x] Community contribution workflow and 0.1.0 preview preparation
 - [x] Native Nepali-speaker review performed (maintainer-attested; see docs/MANUAL_QA_ATTESTATION.md)
 - [x] Real desktop GUI testing performed (maintainer-attested; see docs/MANUAL_QA_ATTESTATION.md)
-- [x] GitHub Pages enabled and deployment workflow successful
-- [x] Context-sensitive `ma` behavior explicitly scoped to dictionary-backed locative fusion; unknown hosts remain unresolved and tested conservatively
-- [x] Automated Chromium smoke test passed on the deployed site, including conversion, suggestions, mobile/desktop layout, and clean console/network
-- [x] Mobile and desktop screenshots captured and visually reviewed (artifact 16634342165)
+- [x] GitHub Pages deployment and Chromium smoke workflow
+- [x] Context-sensitive `ma` behavior scoped to dictionary-backed locative fusion
+- [x] Browser personal dictionary persists choices locally and supports explicit reset
+- [x] Node.js tests cover personal dictionary persistence, malformed data, storage errors and reset
+- [ ] Verify latest commit CI and post-deploy browser smoke after personal dictionary addition
 - [ ] Expand case-by-case native-speaker evidence without inferring approvals
 - [ ] Publish the v0.1.0 preview through the configured tag workflow
 - [ ] Configure PyPI trusted publishing and confirm package-name ownership/availability
