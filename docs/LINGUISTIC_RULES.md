@@ -6,7 +6,7 @@
 - Consonants generally carry an inherent vowel unless a following consonant or word-final rule changes the output.
 - Final inherent schwa is suppressed by the current engine.
 - Lenient mode rewrites common -chu, -cha and -chan endings to aspirated chh forms where intended.
-- Lexical exceptions are stored in data/dictionary.json.
+- Lexical exceptions are stored in the dictionary at data/dictionary.json.
 - User dictionary entries take precedence over built-in lexical entries.
 
 These are implementation rules, not a claim that every Roman Nepali writer follows the same convention.
@@ -17,7 +17,11 @@ The dictionary currently maps the standalone token ma to म. This is appropriat
 
 Because the current engine processes word tokens independently, it cannot reliably infer this distinction. Do not silently change the global ma mapping to मा; that would break pronoun use. A future fix should use a documented context-aware rule, phrase dictionary, or user correction mechanism and include Python/JavaScript parity tests.
 
-## Native-speaker review required
+## Further case-level linguistic evidence needed
+
+The maintainer confirmed that native Nepali-speaker review has been performed; see docs/MANUAL_QA_ATTESTATION.md. However, the exact case-by-case approved outputs and accepted variants were not supplied. Therefore, individual rows in docs/TEST_CASES.md remain marked N until their specific review evidence is recorded.
+
+Areas needing explicit examples, accepted variants, or further case-level evidence:
 
 - Multi-syllable schwa deletion.
 - The ch/chh convention and verb-ending rewrites.
@@ -28,4 +32,4 @@ Because the current engine processes word tokens independently, it cannot reliab
 - Regional and colloquial variants.
 - Naturalness and completeness of lexical dictionary entries.
 
-No provisional rule should be presented as universally correct. See docs/TEST_CASES.md for the review corpus and unresolved examples.
+No provisional rule should be presented as universally correct.
