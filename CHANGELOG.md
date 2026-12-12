@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Prepared a stable-release-only PyPI publishing workflow using GitHub OIDC Trusted Publishing; it is gated on a non-prerelease release and checks that the tag matches the package version.
+- Added `docs/PYPI_PUBLISHING.md` with the one-time external PyPI Trusted Publisher configuration and release safeguards.
 - Added an automated Playwright/Chromium smoke test for the deployed Pages app, covering HTTP status, known locative phrase conversion, spelling suggestions, mobile overflow, desktop two-column layout, browser console errors and failed asset requests.
 - Extended the GitHub Pages workflow to run the browser smoke test after successful deployment; Playwright is installed only in the workflow and does not add a runtime dependency to the package.
 - Extracted the browser's known-locative phrase detection into a shared, independently testable helper.
