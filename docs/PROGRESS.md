@@ -18,12 +18,12 @@ Last updated: 2026-12-12 (release audit)
 - [ ] Phase 7 — stable v1.0 release validation and external release gates
 
 ## Latest verified commit
-`7f76e7719c4f8a78b27ba12d107b2675e0b81058` (latest main; documentation-only changes after the tested application code)
+`ebcc714458d78bbfc857b1b4264584bb8ae0050b` (latest main; release-audit documentation updates)
 
-- Latest main commit CI run 49018074714 passed all four Python matrix jobs (3.10, 3.11, 3.12 and 3.13); each job completed pytest, Ruff, sdist/wheel build, installed-wheel smoke and Node.js test steps successfully.
+- Application-code commit `7f76e77` CI run 49018074714 passed all four Python matrix jobs (3.10, 3.11, 3.12 and 3.13); each job completed pytest, Ruff, sdist/wheel build, installed-wheel smoke and Node.js test steps successfully. Latest documentation-only commit `ebcc714` CI run 49019204609 also passed.
 - Each Python matrix job passed 26 tests, Ruff, source/wheel builds and installed-wheel smoke test.
 - Node.js suite passed 28 tests (0 failures).
-- Latest main commit Pages run 49018074557 passed both deployment and post-deploy Chromium smoke jobs.
+- Application-code commit Pages run 49018074557 passed both deployment and post-deploy Chromium smoke jobs. Latest documentation-only commit Pages run 49019204656 also passed.
 - Browser smoke verifies conversion, known locative phrase fusion, selectable alternatives, keyboard activation with Enter, personal dictionary persistence across reload, reset to built-in output, mobile no-overflow, desktop two-column layout, clean console and network.
 - Screenshot artifact 16635545479 contains mobile and desktop captures; both were visually inspected. Mobile viewport: 390px wide; desktop viewport: 1280px wide.
 - Live demo: https://khemraj73-coder.github.io/nepali-translit/.
@@ -45,7 +45,7 @@ Last updated: 2026-12-12 (release audit)
 - Exact case-by-case reviewer outputs and accepted variants are not recorded; corpus rows remain N. Do not invent linguistic verification.
 
 ## Remaining release gates
-1. Configure PyPI Trusted Publisher externally and confirm package-name ownership/availability. Public PyPI exact-project lookup was inaccessible during this audit; search results did not establish availability.
+1. Configure PyPI Trusted Publisher externally and confirm package-name ownership/availability. The exact PyPI project URL was inaccessible and search results did not establish availability; this is not proof the name is free.
 2. Optional: create and verify the v0.1.0 GitHub prerelease/tag; current Git refs query returned no tags and releases API returned an empty list. The connected GitHub actions available here do not include tag/release creation.
 3. Obtain case-specific linguistic evidence for any corpus rows claimed as reviewed; keep unsupported rows N.
 4. Run full validation on the exact stable v1.0 release candidate.
