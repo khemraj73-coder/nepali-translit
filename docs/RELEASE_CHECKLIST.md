@@ -1,13 +1,13 @@
 # Release checklist
 
 ## Automated checks — latest main
-- [x] CI passed on commit 959c3cb5c00038dc7e0b11992c359acc3bccf9e3: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49015816726
+- [x] CI passed on commit 66cfc897566345dee3b94f24b352716bfe756b21: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49016098332
 - [x] Python 3.10, 3.11, 3.12 and 3.13 matrix jobs all passed.
 - [x] pytest: 26 passed; Ruff: all checks passed; source and wheel distributions built; installed-wheel smoke test passed.
 - [x] Node.js tests: 24 passed, 0 failed.
-- [x] Pages deployment and post-deploy Chromium smoke passed on run 49015816826: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49015816826
+- [x] Pages deployment and post-deploy Chromium smoke passed on run 49016098350: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49016098350
 - [x] Browser smoke verifies HTTP 200, phrase conversion, word suggestions, mobile overflow, desktop two-column layout, clean console and asset loading.
-- [x] Mobile and desktop screenshots captured and visually reviewed; artifact 16634612410 (390×1413 mobile and 1280×923 desktop).
+- [x] Mobile and desktop screenshots captured and visually reviewed; artifact 16634224066 (390×1413 mobile and 1280×923 desktop).
 
 ## Manual validation — maintainer-attested
 - [x] Native Nepali-speaker review performed (maintainer confirmation, 2026-12-12).
@@ -29,9 +29,9 @@
 - [ ] Publish stable release and verify public release/package artifacts after all gates are satisfied.
 
 ## Current evidence and blockers
-- CI run 49015816726 passed on commit 959c3cb5c00038dc7e0b11992c359acc3bccf9e3 across Python 3.10–3.13.
-- Pages deployment and Chromium browser-smoke run 49015816826 passed on the same commit.
-- Screenshot artifact 16634612410 contains the reviewed mobile and desktop captures.
+- CI run 49016098332 passed on 66cfc897566345dee3b94f24b352716bfe756b21 across Python 3.10–3.13.
+- Pages deployment and Chromium browser-smoke run 49016098350 passed on the same commit.
+- Screenshot artifact 16634224066 contains the reviewed mobile and desktop captures.
 - Live site: https://khemraj73-coder.github.io/nepali-translit/.
 - GitHub Releases returned an empty list and the tags reference lookup returned 404; no v0.1.0 tag/release is confirmed.
 - Stable PyPI workflow is prepared at `.github/workflows/publish.yml`; external PyPI Trusted Publisher setup and project ownership are not verified.

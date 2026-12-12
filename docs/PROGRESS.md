@@ -20,9 +20,10 @@ Last updated: 2026-12-12
 - Added Node.js tests for known `gharma`, multi-space handling, unknown hosts, sentence-initial `ma`, and invalid separators.
 - Scoped the `ma` behavior explicitly: known dictionary-backed locatives fuse; unknown hosts remain separate; this is not a full grammar rule.
 - Added `scripts/browser-smoke.mjs` using Playwright. The Pages workflow runs Chromium after every deployment and uploads mobile/desktop screenshots.
-- CI run 49015816726 passed on commit 959c3cb5c00038dc7e0b11992c359acc3bccf9e3 across Python 3.10–3.13. The run includes pytest (26 passed), Ruff, source/wheel build, installed-wheel smoke test, and Node.js tests (24 passed).
-- Pages run 49015816826 passed on the same commit, including deploy and browser-smoke jobs.
-- Screenshot artifact 16634612410 contains mobile (390×1413) and desktop (1280×923) captures. Both were visually reviewed; the layout is responsive, with no mobile horizontal overflow.
+- Latest CI run 49016098332 passed on commit 66cfc897566345dee3b94f24b352716bfe756b21 across Python 3.10–3.13. It includes pytest (26 passed), Ruff, source/wheel build, installed-wheel smoke test, and Node.js tests (24 passed).
+- Latest Pages run 49016098350 passed on the same commit, including deployment and the post-deploy browser-smoke job.
+- Screenshot artifact 16634224066 contains mobile (390×1413) and desktop (1280×923) captures. Both were visually reviewed; the layout is responsive, with no mobile horizontal overflow.
+- Added a 10-second Pages artifact-metadata propagation wait after the upload step to avoid an intermittent GitHub artifact lookup race during deployment.
 - Added a stable-release-only PyPI Trusted Publishing workflow using GitHub OIDC and documented the one-time external setup in `docs/PYPI_PUBLISHING.md`. No token is stored and no publication was attempted.
 
 ## Manual validation
