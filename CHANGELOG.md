@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — release-readiness audit
+- Re-verified latest main CI (Python 3.10–3.13 matrix) and GitHub Pages deployment/browser smoke; both workflows passed on commit `7f76e7719c4f8a78b27ba12d107b2675e0b81058`.
+- Confirmed no Git tags or GitHub releases are currently published. PyPI package-name availability and Trusted Publisher setup remain unverified; stable v1.0 remains blocked by case-level linguistic evidence.
+
 ## Unreleased
 - Added a validated, device-local personal word dictionary to the browser typing pad; choices survive input edits and page reloads and can be reset independently of other site data.
 - Added safe handling for malformed, blocked or unavailable browser storage.
