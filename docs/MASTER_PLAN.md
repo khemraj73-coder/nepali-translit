@@ -1,0 +1,22 @@
+# Master plan
+
+## Vision
+A predictable, lightweight Roman Nepali to Devanagari toolkit for typists and developers.
+
+## Scope
+Python API, longest-match rules, built-in and user dictionaries, CLI, optional GUI, JavaScript port, static web demo, docs and community workflow.
+
+## Non-goals
+Machine translation, grammar correction, speech recognition, cloud dependencies, or claims of perfect disambiguation.
+
+## Architecture
+Protected-span scanner -> user dictionary -> built-in dictionary -> longest-match rules. Shared JSON data powers Python and JavaScript.
+
+## Phases
+1. Rule engine and tests. 2. Dictionary and modes. 3. CLI and packaging. 4. Optional GUI. 5. JavaScript and web demo. 6. Community review and v1.0.
+
+## Exit criteria
+All tests and CI pass, package builds, Python/JS parity verified, native-speaker review completed, release notes and contribution guide ready.
+
+## Risks
+Roman Nepali has no universal spelling standard. Schwa deletion, vowel length and aspirated consonants are ambiguous.
