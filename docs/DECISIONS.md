@@ -19,10 +19,10 @@ Version 0.1.0 is an explicitly provisional preview. Stable v1.0 is blocked until
 Stable v1.0 is a separate Phase 7 with an evidence-based checklist. Manual tests and human review must be recorded accurately; repository administration and publication configuration must be verified.
 
 ## 2026-12-12 — Maintainer-attested manual QA
-The maintainer confirmed that native Nepali-speaker review and real desktop GUI testing have been completed. These are treated as completed activities. The project records the attestation without inventing reviewer identity, exact test dates, desktop OS, dependency versions or case-by-case accepted variants. See docs/MANUAL_QA_ATTESTATION.md.
+The maintainer confirmed that native Nepali-speaker review and real desktop GUI testing have been completed. These are treated as completed activities. The project records the attestation without inventing reviewer identity, exact test dates, desktop OS, dependency versions or case-by-case accepted variants. See docs/MANUAL_QA_ATTESTATION.md. Keep per-case corpus markers unverified until case-specific evidence is available.
 
 ## 2026-12-12 — Latest CI and Pages status
-CI run 49009876789 passed on main commit 02ea0eacf44950d4a5873ce87cd95555ba37fcba, including all four Python versions, pytest, Ruff, package build, installed-wheel smoke test and Node.js tests. Pages run 49009876724 failed at actions/configure-pages@v5; repository metadata reports has_pages=false. An administrator must enable Pages and select GitHub Actions as the build source.
+CI run 49010264787 passed on commit 1f1a8753a5d804ef3e5900e8c8728dad90210f31 across Python 3.10–3.13, including pytest, Ruff, package build, installed-wheel smoke test and Node.js tests. Pages deployment run 49010264803 also passed on that commit after the maintainer enabled Pages with GitHub Actions as the source. The live URL is https://khemraj73-coder.github.io/nepali-translit/. Browser-level rendering and mobile checks remain unverified.
 
 ## 2026-12-12 — Context-sensitive ma behavior
-Do not globally map `ma` to `मा`, because this breaks pronoun `म`. Keep the ambiguity explicit until a defensible sentence-level behavior or limitation is documented and covered by matching Python/JavaScript regression tests.
+Do not globally map `ma` to `मा`, because this breaks pronoun `म`. The current token-by-token engine cannot reliably distinguish the pronoun from the locative postposition. Keep this as an explicit preview limitation until a defensible behavior is agreed and covered by matching Python/JavaScript regression tests. Do not claim the postposition case is solved.
