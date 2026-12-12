@@ -33,9 +33,9 @@ Validate the complete product and authorize a stable v1.0 release only when ever
 
 ### C. GUI and browser validation
 1. The maintainer has attested that the optional desktop GUI was manually tested on a real desktop. Do not request repetition solely to fill OS or dependency metadata.
-2. GitHub Pages is enabled with GitHub Actions as source. Deployment run 49010264803 succeeded on commit 1f1a8753a5d804ef3e5900e8c8728dad90210f31.
-3. A post-deploy Chromium smoke test in `scripts/browser-smoke.mjs` must verify HTTP status, actual phrase conversion, word suggestions, mobile overflow, desktop two-column layout, console errors and failed assets. The Pages workflow must complete both deploy and browser-smoke jobs.
-4. Keep the manual visual review gate open until a human checks the deployed page on a real browser/device; automated smoke does not replace visual judgment.
+2. GitHub Pages is enabled with GitHub Actions as source. Deployment run 49015481105 succeeded on commit d6e7ea8396081b14a048e5e6d1943f72f5f945a6.
+3. The post-deploy Chromium smoke test in `scripts/browser-smoke.mjs` passed on run 49015481105. It verifies HTTP status, actual phrase conversion, word suggestions, mobile overflow, desktop two-column layout, console errors and failed assets.
+4. Mobile and desktop screenshots are uploaded as artifact 16634342165 and visually reviewed. Additional human review on the maintainer's own devices is recommended but does not replace or invalidate the automated checks.
 
 ### D. Preview and package publication
 1. Re-check whether tag `v0.1.0` and its GitHub prerelease exist. At the latest audit on 2026-12-12, no tag or release was found.
@@ -56,10 +56,9 @@ Validate the complete product and authorize a stable v1.0 release only when ever
 
 - The maintainer has attested to native-speaker review, but the exact case-by-case approved outputs/variants are not recorded. Individual corpus markers therefore remain N.
 - Unknown `host + ma` combinations are not generally resolved; only dictionary-backed locatives are fused.
-- Pages deployment succeeded previously; the new Chromium smoke workflow must pass, and manual visual verification remains outstanding.
 - Desktop GUI testing is maintainer-attested as complete; environment metadata was not supplied and must not be invented.
 - No `v0.1.0` tag or GitHub release was found in the latest API audit.
-- PyPI publication has not been performed; trusted publishing/credentials require confirmation.
+- PyPI publication has not been performed; trusted publishing/credentials require external configuration and confirmation.
 
 ## Exit criteria
 

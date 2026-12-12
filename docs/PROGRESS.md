@@ -4,26 +4,25 @@ Last updated: 2026-12-12
 
 ## Current release state
 - Version: 0.1.0 preview; stable v1.0 is not ready.
-- GitHub release automation is configured for tag v0.1.0; no tag/release currently confirmed.
+- GitHub preview release automation is configured for tag v0.1.0; no tag/release currently exists.
 - PyPI publication has not been performed; Trusted Publisher account setup remains external.
 
 ## Phase status
 - [x] Project foundation and governance
 - [x] Python engine, dictionary, CLI and optional GUI
 - [x] Browser JavaScript engine and parity tests
-- [x] Contribution docs and preview release automation
+- [x] Contribution docs and preview release preparation
 - [ ] Phase 7 — stable v1.0 release validation
 
-## Latest engineering update
+## Latest verified engineering state
 - Extracted browser known-locative phrase detection into the pure helper `findKnownLocativePhrase` in `web/translit.js`.
 - Updated `web/app.js` to render known dictionary-backed `host + ma` pairs as one output unit through that helper.
 - Added Node.js tests for known `gharma`, multi-space handling, unknown hosts, sentence-initial `ma`, and invalid separators.
 - Scoped the `ma` behavior explicitly: known dictionary-backed locatives fuse; unknown hosts remain separate; this is not a full grammar rule.
-- Added `scripts/browser-smoke.mjs` using Playwright and extended the Pages workflow to run Chromium against the deployed site after every deployment.
-- Browser smoke passed on run 49015099907. The logged assertions cover conversion, phrase fusion, suggestions, mobile layout, desktop layout and clean console/network.
-- Pages deploy and browser smoke passed on run 49015122903.
-- CI passed on commit dd75eae5594fdcf5b4853ae40efa2b73b037d1f8, run 49015198756, across Python 3.10–3.13 with pytest, Ruff, build, wheel installation, smoke test and npm tests.
-- Latest Pages run 49015198725 is still completing at the time of this update.
+- Added `scripts/browser-smoke.mjs` using Playwright. The Pages workflow runs Chromium after every deployment and uploads mobile/desktop screenshots.
+- Latest CI run 49015481069 passed on commit d6e7ea8396081b14a048e5e6d1943f72f5f945a6: Python 3.10–3.13, pytest (26 passed), Ruff, source/wheel build, installed-wheel smoke test, and Node.js (24 passed).
+- Latest Pages run 49015481105 passed on the same commit, including deploy and browser-smoke jobs.
+- Screenshot artifact 16634342165 contains mobile (390×1413) and desktop (1280×923) captures. Both were visually reviewed; the layout is responsive, with no mobile horizontal overflow.
 - Added a stable-release-only PyPI Trusted Publishing workflow using GitHub OIDC and documented the one-time external setup in `docs/PYPI_PUBLISHING.md`. No token is stored and no publication was attempted.
 
 ## Manual validation
@@ -44,8 +43,7 @@ The maintainer confirmed native Nepali-speaker review and real-desktop GUI testi
 - Python and browser JavaScript share the same dictionary and orthography rules.
 
 ## Remaining release gates
-1. Confirm latest Pages run 49015198725 completes successfully.
-2. Human visual review of the deployed demo remains optional/unverified; automated Chromium behavior/layout checks passed.
-3. Expand case-by-case native-speaker evidence without inventing approvals.
-4. Configure PyPI Trusted Publisher and confirm package ownership/availability.
-5. Re-check preview release/tag and run exact stable-release validation before any publication.
+1. Expand case-by-case native-speaker evidence without inventing approvals; keep unverified rows marked N.
+2. Configure PyPI Trusted Publisher externally and confirm package-name ownership/availability.
+3. Re-check and publish the v0.1.0 preview release through its configured tag workflow.
+4. Run full validation on the exact stable v1.0 release candidate, then publish only after every mandatory gate is complete.

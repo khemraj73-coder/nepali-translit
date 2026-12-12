@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Captured and reviewed full-page mobile and desktop screenshots in the post-deploy Chromium QA workflow; screenshots are retained as a GitHub Actions artifact for review.
 - Prepared a stable-release-only PyPI publishing workflow using GitHub OIDC Trusted Publishing; it is gated on a non-prerelease release and checks that the tag matches the package version.
 - Added `docs/PYPI_PUBLISHING.md` with the one-time external PyPI Trusted Publisher configuration and release safeguards.
 - Added an automated Playwright/Chromium smoke test for the deployed Pages app, covering HTTP status, known locative phrase conversion, spelling suggestions, mobile overflow, desktop two-column layout, browser console errors and failed asset requests.

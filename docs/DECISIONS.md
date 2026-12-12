@@ -22,7 +22,7 @@ Stable v1.0 is a separate Phase 7 with an evidence-based checklist. Manual tests
 The maintainer confirmed that native Nepali-speaker review and real desktop GUI testing have been completed. These are treated as completed activities. The project records the attestation without inventing reviewer identity, exact test dates, desktop OS, dependency versions or case-by-case accepted variants. See docs/MANUAL_QA_ATTESTATION.md. Keep per-case corpus markers unverified until case-specific evidence is available.
 
 ## 2026-12-12 — Latest CI and Pages status
-CI run 49010264787 passed on commit 1f1a8753a5d804ef3e5900e8c8728dad90210f31 across Python 3.10–3.13, including pytest, Ruff, package build, installed-wheel smoke test and Node.js tests. Pages deployment run 49010264803 also passed on that commit after the maintainer enabled Pages with GitHub Actions as the source. The live URL is https://khemraj73-coder.github.io/nepali-translit/. Browser-level rendering and mobile checks remain unverified.
+CI run 49015481069 passed on commit d6e7ea8396081b14a048e5e6d1943f72f5f945a6 across Python 3.10–3.13: 26 Python tests per job, Ruff, package build, installed-wheel smoke test and 24 Node.js tests. Pages run 49015481105 passed on the same commit, including the post-deploy Chromium browser-smoke job. The live URL is https://khemraj73-coder.github.io/nepali-translit/.
 
 ## 2026-12-12 — Context-sensitive ma behavior
 Do not globally map `ma` to `मा`, because this breaks pronoun `म`. The Python and JavaScript engines now support conservative dictionary-backed fusion for known spaced locatives such as `ghar ma` → `घरमा`, with matching regression tests. Unknown host combinations remain unresolved; this is partial lexical disambiguation, not full grammatical understanding.
@@ -35,3 +35,6 @@ The known-locative phrase scanner is a pure exported helper in `web/translit.js`
 
 ## 2026-12-12 — Stable PyPI publishing
 Prepare PyPI publication through GitHub OIDC Trusted Publishing rather than a long-lived API token. The workflow triggers only on a non-prerelease GitHub release, checks the release tag against `pyproject.toml`, and builds the package before publishing. The maintainer must configure the PyPI Trusted Publisher (owner, repository, workflow filename and `pypi` environment) externally; this repository cannot perform or verify that account-level step. See `docs/PYPI_PUBLISHING.md`.
+
+## 2026-12-12 — Browser screenshot QA
+The deployed Chromium smoke job captures full-page mobile and desktop screenshots and uploads them as the `browser-smoke-screenshots` artifact. On run 49015481105, both captures were reviewed: the 390px mobile layout has no horizontal overflow, and the 1280px desktop layout retains two editor columns. This screenshot review supplements, but does not fabricate, a separate human device check.
