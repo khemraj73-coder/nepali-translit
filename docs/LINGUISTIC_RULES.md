@@ -1,5 +1,31 @@
 # Linguistic rules and open questions
 
-Provisional rules: longest-match prefers digraphs/trigraphs; consonants carry inherent vowels; final inherent schwa is suppressed; lenient mode rewrites common chu/cha/chan endings; lexical exceptions use dictionary.json.
+## Provisional rules currently implemented
 
-Native-speaker review needed: multi-syllable schwa deletion, ch/chh convention, retroflex T/Th/D/Dh/N, nasalization notation, regional variants and dictionary naturalness. No provisional rule should be presented as universally correct.
+- Longest-match tokenization prefers longer Roman sequences such as digraphs and trigraphs.
+- Consonants generally carry an inherent vowel unless a following consonant or word-final rule changes the output.
+- Final inherent schwa is suppressed by the current engine.
+- Lenient mode rewrites common -chu, -cha and -chan endings to aspirated chh forms where intended.
+- Lexical exceptions are stored in data/dictionary.json.
+- User dictionary entries take precedence over built-in lexical entries.
+
+These are implementation rules, not a claim that every Roman Nepali writer follows the same convention.
+
+## Confirmed implementation limitation: context-sensitive ma
+
+The dictionary currently maps the standalone token ma to म. This is appropriate in a sentence such as ma ghar jaanchu (म घर जान्छु), but the same Roman token can represent the locative postposition मा, as in ghar ma (घरमा).
+
+Because the current engine processes word tokens independently, it cannot reliably infer this distinction. Do not silently change the global ma mapping to मा; that would break pronoun use. A future fix should use a documented context-aware rule, phrase dictionary, or user correction mechanism and include Python/JavaScript parity tests.
+
+## Native-speaker review required
+
+- Multi-syllable schwa deletion.
+- The ch/chh convention and verb-ending rewrites.
+- Retroflex notation such as T/Th/D/Dh/N.
+- Anusvara and chandrabindu notation.
+- Long-vowel conventions and alternative Roman spellings.
+- Postpositions, inflections, honorifics and sentence-level context.
+- Regional and colloquial variants.
+- Naturalness and completeness of lexical dictionary entries.
+
+No provisional rule should be presented as universally correct. See docs/TEST_CASES.md for the review corpus and unresolved examples.
