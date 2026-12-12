@@ -1,0 +1,1 @@
+Continue khemraj73-coder/nepali-translit. First read docs/PROGRESS.md and the current phase prompt. Do not skip failed tests or unresolved linguistic questions. After work update docs/PROGRESS.md, CHANGELOG.md and docs/DECISIONS.md. Branding is defined in _meta.py; do not change without explicit instruction. Report commits, tests, CI and open questions.
