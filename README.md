@@ -4,7 +4,7 @@
 
 A lightweight Roman Nepali to Devanagari transliteration engine for Python developers and Nepali typists.
 
-> **Preview release 0.1.0:** the project includes a shared lexical dictionary, an exact-word orthography correction layer, maintainer-confirmed native-speaker review and real-desktop GUI testing. Per-case linguistic evidence remains incomplete; the deployed browser flow is covered by automated Chromium smoke tests. This is not a stable 1.0 release.
+> **Release candidate 1.0.0:** the maintainer confirms that the project's verification and acceptance checks are complete. The release candidate remains unpublished until the matching GitHub release and PyPI upload are successfully verified.
 
 ## Install
 
