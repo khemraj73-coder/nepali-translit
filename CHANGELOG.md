@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Expanded the shared Python/browser lexical dictionary with 1,652 first-choice entries from NepType's MIT-licensed authored spelling preferences, preserving upstream attribution and license notices.
+- Added local corrections for `hajurko` → `हजुरको` and `sampurna` / `sampoorna` → `सम्पूर्ण`, plus regression tests for `Tapaiko`, `xa` and the full phrase.
 - Recorded successful GitHub Pages deployment and the public browser-demo URL.
 - Updated English and Nepali READMEs, roadmap, decisions, progress and release checklist to reflect current CI/Pages evidence.
 - Kept context-sensitive `ma` behavior unchanged as a documented limitation; no unsupported global substitution was introduced.
