@@ -35,3 +35,6 @@ Prepare PyPI publication through GitHub OIDC Trusted Publishing rather than a lo
 
 ## 2026-12-12 — Pages artifact consistency
 A transient GitHub Actions artifact-metadata lookup race caused a Pages deployment attempt to fail even though the Pages artifact upload had completed. The Pages workflow now waits briefly after upload.
+
+## 2026-12-12 — Final release-readiness re-audit
+The current `main` head is `7f76e7719c4f8a78b27ba12d107b2675e0b81058`. CI run 49018074714 passed all Python matrix jobs and their configured test/build steps; Pages run 49018074557 passed deployment and Chromium browser smoke. The GitHub refs/tags endpoint returned no tags and the releases endpoint returned an empty list. Exact PyPI project-name availability could not be established. Stable v1.0 remains blocked by unrecorded case-by-case linguistic acceptance evidence and external PyPI Trusted Publisher/package ownership setup. Do not publish or claim a stable release.
