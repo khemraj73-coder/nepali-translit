@@ -4,6 +4,21 @@
 export function correctOrthography(text, corrections = {}) {
   return text.replace(/[\u0900-\u097F]+/gu, (word) => corrections[word] ?? word);
 }
+/**
+ * Find a spaced host + "ma" phrase only when its joined key is in the dictionary.
+ * Returns null for unknown hosts so the UI never guesses a grammatical fusion.
+ */
+export function findKnownLocativePhrase(parts, index, dictionary = {}) {
+  const host = parts[index];
+  const whitespace = parts[index + 1];
+  const postposition = parts[index + 2];
+  if (typeof host !== "string" || !/^[A-Za-z]+$/.test(host)) return null;
+  if (typeof whitespace !== "string" || !/^\s+$/.test(whitespace)) return null;
+  if (typeof postposition !== "string" || !/^ma$/i.test(postposition)) return null;
+  const key = (host + postposition).toLowerCase();
+  if (!Object.hasOwn(dictionary, key)) return null;
+  return { key, phrase: host + whitespace + postposition, whitespace, postposition, nextIndex: index + 2 };
+}
 /** Shared browser-side transliteration implementation. */
 export function translit(text, mode, mapping, dictionary, userDict = {}, orthographyCorrections = {}) {
   if (typeof text !== "string") throw new TypeError("text must be a string");
