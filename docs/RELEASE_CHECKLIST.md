@@ -11,7 +11,7 @@
 - [x] Pages deployment run 49019765152 passed on commit `897dae34fc5a3c8e40f63f1dacd04e6cb4b399a3`.
 - [x] Browser smoke covers conversion, locative fusion, spelling suggestions, keyboard activation, personal dictionary persistence/reset, mobile/desktop layout, console errors and asset loading.
 - [x] Mobile and desktop screenshots were captured and visually inspected.
-- [x] Latest main commit `9483a4f6a795d3c07ae2b0f9a00f7f3a3448e43c` passed CI run 49022019256 (success) and Pages run 49022019278 (success); both workflows completed on 2026-12-12.
+- [x] Latest main commit `c4ce81bf34d65a064d50893bf886102b969a5e61` passed CI run 49022307373 (success) and Pages run 49022307424 (success); both workflows completed on 2026-12-12.
 - [x] The latest documentation-only commit was validated by both automated workflows; application-code test coverage remains recorded above.
 - [ ] Re-run full CI and Pages validation on the final release-candidate commit.
 
