@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Added an automated Playwright/Chromium smoke test for the deployed Pages app, covering HTTP status, known locative phrase conversion, spelling suggestions, mobile overflow, desktop two-column layout, browser console errors and failed asset requests.
+- Extended the GitHub Pages workflow to run the browser smoke test after successful deployment; Playwright is installed only in the workflow and does not add a runtime dependency to the package.
 - Extracted the browser's known-locative phrase detection into a shared, independently testable helper.
 - Added JavaScript regression coverage for known dictionary-backed hosts, unknown hosts, sentence-initial pronouns, and malformed separators.
 - Updated the browser UI to use the tested phrase scanner while retaining conservative dictionary-only fusion.
