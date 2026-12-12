@@ -29,3 +29,6 @@ Do not globally map `ma` to `मा`, because this breaks pronoun `म`. The Pyt
 
 ## 2026-12-12 — Phrase-aware browser rendering
 The browser UI must preserve enough phrase context to apply the shared engine's dictionary-backed locative fusion. Render known `host + ma` pairs as one output unit rather than converting every Roman word independently. Keep unknown combinations conservative.
+
+## 2026-12-12 — Testable browser phrase detection
+The known-locative phrase scanner is a pure exported helper in `web/translit.js`. The browser UI consumes this helper, and Node.js tests cover dictionary-backed matches, unknown hosts, pronoun cases, whitespace, and invalid separators. This keeps phrase-boundary behavior testable without requiring a browser DOM.
