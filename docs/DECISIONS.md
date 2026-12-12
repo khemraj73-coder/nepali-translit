@@ -13,10 +13,16 @@ Lenient verb-ending rewrites are provisional and require native-speaker review.
 The browser demo is static and consumes shared JSON assets. It needs an HTTP server and Pages configuration; opening the file directly is not supported.
 
 ## 2026-12-12 — Preview release policy
-Version 0.1.0 is an explicitly provisional preview because native-speaker review, interactive GUI verification and Pages deployment are pending. Stable v1.0 is blocked until those release gates are complete. The repository contains a reusable full project prompt at prompts/MASTER_PROJECT_PROMPT.md.
+Version 0.1.0 is an explicitly provisional preview. Stable v1.0 is blocked until release gates are complete. The repository contains a reusable full project prompt at prompts/MASTER_PROJECT_PROMPT.md.
 
 ## 2026-12-12 — Stable release validation gate
-Stable v1.0 is a separate Phase 7 with an explicit evidence-based checklist. Documentation and green CI alone cannot close it: native-speaker corpus/dictionary review, a documented decision for context-sensitive ma, real desktop GUI testing, successful Pages deployment plus browser verification, and approved/verified publication steps are required. If a gate depends on human review, repository administration, or external credentials, leave Phase 7 open and record the blocker rather than fabricating completion.
+Stable v1.0 is a separate Phase 7 with an evidence-based checklist. Documentation and green CI alone cannot close it. Manual tests and human review must be recorded accurately; repository administration and publication configuration must be verified. If a gate requires external configuration or credentials, record the blocker rather than fabricating completion.
 
-## 2026-12-12 — Validation evidence and publication boundary
-The Phase 7 documentation commit c0e05af69001bb88062d690d75ac2878dfe2641b passed all four Python CI matrix jobs (3.10–3.13). The corresponding Pages workflow failed at actions/configure-pages@v5. The GitHub Releases API returned an empty release list during this audit. CI success is not evidence of native-speaker review, interactive desktop GUI testing, browser validation, or release publication; those gates remain open.
+## 2026-12-12 — Maintainer confirmation of manual review and GUI testing
+The maintainer explicitly confirmed in the project conversation that native Nepali-speaker review and interactive testing of the GUI on a real desktop have already been completed. This confirmation supersedes the earlier assumption that those activities had not been performed. The repository must still capture the durable evidence details (reviewer attribution as consented, date, scope, per-case approvals/variants, desktop OS, Python/dependency versions and test results) before individual corpus rows or the formal release checklist can be fully audited. Do not ask the maintainer to repeat the work merely to compensate for missing documentation.
+
+## 2026-12-12 — Latest CI and Pages status
+CI run 49009487508 passed on main commit e2dcd7f796995edd35cf23b4426bffce49f5caa4, including all four Python versions, pytest, Ruff, package build, installed-wheel smoke test and Node.js tests. Pages run 49009487558 failed at actions/configure-pages@v5; repository metadata reports has_pages=false. An administrator must enable Pages and select GitHub Actions as the build source.
+
+## 2026-12-12 — Context-sensitive ma behavior
+Do not globally map ma to मा, because this breaks pronoun म. Keep the current limitation explicit until a reviewed sentence-level specification and matching Python/JavaScript regression tests support a context-aware implementation.
