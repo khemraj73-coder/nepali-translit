@@ -25,3 +25,28 @@ If the project name has not yet been registered, use PyPI's pending-publisher se
 ## Current status
 
 Workflow prepared in the repository. PyPI Trusted Publisher registration, package-name ownership/availability, and a successful public publication remain unverified. Do not claim PyPI publication until the workflow succeeds and the public project page/artifacts are checked.
+
+
+## If the package does not exist on PyPI yet
+
+PyPI supports a **pending Trusted Publisher**. Sign in to PyPI and open:
+
+https://pypi.org/manage/account/publishing/
+
+Add a GitHub Actions publisher with these values:
+
+- Project name: `nepali-translit`
+- Owner: `khemraj73-coder`
+- Repository: `nepali-translit`
+- Workflow name: `publish.yml`
+- Environment: `pypi`
+
+A pending publisher does **not** reserve the package name. The project is created only when the first trusted upload succeeds; if another account claims the name first, the pending publisher becomes invalid. Confirm the name and account ownership before relying on it.
+
+If the project already exists and is owned by the maintainer, open that project's **Manage → Publishing** page instead and add the same GitHub Actions publisher values.
+
+PyPI's official setup guides:
+- Existing project: https://docs.pypi.org/trusted-publishers/adding-a-publisher/
+- New project / pending publisher: https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/
+
+This account-side step must be completed by the maintainer while signed in. Do not send PyPI passwords or API tokens in chat. Once configured, the GitHub release workflow can authenticate with OIDC and publish without a long-lived PyPI token.
