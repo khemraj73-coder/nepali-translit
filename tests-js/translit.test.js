@@ -12,6 +12,11 @@ const cases = [
 for (const [input, expected] of cases) {
   test(input + " -> " + expected, () => assert.equal(translit(input, "lenient", mapping, dictionary), expected));
 }
+test("maps punctuation and Unicode nasal markers", () => {
+  assert.equal(translit("namaste.", "lenient", mapping, dictionary), "नमस्ते।");
+  assert.equal(translit("maṃ", "lenient", mapping, dictionary), "मं");
+  assert.equal(translit("2026.12", "lenient", mapping, dictionary), "2026.12");
+});
 test("preserves protected English, URLs, numbers and emoji", () => {
   const value = translit("hello {World} https://example.com 2026 😊", "lenient", mapping, dictionary);
   assert.ok(value.includes("{World}"));
