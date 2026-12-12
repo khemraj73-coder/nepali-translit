@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Extracted the browser's known-locative phrase detection into a shared, independently testable helper.
+- Added JavaScript regression coverage for known dictionary-backed hosts, unknown hosts, sentence-initial pronouns, and malformed separators.
+- Updated the browser UI to use the tested phrase scanner while retaining conservative dictionary-only fusion.
 - Fixed a browser UI context-loss bug: dictionary-backed phrases such as `ghar ma` are now rendered together so the known locative fusion can be applied.
 - Updated the README and decision log to distinguish known dictionary-backed locatives from unresolved grammatical ambiguity.
 - Redesigned the browser typing pad with a NepType-inspired two-pane workflow while retaining original Nepali Translit branding.
