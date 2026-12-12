@@ -8,8 +8,9 @@
 - [x] Community contribution workflow and 0.1.0 preview preparation
 - [x] Native Nepali-speaker review performed (maintainer-attested; see docs/MANUAL_QA_ATTESTATION.md)
 - [x] Real desktop GUI testing performed (maintainer-attested; see docs/MANUAL_QA_ATTESTATION.md)
-- [ ] Decide and test context-sensitive postposition handling for ma
-- [ ] Enable GitHub Pages and verify the deployed browser demo
+- [x] GitHub Pages enabled and deployment workflow successful
+- [ ] Verify live browser demo manually, including mobile layout and console/network errors
+- [ ] Resolve or explicitly scope context-sensitive postposition handling for ma
 - [ ] Re-check and publish the v0.1.0 preview release
 - [ ] Confirm PyPI trusted publishing configuration and maintainer approval
 - [ ] Run full validation on the exact stable release candidate
