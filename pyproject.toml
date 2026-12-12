@@ -21,6 +21,8 @@ packages=["src/nepali_translit"]
 [tool.hatch.build.targets.wheel.force-include]
 "data/mapping.json"="nepali_translit/data/mapping.json"
 "data/dictionary.json"="nepali_translit/data/dictionary.json"
+"data/NEPTYPE_ATTRIBUTION.md"="nepali_translit/data/NEPTYPE_ATTRIBUTION.md"
+"data/NEPTYPE-MIT-LICENSE.txt"="nepali_translit/data/NEPTYPE-MIT-LICENSE.txt"
 [tool.pytest.ini_options]
 testpaths=["tests"]
 [tool.ruff]
