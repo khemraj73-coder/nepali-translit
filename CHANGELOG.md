@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Redesigned the browser typing pad with a NepType-inspired two-pane workflow while retaining original Nepali Translit branding.
+- Added Nepali + EN and All Nepali output modes, example and clear actions, copy feedback, local-processing notice, and clickable word-level spelling choices.
+- Improved responsive layout for phone and desktop screens.
 - Added an exact-word orthography correction layer adapted from 38 explicit Varnavinyas Section 4 shuddha/ashuddha pairs, with upstream MIT attribution and license.
 - Python and browser JavaScript now apply the same correction map after lexical transliteration; custom user-dictionary outputs retain precedence.
 - Expanded the shared Python/browser lexical dictionary with 1,652 first-choice entries from NepType's MIT-licensed authored spelling preferences, preserving upstream attribution and license notices.
