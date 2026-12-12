@@ -18,7 +18,7 @@ Last updated: 2026-12-12 (linguistic and release audit)
 - [ ] Phase 7 — stable v1.0 release validation and external release gates
 
 ## Latest verified commit
-`15f71541fb84a0e136460acc6fd8f2ab5fe99cab` (latest main; linguistic review and release checklist updates)
+`048162035c81edc813147929b4db833764d5c191` (latest main; linguistic review, release checklist and PyPI setup documentation)
 
 - Application-code commit `7f76e77` CI run 49018074714 passed all four Python matrix jobs (3.10, 3.11, 3.12 and 3.13); each job completed pytest, Ruff, sdist/wheel build, installed-wheel smoke and Node.js test steps successfully. Latest documentation-only commit `ebcc714` CI run 49019204609 also passed.
 - Each Python matrix job passed 26 tests, Ruff, source/wheel builds and installed-wheel smoke test.
@@ -46,7 +46,7 @@ Last updated: 2026-12-12 (linguistic and release audit)
 - Maintainer-attested native-speaker review remains recorded as complete. Exact case-by-case reviewer outputs and accepted variants are not recorded; corpus rows remain N. Do not invent linguistic verification.
 
 ## Remaining release gates
-1. Configure PyPI Trusted Publisher externally and confirm package-name ownership/availability. The exact PyPI project URL was inaccessible and search results did not establish availability; this is not proof the name is free.
+1. Complete the maintainer-side PyPI Trusted Publisher setup using `docs/PYPI_PUBLISHING.md`; confirm package-name availability/ownership. A pending publisher does not reserve the name before the first successful upload.
 2. Optional: create and verify the v0.1.0 GitHub prerelease/tag; current Git refs query returned no tags and releases API returned an empty list. The connected GitHub actions available here do not include tag/release creation.
 3. Record case-specific native-speaker acceptance evidence for corpus rows before marking them verified; keep unsupported rows N.
 4. Run full validation on the exact stable v1.0 release candidate.
