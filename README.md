@@ -4,6 +4,8 @@
 
 A lightweight Roman Nepali to Devanagari transliteration engine for Python developers and Nepali typists.
 
+> **Preview release 0.1.0:** core CI is green, but the linguistic corpus is still awaiting native-speaker review. This is not a stable 1.0 release.
+
 ## Install
 
     pip install nepali-translit
@@ -34,6 +36,10 @@ The demo source is in the `web/` directory. GitHub Pages deployment is configure
     translit("...", user_dict={"mero": "मेरो"})
 
 The linguistic rules are provisional; see docs/LINGUISTIC_RULES.md and docs/TEST_CASES.md. Native-speaker verification is still required.
+
+## Project continuation
+
+The complete reusable AI coding instructions are saved in [`prompts/MASTER_PROJECT_PROMPT.md`](prompts/MASTER_PROJECT_PROMPT.md). For a new session, start with [`prompts/continue.md`](prompts/continue.md).
 
 ## Contact
 
