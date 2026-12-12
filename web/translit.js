@@ -2,6 +2,9 @@
 // Copyright (c) 2026 Khemraj Bhattarai
 /** Shared browser-side transliteration implementation. */
 export function translit(text, mode, mapping, dictionary, userDict = {}) {
+  if (typeof text !== "string") throw new TypeError("text must be a string");
+  if (mode !== "strict" && mode !== "lenient") throw new RangeError("mode must be strict or lenient");
+  const custom = Object.fromEntries(Object.entries(userDict).map(([key, value]) => [key.toLowerCase(), value]));
   const keys = Object.keys({ ...mapping.vowels, ...mapping.consonants, ...mapping.special })
     .sort((a, b) => b.length - a.length);
   const word = (input) => {
@@ -44,6 +47,6 @@ export function translit(text, mode, mapping, dictionary, userDict = {}) {
     if (/^\d/.test(token)) return token;
     if (!/[A-Za-z]/.test(token[0])) return Array.from(token, (char) => mapping.special[char] ?? char).join("");
     const key = token.toLowerCase();
-    return userDict[key] ?? dictionary[key] ?? word(token);
+    return custom[key] ?? dictionary[key] ?? word(token);
   });
 }
