@@ -33,12 +33,12 @@ Validate the complete product and authorize a stable v1.0 release only when ever
 
 ### C. GUI and browser validation
 1. The maintainer has attested that the optional desktop GUI was manually tested on a real desktop. Do not request repetition solely to fill OS or dependency metadata.
-2. GitHub Pages is enabled with GitHub Actions as source. Latest deployment run 49017927210 succeeded on commit 178a5cf7cc4427aecbd3dceba861a32674ad5d01.
-3. The post-deploy Chromium smoke test in `scripts/browser-smoke.mjs` passed on run 49017927210. It verifies HTTP status, phrase conversion, dictionary-backed locative fusion, spelling choices, keyboard activation, personal dictionary persistence/reset, mobile overflow, desktop two-column layout, console errors and failed assets.
+2. GitHub Pages is enabled with GitHub Actions as source. Latest application-code deployment and browser smoke run 49018074557 succeeded on commit `7f76e7719c4f8a78b27ba12d107b2675e0b81058`; documentation-only head `ebcc714458d78bbfc857b1b4264584bb8ae0050b` passed Pages run 49019204656.
+3. The post-deploy Chromium smoke test in `scripts/browser-smoke.mjs` passed on run 49018074557. It verifies HTTP status, phrase conversion, dictionary-backed locative fusion, spelling choices, keyboard activation, personal dictionary persistence/reset, mobile overflow, desktop two-column layout, console errors and failed assets.
 4. Mobile and desktop screenshots are uploaded as artifact 16635516883. Screenshots at the same UI revision were visually reviewed; latest deployment used the same UI source with documentation-only changes. Additional human review on the maintainer's own devices is recommended but does not replace or invalidate the automated checks.
 
 ### D. Preview and package publication
-1. Re-check whether tag `v0.1.0` and its GitHub prerelease exist. At the latest audit on 2026-12-12, no tag or release was found.
+1. Re-check whether tag `v0.1.0` and its GitHub prerelease exist. At the latest audit on 2026-12-12, no tag or release was found (GitHub refs/tags empty; releases API empty).
 2. The configured tag-triggered workflow creates a GitHub prerelease only; inspect workflow behavior before triggering it.
 3. Inspect package metadata and any PyPI publishing workflow. Configure trusted publishing/credentials only through GitHub/PyPI settings; never commit tokens.
 4. Do not publish to PyPI without explicit maintainer approval and verified credentials.
@@ -58,7 +58,7 @@ Validate the complete product and authorize a stable v1.0 release only when ever
 - Unknown `host + ma` combinations are not generally resolved; only dictionary-backed locatives are fused.
 - Desktop GUI testing is maintainer-attested as complete; environment metadata was not supplied and must not be invented.
 - No `v0.1.0` tag or GitHub release was found in the latest API audit.
-- PyPI publication has not been performed; trusted publishing/credentials require external configuration and confirmation.
+- PyPI publication has not been performed; exact package-name availability remains unverified (the exact project page could not be opened), and trusted publishing requires external account configuration and confirmation.
 
 ## Exit criteria
 
