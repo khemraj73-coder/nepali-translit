@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Confirmed all four Python CI matrix jobs, pytest, Ruff, package build, installed-wheel smoke check, and Node.js tests passed on commit 3e14a6e; Pages deployment still fails at configure-pages.
 - Recorded successful four-version CI validation for Phase 7 documentation commit c0e05af; GitHub Pages deployment remains blocked at configure-pages.
 - Confirmed the GitHub Releases API currently returns no published releases; preview and stable publication remain outstanding.
 - Added an explicit Phase 7 stable-release validation prompt and evidence-based release gates.

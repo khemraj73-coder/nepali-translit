@@ -28,11 +28,11 @@ Phase 7 instructions: prompts/phase-7-stable-release-validation.md. The phase is
 - No engine behavior was changed in the documentation-only audit. A context-aware fix requires a clearly specified rule and matching Python/JavaScript regression coverage.
 
 ## Verified CI
-Latest validation commit: c0e05af69001bb88062d690d75ac2878dfe2641b.
-- Latest CI run: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49008659810 — completed successfully on c0e05af69001bb88062d690d75ac2878dfe2641b.
+Latest successful validation commit: 3e14a6e8c7d55c9a6f7f4d010a60de604fd992d0.
+- Latest CI run: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49009389620 — completed successfully on 3e14a6e8c7d55c9a6f7f4d010a60de604fd992d0.
 - All four matrix jobs passed: Python 3.10, 3.11, 3.12 and 3.13. Job-level status was checked directly; no test counts are claimed because the available job summary did not expose detailed test output.
 - Earlier detailed baseline: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49007619392 on ddbabe61f187351bc5c02e61e8ea4b9e7c14fc74; 18 pytest tests per Python version, Ruff passed, wheel/sdist build and installed-wheel smoke test passed, and 15 JavaScript tests passed.
-- Latest Pages run: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49008659760 — failed at `actions/configure-pages@v5` on the same validation commit. Pages configuration/permission must be corrected before deployment can be verified.
+- Latest Pages run: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49009389551 — failed at `actions/configure-pages@v5` on 3e14a6e8c7d55c9a6f7f4d010a60de604fd992d0. Pages configuration/permission must be corrected before deployment can be verified.
 - GitHub Releases API returned an empty release list at the time of this audit; v0.1.0 preview release is not published.
 - A green CI run does not satisfy linguistic, GUI, browser, or publication gates.
 

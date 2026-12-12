@@ -3,7 +3,7 @@
 ## Verified automated checks
 
 ### Latest Phase 7 documentation commit
-- [x] GitHub Actions CI passed on commit c0e05af69001bb88062d690d75ac2878dfe2641b: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49008659810
+- [x] GitHub Actions CI passed on commit 3e14a6e8c7d55c9a6f7f4d010a60de604fd992d0: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49009389620
 - [x] All four Python matrix jobs (3.10, 3.11, 3.12, 3.13) completed successfully.
 - [ ] GUI, browser, linguistic review and publication gates remain separate and are not proven by CI.
 
@@ -29,8 +29,8 @@
 - [ ] Public GitHub release and package artifacts verified after publication.
 
 ## Current blockers / evidence
-- Latest CI is green on c0e05af69001bb88062d690d75ac2878dfe2641b: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49008659810 (all four Python matrix jobs passed).
-- Latest Pages workflow failed at `actions/configure-pages@v5`: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49008659760. Repository Pages configuration/permissions need maintainer/admin action.
+- Latest CI is green on 3e14a6e8c7d55c9a6f7f4d010a60de604fd992d0: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49009389620 (all four Python matrix jobs passed; pytest, Ruff, package build, installed-wheel smoke check, and Node.js tests succeeded).
+- Latest Pages workflow failed at `actions/configure-pages@v5`: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49009389551. Repository Pages configuration/permissions need maintainer/admin action.
 - GitHub Releases API returned an empty list; no published preview or stable release was found.
 - Linguistic review and interactive GUI/browser tests require real people/environments; no completion is claimed.
 - Preview tag/release and PyPI state must be re-checked live before any publication action.
