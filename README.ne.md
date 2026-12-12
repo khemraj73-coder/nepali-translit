@@ -8,7 +8,9 @@ Roman Nepali लाई देवनागरी नेपालीमा रू�
 
 ## स्थापना
 
-    pip install nepali-translit
+यो पुस्तकालय अझै PyPI मा प्रकाशित भएको छैन। अहिले GitHub बाट सीधै स्थापना गर्नुहोस्:
+
+    pip install git+https://github.com/khemraj73-coder/nepali-translit.git
 
 ## प्रयोग
 
