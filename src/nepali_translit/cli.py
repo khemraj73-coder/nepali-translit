@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Khemraj Bhattarai
 """Command line interface."""
-import argparse,sys
+import argparse
+import sys
 from pathlib import Path
 from . import __author__,__version__,translit
 def main()->int:
