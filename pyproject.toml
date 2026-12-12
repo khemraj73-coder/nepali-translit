@@ -1,0 +1,30 @@
+[build-system]
+requires=["hatchling>=1.24"]
+build-backend="hatchling.build"
+[project]
+name="nepali-translit"
+version="0.1.0"
+description="A lightweight Roman Nepali to Devanagari transliteration engine."
+readme="README.md"
+requires-python=">=3.10"
+license={file="LICENSE"}
+authors=[{name="Khemraj Bhattarai",email="Khemraj73@gmail.com"}]
+maintainers=[{name="Khemraj Bhattarai",email="Khemraj73@gmail.com"}]
+dependencies=[]
+[project.optional-dependencies]
+dev=["pytest>=8.0","ruff>=0.5","build>=1.2"]
+gui=["customtkinter>=5.2"]
+[project.scripts]
+nepali-translit="nepali_translit.cli:main"
+[tool.hatch.build.targets.wheel]
+packages=["src/nepali_translit"]
+[tool.hatch.build.targets.wheel.force-include]
+"data/mapping.json"="nepali_translit/data/mapping.json"
+"data/dictionary.json"="nepali_translit/data/dictionary.json"
+[tool.pytest.ini_options]
+testpaths=["tests"]
+[tool.ruff]
+line-length=100
+target-version="py310"
+[tool.ruff.lint]
+select=["E","F","I","UP","B"]
