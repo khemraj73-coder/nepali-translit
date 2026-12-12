@@ -14,16 +14,17 @@ Last updated: 2026-12-12
 - [x] Contribution docs and preview release automation
 - [ ] Phase 7 — stable v1.0 release validation
 
+## Latest engineering update
+- Extracted browser known-locative phrase detection into the pure helper `findKnownLocativePhrase` in `web/translit.js`.
+- Updated `web/app.js` to render known dictionary-backed `host + ma` pairs as one output unit through that helper.
+- Added Node.js tests for known `gharma`, multi-space handling, unknown hosts, sentence-initial `ma`, and invalid separators.
+- The browser still does not claim full grammatical understanding; unknown host combinations remain separate.
+- CI run 49014764405 and Pages run 49014764407 were triggered by the latest commits; at the time of this update, CI was queued and Pages was in progress. Do not treat either as passed until checked.
+- Prior baseline CI run 49014414221 passed Python 3.10–3.13, pytest, Ruff, wheel build/install, installed-wheel smoke test and Node.js tests. This prior run does not validate the new commits.
+
 ## Manual validation
 The maintainer confirmed native Nepali-speaker review and real-desktop GUI testing on 2026-12-12. Do not ask for these activities to be repeated. Case-by-case variants and environment metadata remain unrecorded.
 
-- Side-by-side Roman input and Devanagari output, responsive for mobile.
-- Nepali + EN and All Nepali output modes.
-- Example, clear, copy feedback, local-processing privacy indicator and word-level spelling choices.
-- Browser app loads local dictionary and correction data; the typing logic does not send user text to a server.
-- Interface and code are original; no NepType source code or brand assets were copied.
-- Candidate suggestions are dictionary-backed plus a small explicit ambiguity set for pani; this is not a full contextual language model.
-The browser typing pad now follows the broad public NepType workflow while retaining original Nepali Translit branding and engine:
 - Side-by-side Roman input and Devanagari output, responsive for mobile.
 - Nepali + EN and All Nepali output modes.
 - Example, clear, copy feedback, local-processing privacy indicator and word-level spelling choices.
