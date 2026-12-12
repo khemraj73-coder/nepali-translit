@@ -4,7 +4,7 @@
 
 A lightweight Roman Nepali to Devanagari transliteration engine for Python developers and Nepali typists.
 
-> **Preview release 0.1.0:** core CI is green, but the linguistic corpus is still awaiting native-speaker review. This is not a stable 1.0 release.
+> **Preview release 0.1.0:** automated CI is green, maintainer-confirmed native-speaker review and real-desktop GUI testing are recorded, and the static browser demo has deployed to GitHub Pages. Per-case linguistic evidence and browser-level verification are still incomplete. This is not a stable 1.0 release.
 
 ## Install
 
@@ -30,14 +30,14 @@ Install the optional GUI extra with `pip install "nepali-translit[gui] @ git+htt
 
 ## Browser demo
 
-The demo source is in the `web/` directory. GitHub Pages deployment is configured through Actions. In repository Settings → Pages → Build and deployment, select GitHub Actions to activate publishing.
+Try the [live Nepali Translit demo](https://khemraj73-coder.github.io/nepali-translit/). The static site is deployed with GitHub Actions from the `web/` directory.
 
 ## Modes and corrections
 
     translit("...", mode="strict")
     translit("...", user_dict={"mero": "मेरो"})
 
-The linguistic rules are provisional; see docs/LINGUISTIC_RULES.md and docs/TEST_CASES.md. Native-speaker verification is still required.
+Roman Nepali conventions vary. Context-sensitive short tokens such as `ma` remain a documented limitation; the engine does not globally substitute the pronoun `म` with the postposition `मा`. See [linguistic rules](docs/LINGUISTIC_RULES.md), [test corpus](docs/TEST_CASES.md), and [manual QA attestation](docs/MANUAL_QA_ATTESTATION.md).
 
 ## Project continuation
 
