@@ -20,9 +20,9 @@ Last updated: 2026-12-12
 - Added Node.js tests for known `gharma`, multi-space handling, unknown hosts, sentence-initial `ma`, and invalid separators.
 - Scoped the `ma` behavior explicitly: known dictionary-backed locatives fuse; unknown hosts remain separate; this is not a full grammar rule.
 - Added `scripts/browser-smoke.mjs` using Playwright. The Pages workflow runs Chromium after every deployment and uploads mobile/desktop screenshots.
-- Latest CI run 49015481069 passed on commit d6e7ea8396081b14a048e5e6d1943f72f5f945a6: Python 3.10–3.13, pytest (26 passed), Ruff, source/wheel build, installed-wheel smoke test, and Node.js (24 passed).
-- Latest Pages run 49015481105 passed on the same commit, including deploy and browser-smoke jobs.
-- Screenshot artifact 16634342165 contains mobile (390×1413) and desktop (1280×923) captures. Both were visually reviewed; the layout is responsive, with no mobile horizontal overflow.
+- CI run 49015816726 passed on commit 959c3cb5c00038dc7e0b11992c359acc3bccf9e3 across Python 3.10–3.13. The run includes pytest (26 passed), Ruff, source/wheel build, installed-wheel smoke test, and Node.js tests (24 passed).
+- Pages run 49015816826 passed on the same commit, including deploy and browser-smoke jobs.
+- Screenshot artifact 16634612410 contains mobile (390×1413) and desktop (1280×923) captures. Both were visually reviewed; the layout is responsive, with no mobile horizontal overflow.
 - Added a stable-release-only PyPI Trusted Publishing workflow using GitHub OIDC and documented the one-time external setup in `docs/PYPI_PUBLISHING.md`. No token is stored and no publication was attempted.
 
 ## Manual validation
