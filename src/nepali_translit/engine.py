@@ -22,7 +22,7 @@ def _tokens(text:str,mapping:dict[str,str])->list[str]:
     return out
 def _word(word:str,mode:Mode)->str:
     data=_load("mapping.json"); v=data["vowels"]; c=data["consonants"]; m=data["matras"]; s=data["special"]
-    lower=word.lower(); d=_load("dictionary.json")
+    lower=word.replace("M","ṃ").replace("H","ḥ").lower(); d=_load("dictionary.json")
     if lower in d: return d[lower]
     if mode=="lenient":
         if lower.endswith("chu") and len(lower)>3: lower=lower[:-3]+"chhu"
