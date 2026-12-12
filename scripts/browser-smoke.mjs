@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Khemraj Bhattarai
 import assert from "node:assert/strict";
+import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
 
 const baseUrl = process.argv[2] ?? "https://khemraj73-coder.github.io/nepali-translit/";
@@ -22,6 +23,7 @@ page.on("requestfailed", (request) => {
 });
 
 try {
+  await mkdir("artifacts", { recursive: true });
   const response = await page.goto(baseUrl, { waitUntil: "networkidle", timeout: 60_000 });
   assert.equal(response?.status(), 200, "Pages homepage should return HTTP 200");
   await page.locator("#source").waitFor({ state: "visible" });
@@ -48,12 +50,14 @@ try {
     document: document.documentElement.scrollWidth,
   }));
   assert.ok(mobileLayout.document <= mobileLayout.viewport, "Mobile layout must not overflow horizontally");
+  await page.screenshot({ path: "artifacts/browser-smoke-mobile.png", fullPage: true });
 
   await page.setViewportSize({ width: 1280, height: 900 });
   const desktopColumns = await page.locator(".editors").evaluate((node) =>
     getComputedStyle(node).gridTemplateColumns.split(" ").length
   );
   assert.equal(desktopColumns, 2, "Desktop layout should show two editor columns");
+  await page.screenshot({ path: "artifacts/browser-smoke-desktop.png", fullPage: true });
 
   assert.deepEqual(pageErrors, [], "Browser should not emit uncaught page errors");
   assert.deepEqual(consoleErrors, [], "Browser console should be free of errors");
