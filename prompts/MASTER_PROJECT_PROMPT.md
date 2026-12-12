@@ -49,6 +49,7 @@ Do not invent linguistic rules silently. Record ambiguity and regional variants 
 - `data/mapping.json`, `data/dictionary.json`: shared linguistic data.
 - `web/`: static browser demo and JavaScript engine.
 - `tests/`, `tests-js/`: Python and JavaScript tests.
+- `scripts/browser-smoke.mjs`: automated Chromium smoke test for deployed Pages.
 - `docs/MASTER_PLAN.md`: vision, architecture and phases.
 - `docs/PROGRESS.md`: authoritative current status, completed work, test evidence, next actions and open questions.
 - `docs/DECISIONS.md`: dated architectural decisions and rationale.
@@ -109,6 +110,7 @@ Also verify:
 - installed-wheel resource loading.
 - GUI import error when optional dependency is absent; interactive GUI only on a real desktop environment.
 - browser demo with a local HTTP server and GitHub Pages after deployment is enabled.
+- the Pages workflow's post-deploy Chromium smoke test in `scripts/browser-smoke.mjs` verifies deployed conversion, suggestions, mobile/desktop layout, console errors and failed assets.
 
 CI matrix must cover Python 3.10, 3.11, 3.12 and 3.13, plus Node.js tests.
 
