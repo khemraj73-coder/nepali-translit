@@ -7,6 +7,7 @@ permissions:
   id-token: write
 jobs:
   publish:
+    if: github.event.release.prerelease == false && github.event.release.draft == false
     runs-on: ubuntu-latest
     environment:
       name: pypi
@@ -25,7 +26,10 @@ jobs:
           import tomllib
           from pathlib import Path
 
-          tag = os.environ["RELEASE_TAG"].removeprefix("v")
+          raw_tag = os.environ["RELEASE_TAG"]
+          if not raw_tag.startswith("v"):
+              raise SystemExit(f"Stable release tag must start with v: {raw_tag!r}")
+          tag = raw_tag.removeprefix("v")
           version = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
           if tag != version:
               raise SystemExit(f"Release tag {tag!r} does not match package version {version!r}")
