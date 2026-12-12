@@ -22,7 +22,7 @@ Protected-span scanner -> user dictionary -> built-in dictionary -> longest-matc
 7. Stable v1.0 release validation and evidence-backed publication.
 
 ## Exit criteria
-All tests and CI pass on the release candidate, package builds and installed-wheel resource loading work, Python/JavaScript parity is verified, the linguistic corpus and dictionary receive documented native-speaker review, GUI interaction is tested on a real desktop, GitHub Pages deployment and browser behavior are verified, and every release checklist item is complete. Publication requires maintainer approval and working permissions/credentials.
+All tests and CI pass on the release candidate, package builds and installed-wheel resource loading work, Python/JavaScript parity is verified, the maintainer-attested native-speaker review is accurately recorded and case-level outputs are evidenced wherever claimed, GUI interaction is tested on a real desktop (maintainer-attested), GitHub Pages deployment and real-browser behavior are verified, and every release checklist item is complete. Publication requires maintainer approval and working permissions/credentials.
 
 ## Risks
 Roman Nepali has no universal spelling standard. Schwa deletion, vowel length, aspirated consonants and context-sensitive postpositions are ambiguous. Human review and external configuration cannot be replaced by automated CI.
