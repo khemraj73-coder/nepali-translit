@@ -43,7 +43,7 @@ def _word(word:str,mode:Mode)->str:
         elif t in s: out.append(s[t]); i+=1
         else: out.append(t); i+=1
     return "".join(out).removesuffix("अ")
-_PATTERN=re.compile(r"(\{[^}]*\}|https?://\S+|www\.\S+|[A-Za-z]+(?:\x27[A-Za-z]+)?|\d+(?:[.,:/-]\d+)*|\\s+|[^A-Za-z]+)")
+_PATTERN=re.compile(r"(\{[^}]*\}|https?://\S+|www\.\S+|[A-Za-z]+(?:\x27[A-Za-z]+)?|\d+(?:[.,:/-]\d+)*|\s+|[^A-Za-z]+)")
 def translit(text:str,mode:Mode="lenient",user_dict:dict[str,str]|None=None)->str:
     """Convert Roman Nepali while preserving URLs, braces, numbers and symbols."""
     if not isinstance(text,str): raise TypeError("text must be a string")
