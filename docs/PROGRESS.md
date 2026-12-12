@@ -1,6 +1,6 @@
 # Project progress
 
-Last updated: 2026-12-12
+Last updated: 2026-12-12 (release audit)
 
 ## Current release state
 - Package version: 0.1.0 preview; stable v1.0 is not ready.
@@ -18,12 +18,12 @@ Last updated: 2026-12-12
 - [ ] Phase 7 — stable v1.0 release validation and external release gates
 
 ## Latest verified commit
-`0653a97c5d1a06243d774dedda31b2e3132dcb86`
+`7f76e7719c4f8a78b27ba12d107b2675e0b81058` (latest main; documentation-only changes after the tested application code)
 
-- CI run 49017700242 passed on Python 3.10, 3.11, 3.12 and 3.13.
+- Latest main commit CI run 49018074714 passed all four Python matrix jobs (3.10, 3.11, 3.12 and 3.13); each job completed pytest, Ruff, sdist/wheel build, installed-wheel smoke and Node.js test steps successfully.
 - Each Python matrix job passed 26 tests, Ruff, source/wheel builds and installed-wheel smoke test.
 - Node.js suite passed 28 tests (0 failures).
-- Pages run 49017700229 passed deployment and post-deploy Chromium smoke.
+- Latest main commit Pages run 49018074557 passed both deployment and post-deploy Chromium smoke jobs.
 - Browser smoke verifies conversion, known locative phrase fusion, selectable alternatives, keyboard activation with Enter, personal dictionary persistence across reload, reset to built-in output, mobile no-overflow, desktop two-column layout, clean console and network.
 - Screenshot artifact 16635545479 contains mobile and desktop captures; both were visually inspected. Mobile viewport: 390px wide; desktop viewport: 1280px wide.
 - Live demo: https://khemraj73-coder.github.io/nepali-translit/.
@@ -45,8 +45,8 @@ Last updated: 2026-12-12
 - Exact case-by-case reviewer outputs and accepted variants are not recorded; corpus rows remain N. Do not invent linguistic verification.
 
 ## Remaining release gates
-1. Configure PyPI Trusted Publisher externally and confirm package-name ownership/availability.
-2. Create and verify the v0.1.0 GitHub prerelease/tag if desired; the current environment has no GitHub tag/release-creation action.
+1. Configure PyPI Trusted Publisher externally and confirm package-name ownership/availability. Public PyPI exact-project lookup was inaccessible during this audit; search results did not establish availability.
+2. Optional: create and verify the v0.1.0 GitHub prerelease/tag; current Git refs query returned no tags and releases API returned an empty list. The connected GitHub actions available here do not include tag/release creation.
 3. Obtain case-specific linguistic evidence for any corpus rows claimed as reviewed; keep unsupported rows N.
 4. Run full validation on the exact stable v1.0 release candidate.
 5. Publish stable v1.0 only after all mandatory gates and explicit release approval.
