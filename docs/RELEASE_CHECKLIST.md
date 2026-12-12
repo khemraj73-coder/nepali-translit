@@ -7,15 +7,12 @@
 - [x] Documentation-only audit updates passed latest CI run 49019204609 and Pages run 49019204656 on commit `ebcc714458d78bbfc857b1b4264584bb8ae0050b`.
 - [x] PyPI publishing workflow hardened: prerelease/draft releases are rejected and stable tags must use `v` plus the exact `pyproject.toml` version.
 - [ ] PyPI exact project URL `https://pypi.org/project/nepali-translit/` could not be opened by the available lookup, and search did not return an exact project match. This is not proof of availability; confirm while logged into the maintainer's PyPI account.
-- [x] CI run 49017700242 passed on commit `0653a97c5d1a06243d774dedda31b2e3132dcb86`: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49017700242
-- [x] Python 3.10, 3.11, 3.12 and 3.13 matrix jobs all passed.
-- [x] Python tests: 26 passed per matrix job.
-- [x] Ruff checks passed.
-- [x] Source distribution and wheel built; installed-wheel smoke test passed.
-- [x] Node.js tests: 28 passed, 0 failed.
-- [x] Pages deployment and post-deploy Chromium smoke passed on run 49017700229: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49017700229
+- [x] CI run 49019765154 passed on commit `897dae34fc5a3c8e40f63f1dacd04e6cb4b399a3`: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49019765154
+- [x] Python 3.10, 3.11, 3.12 and 3.13 matrix jobs all passed on the latest audited code.
+- [x] Python tests, Ruff, source/wheel build, installed-wheel smoke and Node.js tests passed on the latest audited code.
+- [x] Pages deployment run 49019765152 passed on commit `897dae34fc5a3c8e40f63f1dacd04e6cb4b399a3`: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49019765152
 - [x] Browser smoke verifies HTTP 200, conversion, dictionary-backed locative fusion, spelling choices, keyboard activation, personal dictionary persistence/reset, mobile overflow, desktop two-column layout, console errors and failed asset requests.
-- [x] Mobile and desktop screenshots captured and visually inspected; artifact 16635545479 (390px mobile and 1280px desktop).
+- [x] Mobile and desktop screenshots captured and visually inspected; artifact 16635801074 is the latest capture.
 
 ## Manual validation — maintainer-attested
 - [x] Native Nepali-speaker review performed (maintainer confirmation; see [MANUAL_QA_ATTESTATION.md](MANUAL_QA_ATTESTATION.md)).
@@ -24,10 +21,12 @@
 - [ ] Optional reviewer attribution, exact review scope, desktop OS and dependency versions may be added if available; do not invent them.
 
 ## Linguistic acceptance
+- [x] Engineering and language-consistency audit recorded in [LINGUISTIC_REVIEW.md](LINGUISTIC_REVIEW.md).
 - [x] Known `ma` behavior is documented and tested: sentence-initial pronoun remains `म`; known dictionary-backed locatives fuse; unknown hosts are not guessed.
 - [x] Python and JavaScript regression tests cover known locatives, pronoun cases and conservative unknown-host behavior.
-- [ ] Case-by-case corpus evidence remains open. Keep individual verification markers N unless the exact output/variant has been reviewed and recorded.
-- [ ] Review remaining regional, colloquial, inflectional and orthographic variants before stable v1.0.
+- [x] Strict/lenient mode behavior and its heuristic limitation are documented.
+- [ ] Case-by-case native-speaker acceptance evidence remains open. Keep individual corpus verification markers N unless the exact output/variant has been reviewed and recorded.
+- [ ] Full linguistic certification of all dictionary entries and every regional/colloquial variant is not claimed.
 
 ## Preview and package publication
 - [x] Stable PyPI Trusted Publishing workflow prepared using GitHub OIDC; no API token stored.
