@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Fixed a browser UI context-loss bug: dictionary-backed phrases such as `ghar ma` are now rendered together so the known locative fusion can be applied.
+- Updated the README and decision log to distinguish known dictionary-backed locatives from unresolved grammatical ambiguity.
 - Redesigned the browser typing pad with a NepType-inspired two-pane workflow while retaining original Nepali Translit branding.
 - Added Nepali + EN and All Nepali output modes, example and clear actions, copy feedback, local-processing notice, and clickable word-level spelling choices.
 - Improved responsive layout for phone and desktop screens.
