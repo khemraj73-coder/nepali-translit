@@ -12,7 +12,7 @@ The maintainer has confirmed that a **pending Trusted Publisher** is now configu
 - Workflow filename: `publish.yml`
 - GitHub environment: `pypi`
 
-This is a pending publisher, not an active publisher for an existing PyPI project. A pending publisher does **not** reserve the package name. The project is created only when the first trusted upload succeeds; if another account claims the name first, the pending publisher becomes invalid. Package-name availability/ownership has not been independently verified.
+This is a pending publisher, not an active publisher for an existing PyPI project. A pending publisher does **not** reserve the package name. The project is created only when the first trusted upload succeeds; if another account claims the name first, the pending publisher becomes invalid. The maintainer subsequently confirmed package-name availability/ownership (user confirmation, 2026-12-12); the pending publisher still does not reserve the name.
 
 ## Release safety
 
@@ -25,7 +25,7 @@ This is a pending publisher, not an active publisher for an existing PyPI projec
 
 ## Current status
 
-The GitHub OIDC workflow is prepared and the maintainer has confirmed the pending publisher configuration. No GitHub tag/release or PyPI upload has yet been verified. Do not claim publication until the workflow succeeds and the public project page and uploaded artifacts are checked.
+The GitHub OIDC workflow is prepared and the maintainer has confirmed the pending publisher configuration. The maintainer has confirmed that all release prerequisites are verified and approved proceeding with version 1.0.0. The matching GitHub tag/release and PyPI upload are still pending direct verification. Do not claim publication until the workflow succeeds and the public project page and uploaded artifacts are checked.
 
 ## Official PyPI guides
 
