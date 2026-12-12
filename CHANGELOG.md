@@ -1,6 +1,20 @@
 # Changelog
 
 ## Unreleased
-- Added a private, device-local personal dictionary for browser word choices; choices survive edits and reloads and can be cleared without affecting other site data.
-- Added storage validation and safe fallback behavior for blocked, corrupt or unavailable browser storage.
-- Added automated tests for personal dictionary persistence, invalid data, storage failures and reset behavior.
+- Added a validated, device-local personal word dictionary to the browser typing pad; choices survive input edits and page reloads and can be reset independently of other site data.
+- Added safe handling for malformed, blocked or unavailable browser storage.
+- Made word-level spelling choices keyboard accessible with button semantics, focusability, Enter and Space activation.
+- Clarified that Nepali + EN preserves a small explicit common-English allowlist, not automatic language detection.
+- Extended Chromium smoke coverage for keyboard interaction, personal dictionary persistence/reset and responsive layouts.
+- Added unit tests for personal dictionary persistence, malformed data, storage failures and reset behavior.
+
+## 0.1.0 — 2026-12-12 (preview)
+- Added Python 3.10+ transliteration API, JSON mappings and lexical dictionary.
+- Added user dictionary overrides, strict/lenient modes and CLI.
+- Added optional CustomTkinter GUI and browser JavaScript demo.
+- Added anusvara/chandrabindu handling and mapped punctuation.
+- Preserved protected spans, URLs, numbers, whitespace and emoji.
+- Added Python/JavaScript regression tests, installed-wheel verification and CI matrix for Python 3.10–3.13.
+- Added reusable master project prompt at prompts/MASTER_PROJECT_PROMPT.md.
+- Added preview release notes and tag-triggered GitHub release automation.
+- Expanded the provisional Nepali linguistic review corpus and documented context-sensitive ambiguity around ma.

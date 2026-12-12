@@ -3,18 +3,17 @@
 - [x] Python API and core mappings
 - [x] Dictionary and user corrections
 - [x] CLI and packaging metadata
-- [x] Optional CustomTkinter GUI implementation
+- [x] Optional CustomTkinter GUI implementation and maintainer-attested desktop test
 - [x] JavaScript engine and cross-runtime regression tests
 - [x] Community contribution workflow and 0.1.0 preview preparation
-- [x] Native Nepali-speaker review performed (maintainer-attested; see docs/MANUAL_QA_ATTESTATION.md)
-- [x] Real desktop GUI testing performed (maintainer-attested; see docs/MANUAL_QA_ATTESTATION.md)
-- [x] GitHub Pages deployment and Chromium smoke workflow
-- [x] Context-sensitive `ma` behavior scoped to dictionary-backed locative fusion
-- [x] Browser personal dictionary persists choices locally and supports explicit reset
-- [x] Node.js tests cover personal dictionary persistence, malformed data, storage errors and reset
-- [ ] Verify latest commit CI and post-deploy browser smoke after personal dictionary addition
-- [ ] Expand case-by-case native-speaker evidence without inferring approvals
-- [ ] Publish the v0.1.0 preview through the configured tag workflow
+- [x] Native Nepali-speaker review performed (maintainer-attested; case-level evidence remains separately tracked)
+- [x] GitHub Pages deployment and post-deploy Chromium smoke workflow
+- [x] Dictionary-backed locative `ma` behavior with conservative unknown-host handling
+- [x] Browser personal dictionary with validated local persistence and explicit reset
+- [x] Keyboard-accessible word suggestion controls
+- [x] Python CI on 3.10–3.13, 28 Node.js tests, deployed browser smoke and reviewed mobile/desktop screenshots
+- [ ] Case-by-case native-speaker evidence for the linguistic corpus
+- [ ] Create and verify the v0.1.0 GitHub prerelease/tag
 - [ ] Configure PyPI trusted publishing and confirm package-name ownership/availability
 - [ ] Run full validation on the exact stable release candidate
 - [ ] Publish stable v1.0 only after every release gate is satisfied

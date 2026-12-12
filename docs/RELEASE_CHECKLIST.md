@@ -1,42 +1,42 @@
 # Release checklist
 
-## Automated checks — latest main
-- [x] CI passed on commit 66cfc897566345dee3b94f24b352716bfe756b21: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49016098332
+## Latest automated verification
+- [x] CI run 49017700242 passed on commit `0653a97c5d1a06243d774dedda31b2e3132dcb86`: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49017700242
 - [x] Python 3.10, 3.11, 3.12 and 3.13 matrix jobs all passed.
-- [x] pytest: 26 passed; Ruff: all checks passed; source and wheel distributions built; installed-wheel smoke test passed.
-- [x] Node.js tests: 24 passed, 0 failed.
-- [x] Pages deployment and post-deploy Chromium smoke passed on run 49016098350: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49016098350
-- [x] Browser smoke verifies HTTP 200, phrase conversion, word suggestions, mobile overflow, desktop two-column layout, clean console and asset loading.
-- [x] Mobile and desktop screenshots captured and visually reviewed; artifact 16634224066 (390×1413 mobile and 1280×923 desktop).
+- [x] Python tests: 26 passed per matrix job.
+- [x] Ruff checks passed.
+- [x] Source distribution and wheel built; installed-wheel smoke test passed.
+- [x] Node.js tests: 28 passed, 0 failed.
+- [x] Pages deployment and post-deploy Chromium smoke passed on run 49017700229: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49017700229
+- [x] Browser smoke verifies HTTP 200, conversion, dictionary-backed locative fusion, spelling choices, keyboard activation, personal dictionary persistence/reset, mobile overflow, desktop two-column layout, console errors and failed asset requests.
+- [x] Mobile and desktop screenshots captured and visually inspected; artifact 16635545479 (390px mobile and 1280px desktop).
 
 ## Manual validation — maintainer-attested
-- [x] Native Nepali-speaker review performed (maintainer confirmation, 2026-12-12).
-- [x] Optional desktop GUI manually tested on a real desktop (maintainer confirmation, 2026-12-12).
-- [x] Attestation and evidence boundaries recorded in [MANUAL_QA_ATTESTATION.md](MANUAL_QA_ATTESTATION.md).
-- [ ] Additional human review on the maintainer's own mobile/desktop devices is recommended but not a blocker for the automated layout gate.
-- [ ] Optional metadata such as reviewer attribution/date/scope and desktop OS/Python/dependency versions may be added if the maintainer wants a more detailed audit trail. This does not require repeating completed activities.
+- [x] Native Nepali-speaker review performed (maintainer confirmation; see [MANUAL_QA_ATTESTATION.md](MANUAL_QA_ATTESTATION.md)).
+- [x] Optional desktop GUI manually tested on a real desktop (maintainer confirmation).
+- [ ] Additional human review on the maintainer's own mobile/desktop devices is recommended but is not a blocker for the automated layout gate.
+- [ ] Optional reviewer attribution, exact review scope, desktop OS and dependency versions may be added if available; do not invent them.
 
-## Linguistic scope
-- [x] Documented the supported behavior and limitation for context-sensitive `ma`: known dictionary-backed locatives fuse; sentence-initial pronoun remains `म`; unknown host combinations are not guessed.
-- [x] Added Python/JavaScript regression tests for known locatives, pronoun cases and conservative unknown-host behavior.
-- [ ] Expand case-by-case native-speaker evidence before stable v1.0; do not change corpus verification markers without exact reviewed cases.
+## Linguistic acceptance
+- [x] Known `ma` behavior is documented and tested: sentence-initial pronoun remains `म`; known dictionary-backed locatives fuse; unknown hosts are not guessed.
+- [x] Python and JavaScript regression tests cover known locatives, pronoun cases and conservative unknown-host behavior.
+- [ ] Case-by-case corpus evidence remains open. Keep individual verification markers N unless the exact output/variant has been reviewed and recorded.
+- [ ] Review remaining regional, colloquial, inflectional and orthographic variants before stable v1.0.
 
-## Release readiness
-- [x] Stable PyPI Trusted Publishing workflow prepared using GitHub OIDC; no token stored.
-- [ ] Re-check and publish the v0.1.0 preview release; no tag/release is currently present.
-- [ ] Configure PyPI Trusted Publisher externally and confirm package-name ownership/availability.
-- [ ] Run full validation on the exact stable release candidate.
-- [ ] Publish stable release and verify public release/package artifacts after all gates are satisfied.
+## Preview and package publication
+- [x] Stable PyPI Trusted Publishing workflow prepared using GitHub OIDC; no API token stored.
+- [ ] Create the v0.1.0 preview tag/release and verify its GitHub release assets. No tag/release is currently present.
+- [ ] Configure PyPI Trusted Publisher (owner, repository, workflow filename and environment) in the maintainer's PyPI account.
+- [ ] Confirm the `nepali-translit` package name is available/owned by the maintainer.
+- [ ] Publish package only after account setup and release approval; verify public package page and installation.
 
-## Current evidence and blockers
-- CI run 49016098332 passed on 66cfc897566345dee3b94f24b352716bfe756b21 across Python 3.10–3.13.
-- Pages deployment and Chromium browser-smoke run 49016098350 passed on the same commit.
-- Screenshot artifact 16634224066 contains the reviewed mobile and desktop captures.
-- Live site: https://khemraj73-coder.github.io/nepali-translit/.
-- GitHub Releases returned an empty list and the tags reference lookup returned 404; no v0.1.0 tag/release is confirmed.
-- Stable PyPI workflow is prepared at `.github/workflows/publish.yml`; external PyPI Trusted Publisher setup and project ownership are not verified.
-- PyPI publication has not been performed.
-- Individual corpus rows remain unverified until exact case-by-case native-speaker evidence is recorded.
+## Stable v1.0
+- [ ] Complete every mandatory item above.
+- [ ] Run full validation on the exact stable release-candidate commit.
+- [ ] Update version metadata and release notes consistently.
+- [ ] Obtain explicit maintainer approval before publication.
+- [ ] Publish stable GitHub release and PyPI package only with verified permissions.
+- [ ] Verify public release artifacts and clean-environment installation.
 
 ## Release policy
-Version 0.1.0 is a provisional preview. Do not label v1.0 stable until the remaining mandatory gates above are complete and verified. Never commit publishing tokens or claim publication without checking the public artifacts.
+Version 0.1.0 remains a provisional preview. Do not label v1.0 stable while any mandatory gate remains open. Do not claim PyPI publication or release-tag creation without direct evidence.
