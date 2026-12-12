@@ -1,0 +1,46 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Khemraj Bhattarai
+/** Shared browser-side transliteration implementation. */
+export function translit(text, mode, mapping, dictionary, userDict = {}) {
+  const keys = Object.keys({ ...mapping.vowels, ...mapping.consonants, ...mapping.special })
+    .sort((a, b) => b.length - a.length);
+  const word = (input) => {
+    let value = input.replaceAll("M", "ṃ").replaceAll("H", "ḥ").toLowerCase();
+    if (dictionary[value]) return dictionary[value];
+    if (mode === "lenient") {
+      value = value.replace(/chu$/, "chhu").replace(/chan$/, "chhan").replace(/cha$/, "chha");
+    }
+    const tokens = [];
+    for (let i = 0; i < value.length;) {
+      const key = keys.find((candidate) => value.startsWith(candidate, i));
+      if (key) { tokens.push(key); i += key.length; }
+      else { tokens.push(value[i]); i += 1; }
+    }
+    let output = "";
+    for (let i = 0; i < tokens.length;) {
+      const token = tokens[i];
+      const next = tokens[i + 1];
+      if (mapping.consonants[token]) {
+        output += mapping.consonants[token];
+        if (mapping.vowels[next] !== undefined) {
+          if (next !== "a") output += mapping.matras[next];
+          i += 2;
+        } else {
+          if (mapping.consonants[next]) output += "्";
+          i += 1;
+        }
+      } else if (mapping.vowels[token] !== undefined) {
+        output += mapping.vowels[token]; i += 1;
+      } else {
+        output += mapping.special[token] ?? token; i += 1;
+      }
+    }
+    return output.replace(/अ$/, "");
+  };
+  const pattern = /(\{[^}]*\}|https?:\/\/\S+|www\.\S+|[A-Za-z~]+(?:'[A-Za-z]+)?|\d+(?:[.,:/-]\d+)*|\s+|[^A-Za-z]+)/g;
+  return String(text).replace(pattern, (token) => {
+    if (token.startsWith("{") || /^(https?:\/\/|www\.)/.test(token) || !/[A-Za-z]/.test(token[0])) return token;
+    const key = token.toLowerCase();
+    return userDict[key] ?? dictionary[key] ?? word(token);
+  });
+}
