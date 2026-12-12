@@ -7,7 +7,6 @@ const baseUrl = process.argv[2] ?? "https://khemraj73-coder.github.io/nepali-tra
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
 const pageErrors = [], consoleErrors = [], failedRequests = [];
-await page.addInitScript(() => localStorage.removeItem("nepali-translit:user-dictionary:v1"));
 page.on("pageerror", (error) => pageErrors.push(error.message));
 page.on("console", (message) => { if (message.type() === "error") consoleErrors.push(message.text()); });
 page.on("requestfailed", (request) => {
