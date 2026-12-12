@@ -22,7 +22,11 @@ try {
   assert.match(await page.locator("#status").textContent(), /रूपान्तरण पूरा भयो/);
   await page.locator("#example").click();
   await page.waitForFunction(() => document.querySelector("#output")?.textContent.includes("तपाईंको घर राम्रो छ"));
-  await page.locator("#output .word").last().click();
+  const selectableWord = page.locator("#output .word").last();
+  assert.equal(await selectableWord.getAttribute("role"), "button");
+  assert.equal(await selectableWord.getAttribute("tabindex"), "0");
+  await selectableWord.focus();
+  await page.keyboard.press("Enter");
   await page.locator("#suggestions.visible").waitFor({ state: "visible" });
   const choices = await page.locator("#choices").innerText();
   assert.match(choices, /पानी/); assert.match(choices, /पनि/);

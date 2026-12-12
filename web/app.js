@@ -33,6 +33,20 @@ function closeSuggestions() {
   choices.replaceChildren();
   output.querySelectorAll(".word.selected").forEach((node) => node.classList.remove("selected"));
 }
+function makeSelectable(span, key, current, alternatives = []) {
+  span.className = "word";
+  span.setAttribute("role", "button");
+  span.tabIndex = 0;
+  span.title = "विकल्प हेर्न ट्याप गर्नुहोस् वा Enter थिच्नुहोस्";
+  const open = () => showChoices(span, key, current, alternatives);
+  span.addEventListener("click", open);
+  span.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      open();
+    }
+  });
+}
 function showChoices(span, key, current, alternatives = []) {
   closeSuggestions();
   span.classList.add("selected");
@@ -76,16 +90,14 @@ function render() {
       const separate = convertWord(part) + whitespace + convertWord(postposition);
       const current = overrides.get(key) ?? translit(phrase, "lenient", mapping, dictionary, {}, orthographyCorrections);
       span.textContent = current;
-      span.title = "विकल्प हेर्न ट्याप गर्नुहोस्";
-      span.addEventListener("click", () => showChoices(span, key, current, [separate, phrase]));
+      makeSelectable(span, key, current, [separate, phrase]);
       output.append(span);
       i = nextIndex;
       words += 1;
       continue;
     }
     span.textContent = convertWord(part);
-    span.title = "विकल्प हेर्न ट्याप गर्नुहोस्";
-    span.addEventListener("click", () => showChoices(span, part.toLowerCase(), span.textContent));
+    makeSelectable(span, part.toLowerCase(), span.textContent);
     output.append(span);
   }
   wordCount.textContent = words + " शब्द";
