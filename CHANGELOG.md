@@ -1,10 +1,10 @@
 # Changelog
 
 ## Unreleased
-- Added a manual QA attestation record for the maintainer-confirmed native Nepali-speaker review and real desktop GUI testing.
-- Recorded latest main CI success across Python 3.10–3.13, pytest, Ruff, package build, installed-wheel smoke test and Node.js tests.
-- Updated release documentation to distinguish completed manual validation from Pages, linguistic edge-case, and publication blockers.
-- Kept context-sensitive ma behavior unchanged pending a defensible specification and Python/JavaScript parity tests.
+- Recorded successful GitHub Pages deployment and the public browser-demo URL.
+- Updated English and Nepali READMEs, roadmap, decisions, progress and release checklist to reflect current CI/Pages evidence.
+- Kept context-sensitive `ma` behavior unchanged as a documented limitation; no unsupported global substitution was introduced.
+- Updated Phase 7 instructions to respect maintainer-attested native-speaker review and desktop GUI testing without inventing per-case or environment metadata.
 
 ## 0.1.0 — 2026-12-12 (preview)
 - Added Python 3.10+ transliteration API, JSON mappings and lexical dictionary.
