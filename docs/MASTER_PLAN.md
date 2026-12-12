@@ -20,3 +20,8 @@ All tests and CI pass, package builds, Python/JS parity verified, native-speaker
 
 ## Risks
 Roman Nepali has no universal spelling standard. Schwa deletion, vowel length and aspirated consonants are ambiguous.
+
+
+## Reusable master prompt
+
+The complete, copy-ready project continuation prompt is maintained at [`prompts/MASTER_PROJECT_PROMPT.md`](../prompts/MASTER_PROJECT_PROMPT.md). Start every new AI coding session with that file and then follow [`prompts/continue.md`](../prompts/continue.md).
