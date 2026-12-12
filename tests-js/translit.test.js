@@ -16,6 +16,7 @@ test("maps punctuation and Unicode nasal markers", () => {
   assert.equal(translit("namaste.", "lenient", mapping, dictionary), "नमस्ते।");
   assert.equal(translit("maṃ", "lenient", mapping, dictionary), "मं");
   assert.equal(translit("2026.12", "lenient", mapping, dictionary), "2026.12");
+  assert.equal(translit("value 1,234.56", "lenient", mapping, dictionary), "value 1,234.56");
 });
 test("preserves protected English, URLs, numbers and emoji", () => {
   const value = translit("hello {World} https://example.com 2026 😊", "lenient", mapping, dictionary);
