@@ -5,6 +5,11 @@ from nepali_translit import translit
 from nepali_translit.engine import _correct_word, _load
 @pytest.mark.parametrize(("source","expected"),[("ma","म"),("ghar","घर"),("timi","तिमी"),("nepal","नेपाल"),("ramro","राम्रो"),("kaathmaadau","काठमाडौं"),("ma ghar jaanchu","म घर जान्छु"),("namaste","नमस्ते"),("Tapaiko","तपाईंको"),("hajurko","हजुरको"),("sampurna","सम्पूर्ण"),("sampoorna","सम्पूर्ण"),("xa","छ"),("Tapaiko ghar ramro xa","तपाईंको घर राम्रो छ")])
 def test_seed_cases(source,expected): assert translit(source)==expected
+def test_dictionary_backed_locative_phrase_and_pronoun_are_distinguished():
+    assert translit("ghar ma")=="घरमा"
+    assert translit("mero ghar ma")=="मेरो घरमा"
+    assert translit("ma ghar jaanchu")=="म घर जान्छु"
+    assert translit("ra ma")=="र म"
 def test_academy_orthography_corrections_apply_exactly():
     corrections=_load("orthography_corrections.json")
     assert len(corrections)==38

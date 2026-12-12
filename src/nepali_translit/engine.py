@@ -48,11 +48,18 @@ def _word(word:str,mode:Mode)->str:
         else: out.append(t); i+=1
     return "".join(out).removesuffix("अ")
 _PATTERN=re.compile(r"(\{[^}]*\}|https?://\S+|www\.\S+|[A-Za-z~]+(?:\x27[A-Za-z]+)?|\d+(?:[.,:/-]\d+)*|\s+|[^A-Za-z]+)")
+_LOCATIVE=re.compile(r"(?i)\b([a-z]+)(\s+)ma\b")
 def translit(text:str,mode:Mode="lenient",user_dict:dict[str,str]|None=None)->str:
-    """Convert Roman Nepali while preserving URLs, braces, numbers and symbols."""
+    """Convert Roman Nepali, using dictionary-backed fusion for known spaced locatives."""
     if not isinstance(text,str): raise TypeError("text must be a string")
     if mode not in ("strict","lenient"): raise ValueError("mode must be strict or lenient")
     custom={k.lower():v for k,v in (user_dict or {}).items()}; d=_load("dictionary.json")
+    def fuse_locative(match:re.Match[str])->str:
+        combined=(match.group(1)+"ma").lower()
+        if combined in custom: return custom[combined]
+        if combined in d: return _correct_word(d[combined])
+        return match.group(0)
+    prepared=_LOCATIVE.sub(fuse_locative,text)
     def sub(match:re.Match[str])->str:
         token=match.group(0)
         if token in _load("mapping.json")["special"]: return _load("mapping.json")["special"][token]
@@ -65,4 +72,4 @@ def translit(text:str,mode:Mode="lenient",user_dict:dict[str,str]|None=None)->st
         if key in custom: return custom[key]
         converted=d[key] if key in d else _word(token,mode)
         return _correct_word(converted)
-    return _PATTERN.sub(sub,text)
+    return _PATTERN.sub(sub,prepared)

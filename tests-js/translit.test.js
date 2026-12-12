@@ -16,6 +16,12 @@ const cases = [
 for (const [input, expected] of cases) {
   test(input + " -> " + expected, () => assert.equal(convert(input), expected));
 }
+test("dictionary-backed locative phrases do not rewrite sentence-initial pronoun ma", () => {
+  assert.equal(convert("ghar ma"), "घरमा");
+  assert.equal(convert("mero ghar ma"), "मेरो घरमा");
+  assert.equal(convert("ma ghar jaanchu"), "म घर जान्छु");
+  assert.equal(convert("ra ma"), "र म");
+});
 test("maps punctuation and Unicode nasal markers", () => {
   assert.equal(convert("namaste."), "नमस्ते।");
   assert.equal(convert("maṃ"), "मं");

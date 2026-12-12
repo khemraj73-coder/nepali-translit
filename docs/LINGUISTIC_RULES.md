@@ -15,10 +15,9 @@ These are implementation rules, not a claim that every Roman Nepali writer follo
 
 The active `data/dictionary.json` includes the first preferred spelling for
 1,652 Roman keys from NepType's project-authored common spelling preferences.
-The upstream project code and authored vocabulary are MIT-licensed; this
-repository preserves the required attribution and license in
-`data/NEPTYPE_ATTRIBUTION.md` and `data/NEPTYPE-MIT-LICENSE.txt`.
-Third-party corpus/index data from NepType is not imported.
+The upstream project code and authored vocabulary are MIT-licensed; attribution
+and license notices are preserved in `data/NEPTYPE_ATTRIBUTION.md`. Third-party
+corpus/index data from NepType is not imported.
 
 ## Academy-aligned exact-word orthography layer
 
@@ -26,30 +25,31 @@ The separate `data/orthography_corrections.json` map adapts 38 explicit
 Section 4 shuddha/ashuddha correction pairs from Varnavinyas. It is applied
 only to exact whole-word outputs after Roman-to-Devanagari lexical conversion;
 it never rewrites substrings. Python and browser JavaScript load the same JSON.
-Custom user-dictionary outputs retain precedence. The upstream MIT attribution
-and license are included in `data/VARNAVINYAS_ATTRIBUTION.md` and
-`data/VARNAVINYAS-MIT-LICENSE.txt`. This does not implement the complete
-Varnavinyas checker or all Nepal Academy rules.
+Custom user-dictionary outputs retain precedence. Upstream MIT attribution and
+license are included in `data/VARNAVINYAS_ATTRIBUTION.md`.
 
-## Confirmed implementation limitation: context-sensitive ma
+## Dictionary-backed locative fusion
 
-The dictionary currently maps the standalone token ma to म. This is appropriate in a sentence such as ma ghar jaanchu (म घर जान्छु), but the same Roman token can represent the locative postposition मा, as in ghar ma (घरमा).
-
-Because the current engine processes word tokens independently, it cannot reliably infer this distinction. Do not silently change the global ma mapping to मा; that would break pronoun use. A future fix should use a documented context-aware rule, phrase dictionary, or user correction mechanism and include Python/JavaScript parity tests.
+The Roman postposition `ma` is ambiguous: at the start of a sentence it can
+mean the pronoun `म`, while after a host word it can mean locative `मा`.
+The engine now joins a spaced host + `ma` only when the combined Roman key
+exists in the reviewed/imported lexical dictionary (for example `ghar ma`
+uses the dictionary key `gharma` and becomes `घरमा`). Unknown combinations
+remain unchanged as separate tokens; no global `ma` → `मा` substitution is
+performed. This conservative lookup does not resolve every possible host.
 
 ## Further case-level linguistic evidence needed
 
-The maintainer confirmed that native Nepali-speaker review has been performed; see docs/MANUAL_QA_ATTESTATION.md. However, the exact case-by-case approved outputs and accepted variants were not supplied. Therefore, individual rows in docs/TEST_CASES.md remain marked N until their specific review evidence is recorded.
+The maintainer confirmed native Nepali-speaker review and real-desktop GUI
+testing; see docs/MANUAL_QA_ATTESTATION.md. Exact case-by-case variants remain
+unrecorded. Roman Nepali conventions vary, and the current engine is not a
+complete grammar-aware spell checker.
 
-Areas needing explicit examples, accepted variants, or further case-level evidence:
-
+Areas needing further evidence:
 - Multi-syllable schwa deletion.
-- The ch/chh convention and verb-ending rewrites.
+- Aspirated consonant conventions and verb-ending rewrites.
 - Retroflex notation such as T/Th/D/Dh/N.
-- Anusvara and chandrabindu notation.
+- Anusvara and chandrabindu.
 - Long-vowel conventions and alternative Roman spellings.
 - Postpositions, inflections, honorifics and sentence-level context.
 - Regional and colloquial variants.
-- Naturalness and completeness of lexical dictionary entries.
-
-No provisional rule should be presented as universally correct.

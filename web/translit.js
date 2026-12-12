@@ -44,8 +44,13 @@ export function translit(text, mode, mapping, dictionary, userDict = {}, orthogr
     }
     return output.replace(/अ$/, "");
   };
+  const fuseLocative = (source) => source.replace(/\b([a-z]+)(\s+)ma\b/gi, (whole, host) => {
+    const combined = (host + "ma").toLowerCase();
+    if (Object.hasOwn(custom, combined)) return custom[combined];
+    return dictionary[combined] ? correctOrthography(dictionary[combined], orthographyCorrections) : whole;
+  });
   const pattern = /(\{[^}]*\}|https?:\/\/\S+|www\.\S+|[A-Za-z~]+(?:'[A-Za-z]+)?|\d+(?:[.,:/-]\d+)*|\s+|[^A-Za-z]+)/g;
-  return String(text).replace(pattern, (token) => {
+  return fuseLocative(String(text)).replace(pattern, (token) => {
     if (mapping.special[token]) return mapping.special[token];
     if (token.startsWith("{") || /^(https?:\/\/|www\.)/.test(token)) return token;
     if (/^\d/.test(token)) return token;
