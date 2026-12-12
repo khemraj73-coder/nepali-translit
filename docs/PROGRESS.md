@@ -2,36 +2,45 @@
 
 Last updated: 2026-12-12
 
+## Current release state
+- Version: 0.1.0 preview.
+- Preview notes: docs/releases/v0.1.0.md.
+- GitHub release automation is configured for tag v0.1.0 in .github/workflows/release.yml.
+- The tag/release itself is not yet published: the connected GitHub actions do not expose tag or release creation. Use GitHub's Releases page to create tag v0.1.0; the workflow will then publish the preview release.
+- PyPI publication has not been performed.
+
 ## Phase status
 - [x] Step 0 — project foundation and governance files
 - [x] Phase 1 — core mapping engine and tests
 - [x] Phase 2 — dictionary, user corrections and strict/lenient modes
-- [x] Phase 3 — CLI and packaging metadata
+- [x] Phase 3 — CLI and packaging
 - [x] Phase 4 — optional CustomTkinter GUI implementation
-- [x] Phase 5 — JavaScript engine and shared-fixture parity tests
-- [ ] Phase 6 — native-speaker review and v1.0 release validation
+- [x] Phase 5 — JavaScript engine and cross-runtime regression tests
+- [x] Phase 6 — community issue templates, contribution docs, preview release notes and automation
+- [ ] Stable v1.0 release validation
 
-## Verified
-- GitHub Actions Python/Node matrix passed on Python 3.10, 3.11, 3.12 and 3.13 for implementation commit a1bdd9f.
-- pytest, ruff check, python -m build and npm test all passed on all four Python versions.
-- JavaScript tests exercise the shared examples, dictionary override, protected English spans, URLs, numbers, emoji, anusvara and chandrabindu.
+## Verified CI
+Commit: 9b9ee0aa95f47464f358092ce139c622d438f162
+Workflow: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49007410949
+- Python 3.10, 3.11, 3.12 and 3.13: all jobs passed.
+- pytest: 18 passed per Python version.
+- Ruff: passed.
+- Source distribution and wheel: built successfully.
+- Wheel installation: passed; installed package successfully loaded bundled mapping/dictionary JSON.
+- Node.js: 15 tests passed per matrix job.
+- Additional coverage: punctuation mapping, Unicode anusvara, chandrabindu, decimal/grouped numbers, protected brace text, URLs, emoji, user dictionary precedence, strict/lenient behavior, CLI text/file/about.
 
-## Implemented but not yet release-verified
-- Optional GUI source exists; a desktop environment and GUI extra are needed to test it interactively.
-- Browser demo source and Pages workflow exist. Pages deployment is blocked until GitHub Pages is enabled in repository settings with GitHub Actions as the source.
-- Native-speaker review of the transliteration corpus is still pending.
+## Remaining before stable v1.0
+1. Native Nepali speakers review the test corpus and dictionary. Existing expected outputs remain marked unverified.
+2. Test the optional GUI interactively on a desktop.
+3. Enable GitHub Pages in Settings → Pages → Build and deployment → GitHub Actions, then verify the deployed site.
+4. Publish the 0.1.0 preview tag/release through GitHub Releases.
+5. Configure PyPI publishing credentials and publish only when explicitly approved.
 
 ## Community
-- Wrong-transliteration issue template and pull-request template added.
-- Issue #1 requests native-speaker review of the test corpus.
-- Issue #2 requests verified dictionary contributions and is labelled good first issue.
-
-## Next
-1. Enable Pages in Settings → Pages → Build and deployment → GitHub Actions.
-2. Complete the current Python/Node CI matrix.
-3. Obtain native-speaker review and mark only reviewed cases as verified.
-4. Verify GUI behavior and installed-wheel data access.
-5. Publish v1.0 only after every release checklist item is complete.
+- Wrong-transliteration issue template and PR template exist.
+- Issue #1 requests native-speaker review.
+- Issue #2 requests verified dictionary contributions.
 
 ## Open linguistic questions
 - Canonical Roman spellings for aspirated consonants.
