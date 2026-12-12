@@ -25,4 +25,7 @@ The maintainer confirmed that native Nepali-speaker review and real desktop GUI 
 CI run 49010264787 passed on commit 1f1a8753a5d804ef3e5900e8c8728dad90210f31 across Python 3.10–3.13, including pytest, Ruff, package build, installed-wheel smoke test and Node.js tests. Pages deployment run 49010264803 also passed on that commit after the maintainer enabled Pages with GitHub Actions as the source. The live URL is https://khemraj73-coder.github.io/nepali-translit/. Browser-level rendering and mobile checks remain unverified.
 
 ## 2026-12-12 — Context-sensitive ma behavior
-Do not globally map `ma` to `मा`, because this breaks pronoun `म`. The current token-by-token engine cannot reliably distinguish the pronoun from the locative postposition. Keep this as an explicit preview limitation until a defensible behavior is agreed and covered by matching Python/JavaScript regression tests. Do not claim the postposition case is solved.
+Do not globally map `ma` to `मा`, because this breaks pronoun `म`. The Python and JavaScript engines now support conservative dictionary-backed fusion for known spaced locatives such as `ghar ma` → `घरमा`, with matching regression tests. Unknown host combinations remain unresolved; this is partial lexical disambiguation, not full grammatical understanding.
+
+## 2026-12-12 — Phrase-aware browser rendering
+The browser UI must preserve enough phrase context to apply the shared engine's dictionary-backed locative fusion. Render known `host + ma` pairs as one output unit rather than converting every Roman word independently. Keep unknown combinations conservative.
