@@ -22,7 +22,7 @@ Validate the complete product and authorize a stable v1.0 release only when ever
 1. The maintainer-attested native-speaker review is recorded in `docs/MANUAL_QA_ATTESTATION.md`; treat the review activity as completed.
 2. Keep case-by-case corpus markers N until the exact reviewed outputs and accepted variants are available. Do not infer that every row was approved from the general attestation.
 3. Review the shipped dictionary and unresolved regional/colloquial cases before stable v1.0.
-4. Resolve the `ma` pronoun/postposition ambiguity only after a written behavior decision. Add sentence-level cases and Python/JavaScript parity tests. If no reliable general rule is agreed, explicitly document the limitation and supported correction path; do not pretend it is solved.
+4. The `ma` limitation is explicitly scoped: sentence-initial pronoun `म`, dictionary-backed known locative fusion only, and conservative behavior for unknown hosts. Keep it documented and covered by parity tests; do not claim general grammar resolution.
 5. Never change verification markers without specific evidence.
 
 ### B. Automated engineering validation
@@ -34,7 +34,8 @@ Validate the complete product and authorize a stable v1.0 release only when ever
 ### C. GUI and browser validation
 1. The maintainer has attested that the optional desktop GUI was manually tested on a real desktop. Do not request repetition solely to fill OS or dependency metadata.
 2. GitHub Pages is enabled with GitHub Actions as source. Deployment run 49010264803 succeeded on commit 1f1a8753a5d804ef3e5900e8c8728dad90210f31.
-3. Open https://khemraj73-coder.github.io/nepali-translit/ in a real browser and test conversion, assets, console/network errors, and mobile layout. A successful build job alone is not browser verification.
+3. A post-deploy Chromium smoke test in `scripts/browser-smoke.mjs` must verify HTTP status, actual phrase conversion, word suggestions, mobile overflow, desktop two-column layout, console errors and failed assets. The Pages workflow must complete both deploy and browser-smoke jobs.
+4. Keep the manual visual review gate open until a human checks the deployed page on a real browser/device; automated smoke does not replace visual judgment.
 
 ### D. Preview and package publication
 1. Re-check whether tag `v0.1.0` and its GitHub prerelease exist. At the latest audit on 2026-12-12, no tag or release was found.
@@ -54,8 +55,8 @@ Validate the complete product and authorize a stable v1.0 release only when ever
 ## Current known blockers
 
 - The maintainer has attested to native-speaker review, but the exact case-by-case approved outputs/variants are not recorded. Individual corpus markers therefore remain N.
-- The context-sensitive `ma` behavior remains an explicit limitation; no general context-aware rule is approved.
-- Pages deployment is successful, but live browser rendering, conversion, mobile layout and console/network behavior still need real-browser verification.
+- Unknown `host + ma` combinations are not generally resolved; only dictionary-backed locatives are fused.
+- Pages deployment succeeded previously; the new Chromium smoke workflow must pass, and manual visual verification remains outstanding.
 - Desktop GUI testing is maintainer-attested as complete; environment metadata was not supplied and must not be invented.
 - No `v0.1.0` tag or GitHub release was found in the latest API audit.
 - PyPI publication has not been performed; trusted publishing/credentials require confirmation.
