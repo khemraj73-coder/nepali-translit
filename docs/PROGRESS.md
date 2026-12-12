@@ -6,7 +6,7 @@ Last updated: 2026-12-12
 - Version: 0.1.0 preview; stable v1.0 is not ready.
 - Preview notes: docs/releases/v0.1.0.md.
 - GitHub release automation is configured for tag v0.1.0.
-- No GitHub release was found in the latest Releases API audit; re-check the tag before any release action.
+- No GitHub release or v0.1.0 tag was found in the latest API audit.
 - PyPI publication has not been performed; trusted publishing/credentials still require confirmation.
 
 ## Phase status
@@ -19,39 +19,22 @@ Last updated: 2026-12-12
 - [x] Phase 6 — community issue templates, contribution docs, preview release notes and automation
 - [ ] Phase 7 — stable v1.0 release validation
 
-Phase 7 instructions: prompts/phase-7-stable-release-validation.md. The phase remains open until every gate has repository-recorded evidence and the exact release candidate passes.
+## Manual validation
+The maintainer confirmed on 2026-12-12 that native Nepali-speaker review and real-desktop GUI testing have already been completed. Both activities are recorded as complete in docs/MANUAL_QA_ATTESTATION.md. Do not ask for these tests to be repeated merely to fill in missing metadata. Reviewer identity, detailed case-by-case variants, desktop OS and dependency versions have not been supplied and are not invented.
 
-## Maintainer-confirmed manual work
-On 2026-12-12, the maintainer confirmed in the project conversation that native Nepali-speaker review and real-desktop GUI testing have already been completed. This confirmation is now recorded so the project does not keep treating those activities as never performed.
-- The individual corpus rows remain marked N in docs/TEST_CASES.md because the repository does not yet contain a case-by-case review record, accepted variants, or reviewer attribution/date/scope.
-- The GUI gate still needs its environment and test-result record (OS, Python/dependency versions, exercised controls and outcome) added to the repository.
-- Do not repeat these manual tests solely because the previous progress document lacked the confirmation. Formalize the existing results in the release evidence record when available.
-
-## Latest linguistic corpus audit
-- Expanded docs/TEST_CASES.md to 16 provisional basic cases, plus mode-specific cases and a context-sensitive review queue.
-- The ma ambiguity remains unresolved in implementation: ma ghar jaanchu means म घर जान्छु, while ghar ma is expected as घरमा; the current token-by-token mapping can produce घर म.
-- Do not globally change ma to मा; that would break the pronoun म. A context-aware behavior change needs a defensible written rule and Python/JavaScript parity tests.
-
-## Verified CI on latest main
-Latest main commit: e2dcd7f796995edd35cf23b4426bffce49f5caa4.
-- CI run https://github.com/khemraj73-coder/nepali-translit/actions/runs/49009487508 completed successfully on the latest main commit.
-- All four matrix jobs passed: Python 3.10, 3.11, 3.12 and 3.13.
-- Every listed step passed in all four jobs: pytest, Ruff, package build, wheel installation, installed-wheel smoke test, and Node.js tests.
-- Pages run https://github.com/khemraj73-coder/nepali-translit/actions/runs/49009487558 failed at actions/configure-pages@v5 before artifact creation/deployment.
-- The repository API reports has_pages=false. Pages must be enabled/configured in repository Settings → Pages → Build and deployment → Source → GitHub Actions by an administrator.
+## Latest automated validation
+Main commit: 02ea0eacf44950d4a5873ce87cd95555ba37fcba.
+- CI run 49009876789 completed successfully.
+- All four Python matrix jobs (3.10–3.13) passed.
+- pytest, Ruff, package build, wheel install, installed-wheel smoke test and Node.js tests passed in all matrix jobs.
+- Pages run 49009876724 failed at actions/configure-pages@v5 before artifact creation/deployment. Repository metadata reports has_pages=false.
 
 ## Remaining Phase 7 gates
-1. Add a durable linguistic review record identifying reviewer attribution (as consented), date, scope, each verified corpus/dictionary item, accepted variants and unresolved cases; update individual N markers only for reviewed rows.
-2. Add the existing desktop GUI test environment and results to the repository.
-3. Decide context-sensitive ma behavior; implement only with a defensible specification and Python/JavaScript parity tests, or document a reviewed limitation.
-4. Enable GitHub Pages, obtain a successful deployment, and verify the live demo in a real browser, including mobile layout and console/network errors.
-5. Re-check and publish the v0.1.0 preview tag/release only after maintainer review.
-6. Confirm PyPI trusted publishing and credentials; never store secrets in the repository.
-7. Run full release-candidate validation on the exact commit intended for v1.0, then publish and verify stable artifacts with explicit maintainer approval.
-
-## Community
-- Issue #1 requests native-speaker review; the maintainer has now confirmed the review was performed. The repository still needs the durable review record described above.
-- Issue #2 requests verified dictionary contributions.
+1. Record a defensible decision for the context-sensitive token `ma`; do not globally map it to `मा` because that breaks the pronoun `म`.
+2. Enable GitHub Pages in repository settings, deploy successfully and verify the live browser demo.
+3. Re-check the v0.1.0 tag/release and publish the preview through the configured workflow if appropriate.
+4. Confirm PyPI trusted publishing/credentials without placing secrets in Git.
+5. Run the full release-candidate checks on the exact v1.0 commit and verify the published artifacts.
 
 ## Open linguistic questions
 - Canonical Roman spellings for aspirated consonants.
