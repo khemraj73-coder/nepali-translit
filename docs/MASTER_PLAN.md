@@ -27,6 +27,12 @@ All tests and CI pass on the release candidate, package builds and installed-whe
 ## Known supported limitation
 The short token `ma` is context-sensitive. Sentence-initial `ma` maps to pronoun `म`; a spaced host + `ma` is fused only when the joined lexical key exists in the dictionary (for example `ghar ma` → `घरमा`). Unknown combinations remain conservative. This is explicitly scoped partial lexical disambiguation, not a general grammar rule.
 
+## Release automation
+- The preview workflow creates a GitHub prerelease only when the `v0.1.0` tag is pushed.
+- The stable PyPI workflow uses GitHub OIDC Trusted Publishing and triggers only for a non-prerelease GitHub release.
+- PyPI owner/repository/workflow/environment registration is external and must be completed by the maintainer. No publishing token belongs in the repository.
+- A successful workflow is not enough by itself; verify the public release and package artifacts.
+
 ## Risks
 Roman Nepali has no universal spelling standard. Schwa deletion, vowel length, aspirated consonants and context-sensitive postpositions are ambiguous. Human review and external configuration cannot be replaced by automated CI.
 
