@@ -5,6 +5,10 @@ from nepali_translit import translit
 @pytest.mark.parametrize(("source","expected"),[("ma","म"),("ghar","घर"),("timi","तिमी"),("nepal","नेपाल"),("ramro","राम्रो"),("kaathmaadau","काठमाडौं"),("ma ghar jaanchu","म घर जान्छु"),("namaste","नमस्ते")])
 def test_seed_cases(source,expected): assert translit(source)==expected
 def test_user_dictionary_precedence(): assert translit("namaste",user_dict={"namaste":"नमस्कार"})=="नमस्कार"
+def test_strict_and_lenient_modes_differ():
+    assert translit("jaanchu", mode="strict") == "जान्चु"
+    assert translit("jaanchu", mode="lenient") == "जान्छु"
+
 def test_preserves_protected_content():
     output=translit("hello {World} https://example.com 2026 😊")
     for part in ("{World}","https://example.com","2026","😊"): assert part in output
