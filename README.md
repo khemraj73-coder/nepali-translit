@@ -4,7 +4,7 @@
 
 A lightweight Roman Nepali to Devanagari transliteration engine for Python developers and Nepali typists.
 
-> **Preview release 0.1.0:** the project includes a shared lexical dictionary, an exact-word orthography correction layer, maintainer-confirmed native-speaker review and real-desktop GUI testing. Per-case linguistic evidence and browser-level verification remain incomplete. This is not a stable 1.0 release.
+> **Preview release 0.1.0:** the project includes a shared lexical dictionary, an exact-word orthography correction layer, maintainer-confirmed native-speaker review and real-desktop GUI testing. Per-case linguistic evidence remains incomplete; the deployed browser flow is covered by automated Chromium smoke tests. This is not a stable 1.0 release.
 
 ## Install
 
@@ -26,7 +26,7 @@ The package has not yet been published to PyPI. Install the preview directly fro
 
 ## Browser typing pad
 
-Try the [live Nepali Translit demo](https://khemraj73-coder.github.io/nepali-translit/). The browser pad follows a NepType-inspired workflow with side-by-side Roman input and Nepali output, Nepali + EN / All Nepali modes, example and clear actions, copy feedback, and selectable word-level spelling options. It runs the typing logic locally in your browser; the interface and implementation are original to this project. Every Pages deployment is followed by an automated Chromium smoke test for phrase conversion, spelling suggestions, mobile/desktop layout, console errors and asset loading.
+Try the [live Nepali Translit demo](https://khemraj73-coder.github.io/nepali-translit/). The browser pad follows a NepType-inspired workflow with side-by-side Roman input and Nepali output, Nepali + EN / All Nepali modes, example and clear actions, copy feedback, and selectable word-level spelling options, and a personal word dictionary saved privately in that browser on that device. Choices survive reloads and can be cleared; they are not synced between devices. It runs the typing logic locally in your browser; the interface and implementation are original to this project. Every Pages deployment is followed by an automated Chromium smoke test for phrase conversion, spelling suggestions, personal dictionary persistence/reset, mobile/desktop layout, console errors and asset loading.
 
 ## Linguistic data and corrections
 
