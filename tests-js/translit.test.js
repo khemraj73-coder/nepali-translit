@@ -8,6 +8,8 @@ const cases = [
   ["ma", "म"], ["ghar", "घर"], ["timi", "तिमी"], ["nepal", "नेपाल"],
   ["jaanchu", "जान्छु"], ["ma ghar jaanchu", "म घर जान्छु"],
   ["ramro", "राम्रो"], ["kaathmaadau", "काठमाडौं"], ["maM", "मं"], ["ma~", "मँ"],
+  ["Tapaiko", "तपाईंको"], ["hajurko", "हजुरको"], ["sampurna", "सम्पूर्ण"],
+  ["sampoorna", "सम्पूर्ण"], ["xa", "छ"], ["Tapaiko ghar ramro xa", "तपाईंको घर राम्रो छ"],
 ];
 for (const [input, expected] of cases) {
   test(input + " -> " + expected, () => assert.equal(translit(input, "lenient", mapping, dictionary), expected));
