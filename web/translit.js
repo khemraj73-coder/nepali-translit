@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Khemraj Bhattarai
+/** Apply reviewed exact-word Nepali spelling corrections. */
+export function correctOrthography(text, corrections = {}) {
+  return text.replace(/[\u0900-\u097F]+/gu, (word) => corrections[word] ?? word);
+}
 /** Shared browser-side transliteration implementation. */
-export function translit(text, mode, mapping, dictionary, userDict = {}) {
+export function translit(text, mode, mapping, dictionary, userDict = {}, orthographyCorrections = {}) {
   if (typeof text !== "string") throw new TypeError("text must be a string");
   if (mode !== "strict" && mode !== "lenient") throw new RangeError("mode must be strict or lenient");
   const custom = Object.fromEntries(Object.entries(userDict).map(([key, value]) => [key.toLowerCase(), value]));
@@ -47,6 +51,8 @@ export function translit(text, mode, mapping, dictionary, userDict = {}) {
     if (/^\d/.test(token)) return token;
     if (!/[A-Za-z]/.test(token[0])) return Array.from(token, (char) => mapping.special[char] ?? char).join("");
     const key = token.toLowerCase();
-    return custom[key] ?? dictionary[key] ?? word(token);
+    if (Object.hasOwn(custom, key)) return custom[key];
+    const converted = dictionary[key] ?? word(token);
+    return correctOrthography(converted, orthographyCorrections);
   });
 }

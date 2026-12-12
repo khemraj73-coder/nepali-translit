@@ -6,7 +6,7 @@
 - Consonants generally carry an inherent vowel unless a following consonant or word-final rule changes the output.
 - Final inherent schwa is suppressed by the current engine.
 - Lenient mode rewrites common -chu, -cha and -chan endings to aspirated chh forms where intended.
-- Lexical exceptions are stored in the dictionary at data/dictionary.json.
+- Lexical exceptions are stored in data/dictionary.json.
 - User dictionary entries take precedence over built-in lexical entries.
 
 These are implementation rules, not a claim that every Roman Nepali writer follows the same convention.
@@ -20,11 +20,16 @@ repository preserves the required attribution and license in
 `data/NEPTYPE_ATTRIBUTION.md` and `data/NEPTYPE-MIT-LICENSE.txt`.
 Third-party corpus/index data from NepType is not imported.
 
-The import is a first-choice lexical layer, not a claim that all entries are
-formal, contextually correct, or universally preferred. Existing local entries
-win; local corrections include `hajurko` → `हजुरको` and
-`sampurna` / `sampoorna` → `सम्पूर्ण`. Python and browser JavaScript use
-the same JSON dictionary, so both runtimes receive the same lexical fixes.
+## Academy-aligned exact-word orthography layer
+
+The separate `data/orthography_corrections.json` map adapts 38 explicit
+Section 4 shuddha/ashuddha correction pairs from Varnavinyas. It is applied
+only to exact whole-word outputs after Roman-to-Devanagari lexical conversion;
+it never rewrites substrings. Python and browser JavaScript load the same JSON.
+Custom user-dictionary outputs retain precedence. The upstream MIT attribution
+and license are included in `data/VARNAVINYAS_ATTRIBUTION.md` and
+`data/VARNAVINYAS-MIT-LICENSE.txt`. This does not implement the complete
+Varnavinyas checker or all Nepal Academy rules.
 
 ## Confirmed implementation limitation: context-sensitive ma
 

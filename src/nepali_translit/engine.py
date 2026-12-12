@@ -9,11 +9,14 @@ from pathlib import Path
 from typing import Literal
 Mode=Literal["strict","lenient"]
 _DATA=Path(__file__).with_name("data")
-@lru_cache(maxsize=2)
+@lru_cache(maxsize=4)
 def _load(name:str)->dict:
     for path in (_DATA/name,Path(__file__).resolve().parents[2]/"data"/name):
         if path.exists(): return json.loads(path.read_text(encoding="utf-8"))
     raise FileNotFoundError(name)
+def _correct_word(word:str)->str:
+    """Apply a reviewed exact-word orthography correction, never a substring rewrite."""
+    return _load("orthography_corrections.json").get(word,word)
 def _tokens(text:str,mapping:dict[str,str])->list[str]:
     keys=sorted(mapping,key=len,reverse=True); out=[]; i=0
     while i<len(text):
@@ -60,6 +63,6 @@ def translit(text:str,mode:Mode="lenient",user_dict:dict[str,str]|None=None)->st
             return "".join(special.get(char,char) for char in token)
         key=token.lower()
         if key in custom: return custom[key]
-        if key in d: return d[key]
-        return _word(token,mode)
+        converted=d[key] if key in d else _word(token,mode)
+        return _correct_word(converted)
     return _PATTERN.sub(sub,text)
