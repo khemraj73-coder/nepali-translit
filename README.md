@@ -8,7 +8,9 @@ A lightweight Roman Nepali to Devanagari transliteration engine for Python devel
 
 ## Install
 
-    pip install nepali-translit
+The package has not yet been published to PyPI. Install the preview directly from GitHub:
+
+    pip install git+https://github.com/khemraj73-coder/nepali-translit.git
 
 ## Quick start
 
@@ -24,7 +26,7 @@ A lightweight Roman Nepali to Devanagari transliteration engine for Python devel
 
 ## Desktop GUI
 
-Install the optional GUI extra with `pip install nepali-translit[gui]` and run `python -m nepali_translit.gui`.
+Install the optional GUI extra with `pip install "nepali-translit[gui] @ git+https://github.com/khemraj73-coder/nepali-translit.git"` and run `python -m nepali_translit.gui`.
 
 ## Browser demo
 
