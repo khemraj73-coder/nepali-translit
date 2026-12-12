@@ -32,3 +32,6 @@ The browser UI must preserve enough phrase context to apply the shared engine's 
 
 ## 2026-12-12 — Testable browser phrase detection
 The known-locative phrase scanner is a pure exported helper in `web/translit.js`. The browser UI consumes this helper, and Node.js tests cover dictionary-backed matches, unknown hosts, pronoun cases, whitespace, and invalid separators. This keeps phrase-boundary behavior testable without requiring a browser DOM.
+
+## 2026-12-12 — Stable PyPI publishing
+Prepare PyPI publication through GitHub OIDC Trusted Publishing rather than a long-lived API token. The workflow triggers only on a non-prerelease GitHub release, checks the release tag against `pyproject.toml`, and builds the package before publishing. The maintainer must configure the PyPI Trusted Publisher (owner, repository, workflow filename and `pypi` environment) externally; this repository cannot perform or verify that account-level step. See `docs/PYPI_PUBLISHING.md`.
