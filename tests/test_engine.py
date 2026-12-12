@@ -9,6 +9,11 @@ def test_strict_and_lenient_modes_differ():
     assert translit("jaanchu", mode="strict") == "जान्चु"
     assert translit("jaanchu", mode="lenient") == "जान्छु"
 
+def test_nasalization_markers():
+    assert translit("maM") == "मं"
+    assert translit("ma~") == "मँ"
+    assert translit("maH") == "मः"
+
 def test_preserves_protected_content():
     output=translit("hello {World} https://example.com 2026 😊")
     for part in ("{World}","https://example.com","2026","😊"): assert part in output
