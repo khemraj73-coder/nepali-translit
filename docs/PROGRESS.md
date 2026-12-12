@@ -20,8 +20,8 @@ Last updated: 2026-12-12
 - [ ] Stable v1.0 release validation
 
 ## Verified CI
-Commit: 9b9ee0aa95f47464f358092ce139c622d438f162
-Workflow: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49007410949
+Commit: ddbabe61f187351bc5c02e61e8ea4b9e7c14fc74
+Workflow: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49007619392
 - Python 3.10, 3.11, 3.12 and 3.13: all jobs passed.
 - pytest: 18 passed per Python version.
 - Ruff: passed.
