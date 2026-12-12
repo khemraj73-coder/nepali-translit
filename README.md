@@ -20,6 +20,14 @@ A lightweight Roman Nepali to Devanagari transliteration engine for Python devel
     echo "namaste" | nepali-translit
     nepali-translit --file input.txt
 
+## Desktop GUI
+
+Install the optional GUI extra with `pip install nepali-translit[gui]` and run `python -m nepali_translit.gui`.
+
+## Browser demo
+
+The demo source is in the `web/` directory. GitHub Pages deployment is configured through Actions; enable Pages to use GitHub Actions as the deployment source.
+
 ## Modes and corrections
 
     translit("...", mode="strict")
