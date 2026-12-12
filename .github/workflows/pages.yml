@@ -19,6 +19,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - run: mkdir -p _site/web _site/data
       - run: cp index.html _site/index.html
       - run: cp web/* _site/web/
