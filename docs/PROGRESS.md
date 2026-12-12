@@ -1,6 +1,6 @@
 # Project progress
 
-Last updated: 2026-12-12 (release audit)
+Last updated: 2026-12-12 (linguistic and release audit)
 
 ## Current release state
 - Package version: 0.1.0 preview; stable v1.0 is not ready.
@@ -18,7 +18,7 @@ Last updated: 2026-12-12 (release audit)
 - [ ] Phase 7 — stable v1.0 release validation and external release gates
 
 ## Latest verified commit
-`ebcc714458d78bbfc857b1b4264584bb8ae0050b` (latest main; release-audit documentation updates)
+`15f71541fb84a0e136460acc6fd8f2ab5fe99cab` (latest main; linguistic review and release checklist updates)
 
 - Application-code commit `7f76e77` CI run 49018074714 passed all four Python matrix jobs (3.10, 3.11, 3.12 and 3.13); each job completed pytest, Ruff, sdist/wheel build, installed-wheel smoke and Node.js test steps successfully. Latest documentation-only commit `ebcc714` CI run 49019204609 also passed.
 - Each Python matrix job passed 26 tests, Ruff, source/wheel builds and installed-wheel smoke test.
@@ -42,11 +42,12 @@ Last updated: 2026-12-12 (release audit)
 - 38 exact whole-word orthography corrections adapted from Varnavinyas Section 4 with MIT attribution.
 - Python and browser JavaScript share the same mapping, dictionary and correction data.
 - Native Nepali-speaker review and real desktop GUI testing are maintainer-attested as completed.
-- Exact case-by-case reviewer outputs and accepted variants are not recorded; corpus rows remain N. Do not invent linguistic verification.
+- Engineering and language-consistency audit recorded in `docs/LINGUISTIC_REVIEW.md`; the audit covers current regression cases, ambiguity handling, strict/lenient behavior and scope limitations.
+- Maintainer-attested native-speaker review remains recorded as complete. Exact case-by-case reviewer outputs and accepted variants are not recorded; corpus rows remain N. Do not invent linguistic verification.
 
 ## Remaining release gates
 1. Configure PyPI Trusted Publisher externally and confirm package-name ownership/availability. The exact PyPI project URL was inaccessible and search results did not establish availability; this is not proof the name is free.
 2. Optional: create and verify the v0.1.0 GitHub prerelease/tag; current Git refs query returned no tags and releases API returned an empty list. The connected GitHub actions available here do not include tag/release creation.
-3. Obtain case-specific linguistic evidence for any corpus rows claimed as reviewed; keep unsupported rows N.
+3. Record case-specific native-speaker acceptance evidence for corpus rows before marking them verified; keep unsupported rows N.
 4. Run full validation on the exact stable v1.0 release candidate.
 5. Publish stable v1.0 only after all mandatory gates and explicit release approval.
