@@ -31,6 +31,12 @@ Main commit: 1f1a8753a5d804ef3e5900e8c8728dad90210f31.
 - Public URL: https://khemraj73-coder.github.io/nepali-translit/
 - Live browser verification is still pending; the available browser inspection returned an access error, which is not evidence that the deployed site is broken. Verify the site manually in a browser, including mobile layout and console/network errors.
 
+## Latest linguistic accuracy update
+- Imported 1,652 first-choice spellings from NepType's MIT-licensed authored preference data into the shared dictionary used by Python and browser JavaScript.
+- Added local corrections for `hajurko`, `sampurna` and `sampoorna`; regression cases also cover `Tapaiko` and `xa`.
+- Upstream attribution and MIT license are included with package data. Third-party NepType corpora/indexes were not copied.
+- CI validation for this update is pending the resulting commit.
+
 ## Remaining Phase 7 gates
 1. Record a defensible decision for the context-sensitive token `ma`; do not globally map it to `मा` because that breaks the pronoun `म`.
 2. Verify the deployed Pages site in a real browser, including mobile layout and console/network errors.
