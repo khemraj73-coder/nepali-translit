@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0 — 2026-12-12 (release candidate)
+- Promoted the verified project state to the 1.0.0 release candidate at the maintainer's confirmation.
+- Retained the audited transliteration engine, Python package, CLI, optional GUI, browser typing pad and automated validation workflows.
+- Publication is pending creation of the matching stable GitHub release and successful PyPI Trusted Publishing upload.
+
+
 ## Unreleased — release-readiness audit
 - Re-verified latest main CI (Python 3.10–3.13 matrix) and GitHub Pages deployment/browser smoke; both workflows passed on commit `7f76e7719c4f8a78b27ba12d107b2675e0b81058`.
 - Confirmed no Git tags or GitHub releases are currently published. PyPI package-name availability and Trusted Publisher setup remain unverified; stable v1.0 remains blocked by case-level linguistic evidence.
