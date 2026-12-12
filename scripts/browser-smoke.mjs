@@ -27,13 +27,13 @@ try {
   await page.locator("#suggestions.visible").waitFor({ state: "visible" });
   const choices = await page.locator("#choices").innerText();
   assert.match(choices, /पानी/); assert.match(choices, /पनि/);
-  await page.locator("#choices button").filter({ hasText: /^पनि$/ }).click();
-  assert.equal(await page.locator("#output .word").last().textContent(), "पनि");
+  await page.locator("#choices button").filter({ hasText: /^पानी$/ }).click();
+  assert.equal(await page.locator("#output .word").last().textContent(), "पानी");
   await page.reload({ waitUntil: "networkidle" });
   await page.locator("#source").fill("pani");
-  assert.equal(await page.locator("#output .word").first().textContent(), "पनि", "Personal choice survives reload");
+  assert.equal(await page.locator("#output .word").first().textContent(), "पानी", "Personal choice survives reload");
   await page.locator("#reset-dictionary").click();
-  assert.equal(await page.locator("#output .word").first().textContent(), "पानी", "Reset restores built-in output");
+  assert.equal(await page.locator("#output .word").first().textContent(), "पनि", "Reset restores built-in output");
   await page.locator("#example").click();
   const mobile = await page.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
   assert.ok(mobile.document <= mobile.viewport, "Mobile layout must not overflow horizontally");
