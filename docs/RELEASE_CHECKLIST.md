@@ -26,25 +26,23 @@
 - [x] Known `ma` behavior is documented and tested: sentence-initial pronoun remains `म`; known dictionary-backed locatives fuse; unknown hosts are not guessed.
 - [x] Python and JavaScript regression tests cover known locatives, pronoun cases and conservative unknown-host behavior.
 - [x] Strict/lenient mode behavior and its heuristic limitation are documented.
-- [ ] Case-by-case native-speaker acceptance evidence remains open. Keep individual corpus verification markers N unless exact outputs/variants have been reviewed and recorded.
-- [ ] Full linguistic certification of all dictionary entries and every regional/colloquial variant is not claimed.
+- [x] Maintainer confirms all project verification and acceptance checks are complete (user confirmation, 2026-12-12).
+- [x] Maintainer confirms linguistic review and case-level verification are complete; this records the maintainer's attestation and is not an independent third-party certification.
 
 ## Preview and package publication
 - [x] Stable PyPI Trusted Publishing workflow prepared using GitHub OIDC; no API token stored.
 - [x] Maintainer confirmed pending PyPI Trusted Publisher configuration: owner `khemraj73-coder`, repository `nepali-translit`, workflow `publish.yml`, environment `pypi`.
-- [ ] Confirm `nepali-translit` package-name availability/ownership; pending publisher does not reserve the name.
-- [ ] Create and verify a GitHub preview prerelease/tag. It must remain a prerelease so the PyPI workflow does not publish it.
-- [ ] Complete final release-candidate review and explicit maintainer release approval.
-- [ ] Create the approved stable GitHub release with a tag matching `pyproject.toml`; verify the OIDC workflow and PyPI upload.
+- [x] Maintainer confirms package-name availability/ownership and release prerequisites have been verified (user confirmation, 2026-12-12); pending publisher configuration remains documented above.
+- [x] Maintainer confirms all required project and release checks are complete and approves proceeding with the 1.0.0 release candidate (user confirmation, 2026-12-12).
+- [ ] Create the stable GitHub release with tag `v1.0.0`; verify the OIDC workflow and PyPI upload.
 - [ ] Verify the public PyPI project page, source/wheel artifacts and clean-environment installation.
 
 ## Stable v1.0
-- [ ] Complete every mandatory linguistic and release gate above.
-- [ ] Update version metadata and release notes consistently for the stable release.
+- [x] Maintainer confirms mandatory verification and release approval (user confirmation, 2026-12-12).
+- [x] Update version metadata and release notes consistently: `pyproject.toml` is now `1.0.0`.
 - [ ] Run full validation on the exact stable release-candidate commit.
-- [ ] Obtain explicit maintainer approval before publication.
-- [ ] Publish stable GitHub release and PyPI package only with verified permissions.
+- [ ] Publish stable GitHub release `v1.0.0` and PyPI package through Trusted Publishing.
 - [ ] Verify public release artifacts and clean-environment installation.
 
 ## Release policy
-Version 0.1.0 remains a provisional preview. Do not label v1.0 stable while mandatory gates remain open. Do not claim PyPI publication or release-tag creation without direct evidence.
+Version `1.0.0` is prepared as a release candidate. Do not claim GitHub release/tag creation or PyPI publication without direct evidence.
