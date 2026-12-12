@@ -27,14 +27,14 @@ test("personal dictionary persists valid entries and normalizes Roman keys", () 
 test("personal dictionary ignores malformed and unsafe entries", () => {
   const storage = memoryStorage({
     [USER_DICTIONARY_STORAGE_KEY]: JSON.stringify({
-      "valid-key": "ठीक",
+      "validkey": "ठीक",
       "not valid": "अमान्य",
       empty: "  ",
       number: 42,
       long: "x".repeat(257),
     }),
   });
-  assert.deepEqual([...loadUserDictionary(storage)], [["valid-key", "ठीक"]]);
+  assert.deepEqual([...loadUserDictionary(storage)], [["validkey", "ठीक"]]);
 });
 
 test("corrupt storage and unavailable storage fail safely", () => {
