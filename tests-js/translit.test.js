@@ -25,6 +25,14 @@ test("preserves protected English, URLs, numbers and emoji", () => {
   assert.ok(value.includes("2026"));
   assert.ok(value.includes("😊"));
 });
+test("strict mode keeps ch unaspirated", () => {
+  assert.equal(translit("jaanchu", "strict", mapping, dictionary), "जान्चु");
+  assert.equal(translit("jaanchu", "lenient", mapping, dictionary), "जान्छु");
+});
+test("validates API arguments", () => {
+  assert.throws(() => translit(null, "lenient", mapping, dictionary), TypeError);
+  assert.throws(() => translit("test", "other", mapping, dictionary), RangeError);
+});
 test("user dictionary overrides built-in dictionary", () => {
-  assert.equal(translit("namaste", "lenient", mapping, dictionary, { namaste: "नमस्कार" }), "नमस्कार");
+  assert.equal(translit("namaste", "lenient", mapping, dictionary, { NAMASTE: "नमस्कार" }), "नमस्कार");
 });
