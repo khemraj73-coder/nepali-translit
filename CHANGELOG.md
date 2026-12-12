@@ -9,4 +9,5 @@
 - Added Python/JavaScript regression tests, installed-wheel verification and CI matrix for Python 3.10–3.13.
 - Added reusable master project prompt at prompts/MASTER_PROJECT_PROMPT.md.
 - Added preview release notes and tag-triggered GitHub release automation.
+- Expanded the provisional Nepali linguistic review corpus and documented context-sensitive ambiguity around ma.
 - Linguistic corpus remains provisional; native-speaker review is required before stable v1.0.
