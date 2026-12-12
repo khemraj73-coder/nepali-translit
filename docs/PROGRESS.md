@@ -12,9 +12,8 @@ Last updated: 2026-12-12
 - [ ] Phase 6 — native-speaker review and v1.0 release validation
 
 ## Verified
-- GitHub Actions Python/Node matrix is running against the current implementation.
-- On Python 3.12 and 3.13, pytest, ruff check, python -m build and npm test all passed.
-- The previous complete Python-only matrix passed on Python 3.10, 3.11, 3.12 and 3.13.
+- GitHub Actions Python/Node matrix passed on Python 3.10, 3.11, 3.12 and 3.13 for implementation commit a1bdd9f.
+- pytest, ruff check, python -m build and npm test all passed on all four Python versions.
 - JavaScript tests exercise the shared examples, dictionary override, protected English spans, URLs, numbers, emoji, anusvara and chandrabindu.
 
 ## Implemented but not yet release-verified
