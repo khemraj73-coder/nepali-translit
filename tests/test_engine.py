@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Khemraj Bhattarai
+import pytest
+from nepali_translit import translit
+@pytest.mark.parametrize(("source","expected"),[("ma","म"),("ghar","घर"),("timi","तिमी"),("nepal","नेपाल"),("ramro","राम्रो"),("kaathmaadau","काठमाडौं"),("ma ghar jaanchu","म घर जान्छु"),("namaste","नमस्ते")])
+def test_seed_cases(source,expected): assert translit(source)==expected
+def test_user_dictionary_precedence(): assert translit("namaste",user_dict={"namaste":"नमस्कार"})=="नमस्कार"
+def test_preserves_protected_content():
+    output=translit("hello {World} https://example.com 2026 😊")
+    for part in ("{World}","https://example.com","2026","😊"): assert part in output
+def test_invalid_mode():
+    with pytest.raises(ValueError): translit("hello",mode="invalid")
+def test_non_string():
+    with pytest.raises(TypeError): translit(None)
