@@ -1,7 +1,34 @@
 # nepali-translit
 
-A lightweight Roman Nepali to Devanagari transliteration engine.
+**Created and maintained by Khemraj Bhattarai**
 
-खेमराज भट्टराई द्वारा निर्मित र सञ्चालित.
+A lightweight Roman Nepali to Devanagari transliteration engine for Python developers and Nepali typists.
 
-The project is being initialized. See the project plan in the next commit.
+## Install
+
+    pip install nepali-translit
+
+## Quick start
+
+    from nepali_translit import translit
+    print(translit("ma ghar jaanchu"))
+    # म घर जान्छु
+
+## CLI
+
+    nepali-translit "ma ghar jaanchu"
+    echo "namaste" | nepali-translit
+    nepali-translit --file input.txt
+
+## Modes and corrections
+
+    translit("...", mode="strict")
+    translit("...", user_dict={"mero": "मेरो"})
+
+The linguistic rules are provisional; see docs/LINGUISTIC_RULES.md and docs/TEST_CASES.md. Native-speaker verification is still required.
+
+## Contact
+
+Khemraj Bhattarai — Khemraj73@gmail.com
+
+© 2026 Khemraj Bhattarai
