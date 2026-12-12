@@ -26,7 +26,7 @@ Install the optional GUI extra with `pip install nepali-translit[gui]` and run `
 
 ## Browser demo
 
-The demo source is in the `web/` directory. GitHub Pages deployment is configured through Actions; enable Pages to use GitHub Actions as the deployment source.
+The demo source is in the `web/` directory. GitHub Pages deployment is configured through Actions. In repository Settings → Pages → Build and deployment, select GitHub Actions to activate publishing.
 
 ## Modes and corrections
 
