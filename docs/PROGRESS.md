@@ -4,8 +4,8 @@ Last updated: 2026-12-12
 
 ## Current release state
 - Version: 0.1.0 preview; stable v1.0 is not ready.
-- GitHub release automation is configured for tag v0.1.0.
-- PyPI publication has not been performed; trusted publishing/credentials still require confirmation.
+- GitHub release automation is configured for tag v0.1.0; no tag/release currently confirmed.
+- PyPI publication has not been performed; Trusted Publisher account setup remains external.
 
 ## Phase status
 - [x] Project foundation and governance
@@ -19,11 +19,12 @@ Last updated: 2026-12-12
 - Updated `web/app.js` to render known dictionary-backed `host + ma` pairs as one output unit through that helper.
 - Added Node.js tests for known `gharma`, multi-space handling, unknown hosts, sentence-initial `ma`, and invalid separators.
 - Scoped the `ma` behavior explicitly: known dictionary-backed locatives fuse; unknown hosts remain separate; this is not a full grammar rule.
-- Added `scripts/browser-smoke.mjs` using Playwright and extended the Pages workflow to run Chromium against the deployed site after every deployment. It checks HTTP 200, phrase conversion, suggestions, mobile overflow, desktop columns, console errors and failed asset requests.
-- The browser smoke workflow has been committed but its first run is pending; do not report it as passed yet.
-- CI run 49014764405 passed Python 3.10–3.13, Ruff, package build/install, installed-wheel smoke test and Node.js tests.
-- Pages deployment run 49014764407 passed before the new Chromium smoke step was added.
-- A new CI/Pages run is triggered by the current workflow and documentation commits; verify its final result before claiming validation.
+- Added `scripts/browser-smoke.mjs` using Playwright and extended the Pages workflow to run Chromium against the deployed site after every deployment.
+- Browser smoke passed on run 49015099907. The logged assertions cover conversion, phrase fusion, suggestions, mobile layout, desktop layout and clean console/network.
+- Pages deploy and browser smoke passed on run 49015122903.
+- CI passed on commit dd75eae5594fdcf5b4853ae40efa2b73b037d1f8, run 49015198756, across Python 3.10–3.13 with pytest, Ruff, build, wheel installation, smoke test and npm tests.
+- Latest Pages run 49015198725 is still completing at the time of this update.
+- Added a stable-release-only PyPI Trusted Publishing workflow using GitHub OIDC and documented the one-time external setup in `docs/PYPI_PUBLISHING.md`. No token is stored and no publication was attempted.
 
 ## Manual validation
 The maintainer confirmed native Nepali-speaker review and real-desktop GUI testing on 2026-12-12. Do not ask for these activities to be repeated. Case-by-case variants and environment metadata remain unrecorded.
@@ -43,8 +44,8 @@ The maintainer confirmed native Nepali-speaker review and real-desktop GUI testi
 - Python and browser JavaScript share the same dictionary and orthography rules.
 
 ## Remaining release gates
-1. Confirm latest CI and the new post-deploy Chromium browser smoke workflow pass.
-2. Verify deployed browser demo visually; automated smoke is now added for repeatable core checks.
-3. Expand native-speaker verified phrase corpus without inventing per-case approvals.
-4. Re-check the v0.1.0 tag and GitHub prerelease state; confirm PyPI trusted publishing and credentials.
-5. Run full release-candidate checks on the exact v1.0 commit.
+1. Confirm latest Pages run 49015198725 completes successfully.
+2. Human visual review of the deployed demo remains optional/unverified; automated Chromium behavior/layout checks passed.
+3. Expand case-by-case native-speaker evidence without inventing approvals.
+4. Configure PyPI Trusted Publisher and confirm package ownership/availability.
+5. Re-check preview release/tag and run exact stable-release validation before any publication.
