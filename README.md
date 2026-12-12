@@ -26,7 +26,7 @@ The package has not yet been published to PyPI. Install the preview directly fro
 
 ## Browser typing pad
 
-Try the [live Nepali Translit demo](https://khemraj73-coder.github.io/nepali-translit/). The browser pad follows a NepType-inspired workflow with side-by-side Roman input and Nepali output, Nepali + EN / All Nepali modes, example and clear actions, copy feedback, and selectable word-level spelling options. It runs the typing logic locally in your browser; the interface and implementation are original to this project.
+Try the [live Nepali Translit demo](https://khemraj73-coder.github.io/nepali-translit/). The browser pad follows a NepType-inspired workflow with side-by-side Roman input and Nepali output, Nepali + EN / All Nepali modes, example and clear actions, copy feedback, and selectable word-level spelling options. It runs the typing logic locally in your browser; the interface and implementation are original to this project. Every Pages deployment is followed by an automated Chromium smoke test for phrase conversion, spelling suggestions, mobile/desktop layout, console errors and asset loading.
 
 ## Linguistic data and corrections
 
