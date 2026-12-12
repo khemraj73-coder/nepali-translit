@@ -52,6 +52,7 @@ def translit(text:str,mode:Mode="lenient",user_dict:dict[str,str]|None=None)->st
     custom={k.lower():v for k,v in (user_dict or {}).items()}; d=_load("dictionary.json")
     def sub(match:re.Match[str])->str:
         token=match.group(0)
+        if token in _load("mapping.json")["special"]: return _load("mapping.json")["special"][token]
         if token.startswith("{") or token.startswith(("http://","https://","www.")) or not token[0].isascii() or not token[0].isalpha(): return token
         key=token.lower()
         if key in custom: return custom[key]
