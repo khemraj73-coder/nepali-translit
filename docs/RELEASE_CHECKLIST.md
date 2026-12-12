@@ -13,7 +13,7 @@
 - [x] Mobile and desktop screenshots were captured and visually inspected.
 - [x] Latest main commit `c4ce81bf34d65a064d50893bf886102b969a5e61` passed CI run 49022307373 (success) and Pages run 49022307424 (success); both workflows completed on 2026-12-12.
 - [x] The latest documentation-only commit was validated by both automated workflows; application-code test coverage remains recorded above.
-- [ ] Re-run full CI and Pages validation on the final release-candidate commit.
+- [x] Final release-candidate commit `6049d4e35084974cca5bf1fc373eece8b82483f0` passed CI run 49022733913 (success) and Pages run 49022733920 (success), both completed on 2026-12-12.
 
 ## Manual validation — maintainer-attested
 - [x] Native Nepali-speaker review performed (maintainer confirmation; see [MANUAL_QA_ATTESTATION.md](MANUAL_QA_ATTESTATION.md)).
@@ -40,7 +40,7 @@
 ## Stable v1.0
 - [x] Maintainer confirms mandatory verification and release approval (user confirmation, 2026-12-12).
 - [x] Update version metadata and release notes consistently: `pyproject.toml` is now `1.0.0`.
-- [ ] Run full validation on the exact stable release-candidate commit.
+- [x] Run full validation on the exact stable release-candidate commit: CI and Pages both passed on `6049d4e35084974cca5bf1fc373eece8b82483f0`.
 - [ ] Publish stable GitHub release `v1.0.0` and PyPI package through Trusted Publishing.
 - [ ] Verify public release artifacts and clean-environment installation.
 
