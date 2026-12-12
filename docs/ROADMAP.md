@@ -1,10 +1,11 @@
 # Roadmap
 
-- [x] Initial Python API and mappings
+- [x] Python API and core mappings
 - [x] Dictionary and user corrections
 - [x] CLI and packaging metadata
-- [ ] Optional GUI validation
-- [ ] JavaScript parity and Pages deployment
-- [ ] Native-speaker review
-- [ ] Build and publish wheel
-- [ ] v1.0 release gates
+- [x] Optional CustomTkinter GUI implementation
+- [x] JavaScript engine and shared-fixture tests
+- [ ] Activate and verify GitHub Pages deployment
+- [ ] Native-speaker review of linguistic test corpus
+- [ ] Verify GUI interaction and installed-wheel data access
+- [ ] Publish v1.0 after every release gate is satisfied
