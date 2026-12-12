@@ -10,7 +10,7 @@ Python API, longest-match rules, built-in and user dictionaries, CLI, optional G
 Machine translation, grammar correction, speech recognition, cloud dependencies, or claims of perfect disambiguation.
 
 ## Architecture
-Protected-span scanner -> user dictionary -> built-in dictionary -> longest-match rules. Shared JSON data powers Python and JavaScript.
+Protected-span scanner -> user dictionary -> built-in dictionary -> longest-match rules. Shared JSON data powers Python and JavaScript. The browser UI uses a pure, tested phrase-boundary helper so known lexical locatives retain context.
 
 ## Phases
 1. Rule engine and tests.
@@ -22,7 +22,10 @@ Protected-span scanner -> user dictionary -> built-in dictionary -> longest-matc
 7. Stable v1.0 release validation and evidence-backed publication.
 
 ## Exit criteria
-All tests and CI pass on the release candidate, package builds and installed-wheel resource loading work, Python/JavaScript parity is verified, the maintainer-attested native-speaker review is accurately recorded and case-level outputs are evidenced wherever claimed, GUI interaction is tested on a real desktop (maintainer-attested), GitHub Pages deployment and real-browser behavior are verified, and every release checklist item is complete. Publication requires maintainer approval and working permissions/credentials.
+All tests and CI pass on the release candidate, package builds and installed-wheel resource loading work, Python/JavaScript parity is verified, the maintainer-attested native-speaker review is accurately recorded and case-level outputs are evidenced wherever claimed, GUI interaction is tested on a real desktop (maintainer-attested), GitHub Pages deployment succeeds, a Chromium browser smoke test validates deployed conversion/suggestions/responsive layout/console and network health, manual visual review is recorded, and every release checklist item is complete. Publication requires maintainer approval and working permissions/credentials.
+
+## Known supported limitation
+The short token `ma` is context-sensitive. Sentence-initial `ma` maps to pronoun `म`; a spaced host + `ma` is fused only when the joined lexical key exists in the dictionary (for example `ghar ma` → `घरमा`). Unknown combinations remain conservative. This is explicitly scoped partial lexical disambiguation, not a general grammar rule.
 
 ## Risks
 Roman Nepali has no universal spelling standard. Schwa deletion, vowel length, aspirated consonants and context-sensitive postpositions are ambiguous. Human review and external configuration cannot be replaced by automated CI.
