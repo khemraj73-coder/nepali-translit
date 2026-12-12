@@ -47,7 +47,7 @@ Do not invent linguistic rules silently. Record ambiguity and regional variants 
 - `src/nepali_translit/cli.py`: command line interface.
 - `src/nepali_translit/gui.py`: optional CustomTkinter desktop GUI.
 - `data/mapping.json`, `data/dictionary.json`: shared linguistic data.
-- `web/`: static browser demo, JavaScript engine, and validated device-local personal dictionary (`web/user-dictionary.js`).
+- `web/`: static browser demo, JavaScript engine, and validated device-local personal dictionary (`web/user-dictionary.js`).\n- Browser personal dictionary: selected spelling overrides are validated and saved under a versioned localStorage key on the current device only; they survive edits/reloads and have a reset control. Never imply cloud sync or server-side storage.\n- Browser word suggestions use button semantics and support keyboard activation with Enter/Space. Nepali + EN preserves a small explicit common-English allowlist, not automatic language detection.
 - `tests/`, `tests-js/`: Python and JavaScript tests.
 - `scripts/browser-smoke.mjs`: automated Chromium smoke test for deployed Pages.
 - `docs/MASTER_PLAN.md`: vision, architecture and phases.
@@ -110,8 +110,8 @@ Also verify:
 - Python and JavaScript output parity.
 - installed-wheel resource loading.
 - GUI import error when optional dependency is absent; interactive GUI only on a real desktop environment.
-- browser demo with a local HTTP server and GitHub Pages after deployment is enabled.
-- the Pages workflow's post-deploy Chromium smoke test in `scripts/browser-smoke.mjs` verifies deployed conversion, suggestions, mobile/desktop layout, console errors and failed assets.
+- browser demo with a local HTTP server and GitHub Pages after deployment is enabled.\n- personal dictionary persistence, malformed/corrupt storage handling, unavailable storage fallback, reset behavior and keyboard access to word suggestions.\n- browser smoke test confirms a chosen spelling survives reload and reset restores the built-in output.
+- the Pages workflow's post-deploy Chromium smoke test in `scripts/browser-smoke.mjs` verifies deployed conversion, locative phrase fusion, suggestions, keyboard activation, personal dictionary persistence/reset, mobile/desktop layout, console errors and failed assets.
 
 CI matrix must cover Python 3.10, 3.11, 3.12 and 3.13, plus Node.js tests.
 

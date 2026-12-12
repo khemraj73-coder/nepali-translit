@@ -4,7 +4,7 @@
 A predictable, lightweight Roman Nepali to Devanagari toolkit for typists and developers.
 
 ## Scope
-Python API, longest-match rules, built-in and user dictionaries, CLI, optional GUI, JavaScript port, static web demo, docs and community workflow.
+Python API, longest-match rules, built-in and user dictionaries, CLI, optional GUI, JavaScript port, static web demo with a device-local personal dictionary, docs and community workflow.
 
 ## Non-goals
 Machine translation, grammar correction, speech recognition, cloud dependencies, or claims of perfect disambiguation.
@@ -22,7 +22,7 @@ Protected-span scanner -> user dictionary -> built-in dictionary -> longest-matc
 7. Stable v1.0 release validation and evidence-backed publication.
 
 ## Exit criteria
-All tests and CI pass on the release candidate, package builds and installed-wheel resource loading work, Python/JavaScript parity is verified, the maintainer-attested native-speaker review is accurately recorded and case-level outputs are evidenced wherever claimed, GUI interaction is tested on a real desktop (maintainer-attested), GitHub Pages deployment succeeds, a Chromium browser smoke test validates deployed conversion/suggestions/responsive layout/console and network health, mobile/desktop screenshots are captured and visually reviewed, and every release checklist item is complete. Publication requires maintainer approval and working permissions/credentials.
+All tests and CI pass on the release candidate, package builds and installed-wheel resource loading work, Python/JavaScript parity is verified, the maintainer-attested native-speaker review is accurately recorded and case-level outputs are evidenced wherever claimed, GUI interaction is tested on a real desktop (maintainer-attested), GitHub Pages deployment succeeds, a Chromium browser smoke test validates deployed conversion/suggestions/keyboard access/personal dictionary persistence and reset/responsive layout/console and network health, mobile/desktop screenshots are captured and visually reviewed, and every release checklist item is complete. Publication requires maintainer approval and working permissions/credentials.
 
 ## Known supported limitation
 The short token `ma` is context-sensitive. Sentence-initial `ma` maps to pronoun `म`; a spaced host + `ma` is fused only when the joined lexical key exists in the dictionary (for example `ghar ma` → `घरमा`). Unknown combinations remain conservative. This is explicitly scoped partial lexical disambiguation, not a general grammar rule.

@@ -33,9 +33,9 @@ Validate the complete product and authorize a stable v1.0 release only when ever
 
 ### C. GUI and browser validation
 1. The maintainer has attested that the optional desktop GUI was manually tested on a real desktop. Do not request repetition solely to fill OS or dependency metadata.
-2. GitHub Pages is enabled with GitHub Actions as source. Deployment run 49015481105 succeeded on commit d6e7ea8396081b14a048e5e6d1943f72f5f945a6.
-3. The post-deploy Chromium smoke test in `scripts/browser-smoke.mjs` passed on run 49015481105. It verifies HTTP status, actual phrase conversion, word suggestions, mobile overflow, desktop two-column layout, console errors and failed assets.
-4. Mobile and desktop screenshots are uploaded as artifact 16634342165 and visually reviewed. Additional human review on the maintainer's own devices is recommended but does not replace or invalidate the automated checks.
+2. GitHub Pages is enabled with GitHub Actions as source. Latest deployment run 49017927210 succeeded on commit 178a5cf7cc4427aecbd3dceba861a32674ad5d01.
+3. The post-deploy Chromium smoke test in `scripts/browser-smoke.mjs` passed on run 49017927210. It verifies HTTP status, phrase conversion, dictionary-backed locative fusion, spelling choices, keyboard activation, personal dictionary persistence/reset, mobile overflow, desktop two-column layout, console errors and failed assets.
+4. Mobile and desktop screenshots are uploaded as artifact 16635516883. Screenshots at the same UI revision were visually reviewed; latest deployment used the same UI source with documentation-only changes. Additional human review on the maintainer's own devices is recommended but does not replace or invalidate the automated checks.
 
 ### D. Preview and package publication
 1. Re-check whether tag `v0.1.0` and its GitHub prerelease exist. At the latest audit on 2026-12-12, no tag or release was found.
