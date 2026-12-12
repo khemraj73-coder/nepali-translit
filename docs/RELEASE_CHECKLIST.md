@@ -1,6 +1,10 @@
 # Release checklist
 
 ## Latest automated verification
+- [x] Latest main commit `7f76e7719c4f8a78b27ba12d107b2675e0b81058` passed CI run 49018074714: all Python 3.10–3.13 jobs completed pytest, Ruff, source/wheel build, installed-wheel smoke and Node.js tests successfully. https://github.com/khemraj73-coder/nepali-translit/actions/runs/49018074714
+- [x] Latest main commit passed Pages run 49018074557: deployment and post-deploy Chromium browser-smoke jobs both succeeded. https://github.com/khemraj73-coder/nepali-translit/actions/runs/49018074557
+- [x] GitHub API audit: no tags found under `refs/tags/`; releases endpoint returned an empty list.
+- [ ] PyPI exact project lookup could not be verified from the available public lookup; do not infer package-name availability.
 - [x] CI run 49017700242 passed on commit `0653a97c5d1a06243d774dedda31b2e3132dcb86`: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49017700242
 - [x] Python 3.10, 3.11, 3.12 and 3.13 matrix jobs all passed.
 - [x] Python tests: 26 passed per matrix job.
