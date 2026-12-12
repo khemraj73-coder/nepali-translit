@@ -19,6 +19,12 @@ Last updated: 2026-12-12
 - [x] Phase 6 — community issue templates, contribution docs, preview release notes and automation
 - [ ] Stable v1.0 release validation
 
+## Latest linguistic corpus audit
+- Expanded docs/TEST_CASES.md from 9 to 16 provisional basic cases, plus mode-specific cases and a context-sensitive review queue.
+- All expected outputs remain marked as not native-speaker verified.
+- Documented the ma ambiguity: ma ghar jaanchu means म घर जान्छु, while ghar ma is expected as घरमा; the current token-by-token dictionary mapping can produce घर म.
+- No engine behavior was changed in this documentation-only audit. A context-aware fix requires a clearly specified rule and matching Python/JavaScript regression coverage.
+
 ## Verified CI
 Commit: ddbabe61f187351bc5c02e61e8ea4b9e7c14fc74
 Workflow: https://github.com/khemraj73-coder/nepali-translit/actions/runs/49007619392
@@ -29,13 +35,15 @@ Workflow: https://github.com/khemraj73-coder/nepali-translit/actions/runs/490076
 - Wheel installation: passed; installed package successfully loaded bundled mapping/dictionary JSON.
 - Node.js: 15 tests passed per matrix job.
 - Additional coverage: punctuation mapping, Unicode anusvara, chandrabindu, decimal/grouped numbers, protected brace text, URLs, emoji, user dictionary precedence, strict/lenient behavior, CLI text/file/about.
+- The above CI evidence predates this documentation-only audit; no new test run is claimed for these documentation edits.
 
 ## Remaining before stable v1.0
 1. Native Nepali speakers review the test corpus and dictionary. Existing expected outputs remain marked unverified.
-2. Test the optional GUI interactively on a desktop.
-3. Enable GitHub Pages in Settings → Pages → Build and deployment → GitHub Actions, then verify the deployed site.
-4. Publish the 0.1.0 preview tag/release through GitHub Releases.
-5. Configure PyPI publishing credentials and publish only when explicitly approved.
+2. Specify and implement context-sensitive postposition handling for ma, with Python/JavaScript parity tests.
+3. Test the optional GUI interactively on a desktop.
+4. Enable GitHub Pages in Settings → Pages → Build and deployment → GitHub Actions, then verify the deployed site.
+5. Publish the 0.1.0 preview tag/release through GitHub Releases.
+6. Configure PyPI publishing credentials and publish only when explicitly approved.
 
 ## Community
 - Wrong-transliteration issue template and PR template exist.
@@ -46,4 +54,5 @@ Workflow: https://github.com/khemraj73-coder/nepali-translit/actions/runs/490076
 - Canonical Roman spellings for aspirated consonants.
 - Retroflex consonant notation.
 - General versus dictionary-driven schwa deletion.
+- Context-aware postpositions and ambiguous short tokens.
 - Regional and colloquial variants.
