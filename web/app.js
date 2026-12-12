@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Khemraj Bhattarai
-import { translit } from "./translit.js";
+import { findKnownLocativePhrase, translit } from "./translit.js";
 
 const [mapping, dictionary, orthographyCorrections] = await Promise.all([
   fetch("../data/mapping.json").then((r) => { if (!r.ok) throw new Error("Could not load mapping data"); return r.json(); }),
@@ -60,26 +60,19 @@ function render() {
       continue;
     }
     words += 1;
-    const nextSpace = parts[i + 1];
-    const nextWord = parts[i + 2];
-    const isKnownLocative = typeof nextSpace === "string"
-      && /^\s+$/.test(nextSpace)
-      && typeof nextWord === "string"
-      && /^ma$/i.test(nextWord)
-      && Object.hasOwn(dictionary, (part + "ma").toLowerCase());
+    const locative = findKnownLocativePhrase(parts, i, dictionary);
 
     const span = document.createElement("span");
     span.className = "word";
-    if (isKnownLocative) {
-      const key = (part + "ma").toLowerCase();
-      const phrase = part + nextSpace + nextWord;
-      const separate = convertWord(part) + nextSpace + convertWord(nextWord);
+    if (locative) {
+      const { key, phrase, whitespace, postposition, nextIndex } = locative;
+      const separate = convertWord(part) + whitespace + convertWord(postposition);
       const current = overrides.get(key) ?? translit(phrase, "lenient", mapping, dictionary, {}, orthographyCorrections);
       span.textContent = current;
       span.title = "विकल्प हेर्न ट्याप गर्नुहोस्";
       span.addEventListener("click", () => showChoices(span, key, current, [separate, phrase]));
       output.append(span);
-      i += 2;
+      i = nextIndex;
       words += 1;
       continue;
     }
