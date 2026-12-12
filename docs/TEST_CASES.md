@@ -22,6 +22,12 @@ All expected outputs below are provisional. The native-speaker verification stat
 | ho | हो | Copula | N |
 | chha | छ | Verb | N |
 | chaina | छैन | Negative verb | N |
+| Tapaiko | तपाईंको | Honorific possessive | N |
+| hajurko | हजुरको | Honorific possessive | N |
+| sampurna | सम्पूर्ण | Standard spelling | N |
+| sampoorna | सम्पूर्ण | Long-vowel variant | N |
+| xa | छ | Colloquial Roman spelling | N |
+| Tapaiko ghar ramro xa | तपाईंको घर राम्रो छ | Sentence / imported lexicon | N |
 
 ## Mode-specific cases
 
