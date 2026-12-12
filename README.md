@@ -36,8 +36,10 @@ orthography corrections adapted from Varnavinyas Section 4, with attribution and
 license notices included under `data/`. These resources improve coverage but do
 not replace a complete grammar-aware spell checker or native-speaker review.
 
-Context-sensitive short tokens such as `ma` remain ambiguous; the engine does not
-globally substitute the pronoun `म` with the postposition `मा`. See
+The short token `ma` is context-sensitive. The engine supports conservative
+dictionary-backed locative fusion for known combinations such as `ghar ma` →
+`घरमा`, while preserving sentence-initial `ma` → `म`. Unknown combinations are
+not guessed, and this is not full grammatical disambiguation. See
 [linguistic rules](docs/LINGUISTIC_RULES.md) and [test corpus](docs/TEST_CASES.md).
 
 ## Project continuation
