@@ -17,8 +17,16 @@ def _load(name:str)->dict:
 def _correct_word(word:str)->str:
     """Apply a reviewed exact-word orthography correction, never a substring rewrite."""
     return _load("orthography_corrections.json").get(word,word)
-def _tokens(text:str,mapping:dict[str,str])->list[str]:
-    keys=sorted(mapping,key=len,reverse=True); out=[]; i=0
+@lru_cache(maxsize=1)
+def _compiled_mapping()->tuple[dict[str,str],tuple[str,...]]:
+    """Build the combined transliteration map and longest-first token order once."""
+    data=_load("mapping.json")
+    mapping={**data["vowels"],**data["consonants"],**data["special"]}
+    keys=tuple(sorted(mapping,key=len,reverse=True))
+    return mapping,keys
+def _tokens(text:str,mapping:dict[str,str],keys:tuple[str,...]|None=None)->list[str]:
+    if keys is None: keys=tuple(sorted(mapping,key=len,reverse=True))
+    out=[]; i=0
     while i<len(text):
         key=next((k for k in keys if text.startswith(k,i)),None)
         if key is None: out.append(text[i]); i+=1
@@ -32,7 +40,7 @@ def _word(word:str,mode:Mode)->str:
         if lower.endswith("chu") and len(lower)>3: lower=lower[:-3]+"chhu"
         elif lower.endswith("chan") and len(lower)>4: lower=lower[:-4]+"chhan"
         elif lower.endswith("cha") and len(lower)>3: lower=lower[:-3]+"chha"
-    ts=_tokens(lower,{**v,**c,**s}); out=[]; i=0
+    mapping,keys=_compiled_mapping(); ts=_tokens(lower,mapping,keys); out=[]; i=0
     while i<len(ts):
         t=ts[i]
         if t in c:
