@@ -34,15 +34,15 @@
 - [x] Maintainer confirmed pending PyPI Trusted Publisher configuration: owner `khemraj73-coder`, repository `nepali-translit`, workflow `publish.yml`, environment `pypi`.
 - [x] Maintainer confirms package-name availability/ownership and release prerequisites have been verified (user confirmation, 2026-12-12); pending publisher configuration remains documented above.
 - [x] Maintainer confirms all required project and release checks are complete and approves proceeding with the 1.0.0 release candidate (user confirmation, 2026-12-12).
-- [ ] Create the stable GitHub release with tag `v1.0.0`; verify the OIDC workflow and PyPI upload.
-- [ ] Verify the public PyPI project page, source/wheel artifacts and clean-environment installation.
+- [x] Create the stable GitHub release with tag `v1.0.0`; the PyPI publish workflow (run 49023822174) uploaded both artifacts through OIDC Trusted Publishing.
+- [ ] Verify the public PyPI project page, source/wheel artifacts and clean-environment installation. (Project page and both 1.0.0 artifacts with provenance are verified on pypi.org; clean-environment installation remains to be checked.)
 
 ## Stable v1.0
 - [x] Maintainer confirms mandatory verification and release approval (user confirmation, 2026-12-12).
 - [x] Update version metadata and release notes consistently: `pyproject.toml` is now `1.0.0`.
 - [x] Run full validation on the exact stable release-candidate commit: CI and Pages both passed on `6049d4e35084974cca5bf1fc373eece8b82483f0`.
-- [ ] Publish stable GitHub release `v1.0.0` and PyPI package through Trusted Publishing.
+- [x] Publish stable GitHub release `v1.0.0` and PyPI package through Trusted Publishing (both published 2026-12-12).
 - [ ] Verify public release artifacts and clean-environment installation.
 
 ## Release policy
-Version `1.0.0` is prepared as a release candidate. Do not claim GitHub release/tag creation or PyPI publication without direct evidence.
+Version `1.0.0` is published on GitHub and PyPI. Do not claim future release or publication steps without direct evidence.

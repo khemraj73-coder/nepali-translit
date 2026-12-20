@@ -3,7 +3,7 @@ requires=["hatchling>=1.24"]
 build-backend="hatchling.build"
 [project]
 name="nepali-translit"
-version="1.0.0"
+version="1.0.1"
 description="A lightweight Roman Nepali to Devanagari transliteration engine."
 readme="README.md"
 requires-python=">=3.10"

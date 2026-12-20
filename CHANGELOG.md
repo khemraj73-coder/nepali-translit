@@ -1,6 +1,11 @@
 # Changelog
 
-## 1.0.0 — 2026-12-12 (release candidate)
+## 1.0.1 – 2026-12-20
+- Synced release-state documentation with reality: GitHub release `v1.0.0` and PyPI `nepali-translit` 1.0.0 (Trusted Publishing with provenance) were already published on 2026-12-12.
+- Updated README install instructions to PyPI, plus roadmap, progress and release checklist.
+- No code changes.
+
+## 1.0.0 – 2026-12-12 (release candidate)
 - Promoted the verified project state to the 1.0.0 release candidate at the maintainer's confirmation.
 - Retained the audited transliteration engine, Python package, CLI, optional GUI, browser typing pad and automated validation workflows.
 - Publication is pending creation of the matching stable GitHub release and successful PyPI Trusted Publishing upload.

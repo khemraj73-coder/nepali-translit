@@ -4,11 +4,15 @@
 
 A lightweight Roman Nepali to Devanagari transliteration engine for Python developers and Nepali typists.
 
-> **Release candidate 1.0.0:** the maintainer confirms that the project's verification and acceptance checks are complete. The release candidate remains unpublished until the matching GitHub release and PyPI upload are successfully verified.
+> **v1.0.0 released:** published on GitHub and PyPI on 2026-12-12.
 
 ## Install
 
-The package has not yet been published to PyPI. Install the preview directly from GitHub:
+Install from PyPI:
+
+    pip install nepali-translit
+
+Or install the latest development version directly from GitHub:
 
     pip install git+https://github.com/khemraj73-coder/nepali-translit.git
 

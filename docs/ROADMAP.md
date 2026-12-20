@@ -13,9 +13,9 @@
 - [x] Keyboard-accessible word suggestion controls
 - [x] Python CI on 3.10–3.13, 28 Node.js tests, deployed browser smoke and reviewed mobile/desktop screenshots
 - [ ] Case-by-case native-speaker evidence for the linguistic corpus
-- [ ] Create and verify the v0.1.0 GitHub prerelease/tag
-- [ ] Configure PyPI trusted publishing and confirm package-name ownership/availability
-- [ ] Run full validation on the exact stable release candidate
-- [ ] Publish stable v1.0 only after every release gate is satisfied
+- [x] Create and verify the GitHub release/tag (`v1.0.0`, published 2026-12-12)
+- [x] Configure PyPI trusted publishing and publish the package (`nepali-translit` 1.0.0 on PyPI)
+- [x] Run full validation on the exact stable release candidate
+- [x] Publish stable v1.0 (GitHub `v1.0.0` and PyPI 1.0.0, 2026-12-12)
 
-Current active phase: Phase 7 — stable v1.0 release validation. See [the Phase 7 prompt](../prompts/phase-7-stable-release-validation.md) and [release checklist](RELEASE_CHECKLIST.md).
+Current phase: post-1.0 maintenance. Remaining work is evidence upkeep: case-by-case native-speaker evidence for corpus rows. See [release checklist](RELEASE_CHECKLIST.md).

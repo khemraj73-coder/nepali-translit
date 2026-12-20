@@ -1,11 +1,11 @@
 # Project progress
 
-Last updated: 2026-12-12 (linguistic and release audit)
+Last updated: 2026-12-20 (release-state sync)
 
 ## Current release state
-- Package version: 0.1.0 preview; stable v1.0 is not ready.
-- No v0.1.0 Git tag or GitHub release has been created.
-- PyPI publication has not been performed; Trusted Publisher account setup and package-name ownership remain unverified.
+- Package version: 1.0.0 released; GitHub release `v1.0.0` and PyPI package `nepali-translit` 1.0.0 were published on 2026-12-12.
+- PyPI 1.0.0 artifacts were uploaded through Trusted Publishing (GitHub OIDC) with provenance attestations.
+- Remaining work is evidence upkeep: case-by-case native-speaker evidence for linguistic corpus rows.
 
 ## Phase status
 - [x] Project foundation and governance
@@ -15,10 +15,10 @@ Last updated: 2026-12-12 (linguistic and release audit)
 - [x] Deployed browser validation, screenshot capture and review
 - [x] Device-local browser personal dictionary with reset and persistence tests
 - [x] Keyboard-accessible word suggestions
-- [ ] Phase 7 — stable v1.0 release validation and external release gates
+- [x] Phase 7 — stable v1.0 release validation and external release gates (GitHub release and PyPI upload verified)
 
 ## Latest verified commit
-`048162035c81edc813147929b4db833764d5c191` (latest main; linguistic review, release checklist and PyPI setup documentation)
+`228941401b2d64287fba099d7decd36d8b99f733` (v1.0.0 release commit; the PyPI provenance attestation records this commit as the publishing source)
 
 - Application-code commit `7f76e77` CI run 49018074714 passed all four Python matrix jobs (3.10, 3.11, 3.12 and 3.13); each job completed pytest, Ruff, sdist/wheel build, installed-wheel smoke and Node.js test steps successfully. Latest documentation-only commit `ebcc714` CI run 49019204609 also passed.
 - Each Python matrix job passed 26 tests, Ruff, source/wheel builds and installed-wheel smoke test.
@@ -46,8 +46,7 @@ Last updated: 2026-12-12 (linguistic and release audit)
 - Maintainer-attested native-speaker review remains recorded as complete. Exact case-by-case reviewer outputs and accepted variants are not recorded; corpus rows remain N. Do not invent linguistic verification.
 
 ## Remaining release gates
-1. Complete the maintainer-side PyPI Trusted Publisher setup using `docs/PYPI_PUBLISHING.md`; confirm package-name availability/ownership. A pending publisher does not reserve the name before the first successful upload.
-2. Optional: create and verify the v0.1.0 GitHub prerelease/tag; current Git refs query returned no tags and releases API returned an empty list. The connected GitHub actions available here do not include tag/release creation.
-3. Record case-specific native-speaker acceptance evidence for corpus rows before marking them verified; keep unsupported rows N.
-4. Run full validation on the exact stable v1.0 release candidate.
-5. Publish stable v1.0 only after all mandatory gates and explicit release approval.
+1. Record case-specific native-speaker acceptance evidence for corpus rows before marking them verified; keep unsupported rows N.
+2. Verify a clean-environment installation from the public PyPI artifacts.
+
+All external publication gates (GitHub release, PyPI upload) were satisfied on 2026-12-12.
