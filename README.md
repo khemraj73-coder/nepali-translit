@@ -1,12 +1,22 @@
-# nepali-translit
+# KRB Nepali Translit (`nepali-translit`)
 
-**Created and maintained by Khemraj Bhattarai**
+<img src="assets/icons/icon-rounded.png" alt="KRB Nepali Translit icon" width="96" align="right">
+
+**KRB · Created and maintained by Khemraj Bhattarai**
 
 A lightweight Roman Nepali to Devanagari transliteration engine for Python developers and Nepali typists.
 
 > **v1.0.0 released:** published on GitHub and PyPI on 2026-12-12.
 
-## Install
+## Apps (all platforms)
+
+Download from the [latest release](https://github.com/khemraj73-coder/nepali-translit/releases/latest):
+Windows (`.exe` installer / `.zip`), macOS (`.dmg` / `.zip`, unsigned: right-click → Open),
+Linux (`.AppImage` / `.deb`), Android (`.apk`) and iOS (unsigned `.ipa`, sign it yourself).
+The [web app](https://khemraj73-coder.github.io/nepali-translit/) can be installed and works offline.
+Every app runs locally: no account, no tracking.
+
+## Install the Python library
 
 Install from PyPI:
 
