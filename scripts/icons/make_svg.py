@@ -18,8 +18,8 @@ def mark(full_bleed=True, krb=True, plate=True, chip_on=True):
     deva=glyph_path("a_deva",ax,ay,s,fill="url(#ink)")
     deva_hi=glyph_path("a_deva",ax,ay,s,fill="none",stroke="url(#rim)",stroke_width=f"{3/s:.1f}")
     # latin a chip, top-left
-    chip=(f'<g filter="url(#chipshadow)"><rect x="190" y="236" width="128" height="128" rx="34" fill="url(#chip)"/></g>'
-          f'<rect x="192" y="238" width="124" height="124" rx="32" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>'
+    chip=('<g filter="url(#chipshadow)"><rect x="190" y="236" width="128" height="128" rx="34" fill="url(#chip)"/></g>'
+          '<rect x="192" y="238" width="124" height="124" rx="32" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>'
           + glyph_path("lat_a",254-(284*0.15),342,0.15,fill="#fff"))
     arrow='<path d="M232 384 C 226 470, 250 520, 300 548" fill="none" stroke="#ff6a3d" stroke-width="14" stroke-linecap="round"/><path d="M270 544 L 304 550 L 292 518" fill="none" stroke="#ff6a3d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>'
     if not chip_on: chip=arrow=""
