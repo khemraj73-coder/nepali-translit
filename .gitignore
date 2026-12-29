@@ -13,3 +13,8 @@ dist/
 
 # Local browser smoke screenshots
 artifacts/
+
+# App build outputs
+_site/
+android-shell/
+ios-shell/
