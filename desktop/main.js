@@ -38,6 +38,24 @@ function createWindow() {
   });
   win.on("closed", () => { win = null; });
   win.loadURL("app://translit/web/index.html");
+  if (process.env.KRB_SMOKE === "1") runSmoke(win);
+}
+
+// CI runtime smoke: type "namaste" into the real app window and expect नमस्ते, then exit 0/1.
+function runSmoke(target) {
+  const fail = (why) => { console.error("SMOKE FAIL: " + why); app.exit(1); };
+  setTimeout(() => fail("timeout"), 45000);
+  target.webContents.on("did-fail-load", (_e, code, desc) => fail("load " + code + " " + desc));
+  target.webContents.on("did-finish-load", async () => {
+    try {
+      for (let i = 0; i < 40; i += 1) {
+        const ready = await target.webContents.executeJavaScript(`(()=>{const s=document.querySelector("#source");if(!s)return false;s.value="namaste";s.dispatchEvent(new Event("input",{bubbles:true}));return document.querySelector("#output").textContent`+`})()`);
+        if (ready === "नमस्ते") { console.log("SMOKE OK: " + process.platform + " namaste -> " + ready); return app.exit(0); }
+        await new Promise((r) => setTimeout(r, 500));
+      }
+      fail("output never became नमस्ते");
+    } catch (error) { fail(String(error)); }
+  });
 }
 
 const menuTemplate = [

@@ -121,11 +121,46 @@ document.querySelector("#reset-dictionary").addEventListener("click", () => {
   status.textContent = "व्यक्तिगत शब्द छनोट हटाइयो";
 });
 document.querySelector("#copy").addEventListener("click", async () => {
+  if (!output.textContent.trim()) { status.textContent = "कपी गर्ने केही छैन — पहिले केही टाइप गर्नुहोस्।"; return; }
   try {
     await navigator.clipboard.writeText(output.textContent);
     status.textContent = "कपी भयो!";
   } catch {
     status.textContent = "कपी गर्न सकिएन — output छानेर कपी गर्नुहोस्।";
   }
+});
+document.querySelector("#save-txt").addEventListener("click", () => {
+  const text = output.textContent;
+  if (!text.trim()) { status.textContent = "सुरक्षित गर्ने केही छैन — पहिले केही टाइप गर्नुहोस्।"; return; }
+  const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "nepali-text.txt";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  status.textContent = "nepali-text.txt सुरक्षित गर्न तयार भयो";
+});
+const shareButton = document.querySelector("#share");
+if (typeof navigator.share === "function") {
+  shareButton.hidden = false;
+  shareButton.addEventListener("click", async () => {
+    if (!output.textContent.trim()) { status.textContent = "सेयर गर्ने केही छैन — पहिले केही टाइप गर्नुहोस्।"; return; }
+    try { await navigator.share({ text: output.textContent }); status.textContent = "सेयर भयो"; }
+    catch { status.textContent = "सेयर रद्द भयो"; }
+  });
+}
+/* Device-local draft: the Roman text you typed comes back after a reload. Never leaves this device. */
+const DRAFT_KEY = "krb-translit-draft-v1";
+try {
+  const draft = storage?.getItem(DRAFT_KEY);
+  if (draft && !source.value) source.value = draft.slice(0, 20000);
+} catch { /* storage unavailable: draft not restored */ }
+source.addEventListener("input", () => {
+  try {
+    if (source.value) storage?.setItem(DRAFT_KEY, source.value.slice(0, 20000));
+    else storage?.removeItem(DRAFT_KEY);
+  } catch { /* storage full or blocked: draft not saved */ }
 });
 render();

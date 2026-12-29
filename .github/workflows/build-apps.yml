@@ -37,6 +37,18 @@ jobs:
         run: |
           npm install --no-audit --no-fund
           npm run dist
+      - name: Runtime smoke (launch the real app window, type namaste, expect नमस्ते)
+        shell: bash
+        working-directory: desktop
+        env:
+          KRB_SMOKE: "1"
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq xvfb >/dev/null
+            xvfb-run -a npx electron . --no-sandbox
+          else
+            npx electron .
+          fi
       - name: Collect files
         shell: bash
         run: |

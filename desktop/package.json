@@ -1,7 +1,7 @@
 {
   "name": "krb-nepali-translit-desktop",
   "productName": "KRB Nepali Translit",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "KRB Nepali Translit desktop app: Roman Nepali to Devanagari typing pad that works offline",
   "main": "main.js",
   "author": "Khemraj Bhattarai <Khemraj73@gmail.com>",
