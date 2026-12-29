@@ -62,3 +62,12 @@ test("browser phrase scanner fuses only known locative dictionary entries", () =
   assert.equal(findKnownLocativePhrase(["ra", " ", "ma"], 0, dictionary), null);
   assert.equal(findKnownLocativePhrase(["ghar", "-", "ma"], 0, dictionary), null);
 });
+test("Object.prototype names are transliterated as plain words, never leaked", () => {
+  for (const word of ["constructor", "toString", "hasOwnProperty", "valueOf", "__proto__"]) {
+    const value = convert(word);
+    assert.equal(typeof value, "string");
+    assert.ok(!value.includes("function"), word + " leaked a prototype value: " + value);
+    assert.ok(!value.includes("[object"), word + " leaked a prototype value: " + value);
+  }
+  assert.equal(convert("constructor ma"), convert("constructor") + " " + convert("ma"));
+});

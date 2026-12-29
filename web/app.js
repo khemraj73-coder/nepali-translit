@@ -50,7 +50,7 @@ function makeSelectable(span, key, current, alternatives = []) {
 function showChoices(span, key, current, alternatives = []) {
   closeSuggestions();
   span.classList.add("selected");
-  const candidates = specialChoices[key] ?? Object.entries(dictionary)
+  const candidates = (Object.hasOwn(specialChoices, key) ? specialChoices[key] : null) ?? Object.entries(dictionary)
     .filter(([, nepali]) => nepali === current)
     .map(([, nepali]) => nepali);
   for (const candidate of new Set([current, ...alternatives, ...candidates, key])) {
