@@ -1,27 +1,27 @@
 # Project progress
 
-Last updated: 2026-12-29 (v1.1.0 — all-platform apps)
+Last updated: 2026-12-29 (v1.2.0)
 
 ## Platform status (पूर्ण / आंशिक / छैन)
 | Platform | Status | File / where | Notes |
 |---|---|---|---|
 | Web (PWA) | पूर्ण | GitHub Pages, installable, offline | Full typing pad, suggestions, personal dictionary |
-| Windows | आंशिक | `KRB-Nepali-Translit-Setup-<v>.exe`, `-win.zip` | Electron, same full app; unsigned; runtime smoke test on a real Windows machine pending |
-| macOS | आंशिक | `-mac-arm64/x64.dmg/.zip` | Unsigned (right-click → Open); runtime smoke pending |
-| Linux | आंशिक | `.AppImage`, `.deb` (x64, arm64) | Runtime smoke pending |
+| Windows | आंशिक | `KRB-Nepali-Translit-Setup-<v>.exe`, `-win.zip` | Electron, same full app; unsigned; CI launches the window and checks नमस्ते (v1.2.0) |
+| macOS | आंशिक | `-mac-arm64/x64.dmg/.zip` | Unsigned (right-click → Open); CI launch smoke (v1.2.0) |
+| Linux | आंशिक | `.AppImage`, `.deb` (x64, arm64) | CI launch smoke under xvfb (v1.2.0) |
 | Android | आंशिक | `-android.apk` (debug-signed) | Capacitor; full app offline; device test pending |
 | iOS | आंशिक | `-ios-unsigned.ipa` | Must be signed by the user (no paid account) |
 
 "आंशिक" = built from the full web app in CI but not yet verified running on that OS by automated or manual test.
 
 ## Next step (अर्को कदम)
-1. Add CI runtime smoke for desktop builds (launch the Linux AppImage under xvfb and check the window loads the typing pad; same idea for Windows/macOS) so desktop rows can move to पूर्ण.
+1. Desktop smoke is in CI (v1.2.0): once it is green on all three OS in a tagged build, move Windows/macOS/Linux rows to पूर्ण. Next: smoke the packaged AppImage itself.
 2. Android emulator smoke (load app, type `namaste`, expect नमस्ते).
 3. Desktop niceties: remember window size, native "copy" menu, auto-update from GitHub Releases (electron-updater, free).
 4. Engine: Python lenient suffix guards vs JS parity (`chu/cha/chan` length checks), larger regression corpus.
 
 ## Current release state
-- Package version: 1.1.0 (2026-12-29, apps for all platforms). 1.0.0 released; GitHub release `v1.0.0` and PyPI package `nepali-translit` 1.0.0 were published on 2026-12-12.
+- Package version: 1.2.0 (2026-12-29, apps for all platforms). 1.0.0 released; GitHub release `v1.0.0` and PyPI package `nepali-translit` 1.0.0 were published on 2026-12-12.
 - PyPI 1.0.0 artifacts were uploaded through Trusted Publishing (GitHub OIDC) with provenance attestations.
 - Remaining work is evidence upkeep: case-by-case native-speaker evidence for linguistic corpus rows.
 

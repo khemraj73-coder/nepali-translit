@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Khemraj Bhattarai
 // Network-first service worker: fresh files when online, cached copy when offline.
-const CACHE = "krb-nepali-translit-v1.1.0";
+const CACHE = "krb-nepali-translit-v1.2.0";
 const CORE = [
   "./", "./index.html", "./app.js", "./translit.js", "./user-dictionary.js", "./shell.js", "./version.js",
   "./manifest.webmanifest", "./icons/favicon.svg", "./icons/favicon-32.png", "./icons/icon-192.png",

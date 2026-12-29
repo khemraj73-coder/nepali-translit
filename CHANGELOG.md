@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 – 2026-12-29
+- **New:** "Save .txt" button saves the Nepali text as a file (desktop, web); "Share" button appears where the device supports sharing (Android, iOS, modern browsers).
+- **New:** your typed Roman text is kept as a device-local draft and restored after a reload or app restart (never sent anywhere).
+- **Fix:** Copy/Save/Share with empty output now say so instead of reporting a successful copy.
+- **Platforms:** every desktop build in CI now launches the real Electron window, types `namaste` and checks the output is `नमस्ते` (Windows, macOS, Linux) before the files are released. Engine APIs unchanged.
+
 ## 1.1.0 – 2026-12-29
 - **Apps for every platform:** new `build-apps.yml` packages the offline typing pad as a Windows installer/zip, macOS dmg/zip (unsigned, Apple Silicon + Intel), Linux AppImage/deb (x64 + arm64), Android APK and unsigned iOS IPA; release files are attached automatically.
 - **Web app:** installable offline PWA (manifest + network-first service worker), Ctrl/⌘ + Enter copy, dark mode.

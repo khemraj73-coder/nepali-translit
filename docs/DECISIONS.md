@@ -47,3 +47,6 @@ The icon is drawn in code (Noto glyph outlines, OFL, recorded in THIRD_PARTY_NOT
 
 ## 2026-12-29 — Prototype-safe lookups
 JavaScript lookups into mapping, dictionary and correction tables use own-property checks; plain-object indexing let `constructor`/`toString` return functions.
+
+## 2026-12-29 — Desktop smoke via the app itself
+Instead of a separate test harness, `desktop/main.js` has a `KRB_SMOKE=1` mode that types into the real window and exits 0/1. It runs in CI on all three desktop OSes, needs no extra dependencies and ships no behaviour change for users. Drafts are stored in localStorage only (no network), consistent with the no-telemetry rule.
