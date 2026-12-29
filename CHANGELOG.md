@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 – 2026-12-29
+- **Apps for every platform:** new `build-apps.yml` packages the offline typing pad as a Windows installer/zip, macOS dmg/zip (unsigned, Apple Silicon + Intel), Linux AppImage/deb (x64 + arm64), Android APK and unsigned iOS IPA; release files are attached automatically.
+- **Web app:** installable offline PWA (manifest + network-first service worker), Ctrl/⌘ + Enter copy, dark mode.
+- **3D KRB design:** "Himal keycap" interface with pointer tilt and glare, keycap buttons, lifting word chips and cards; all motion off with `prefers-reduced-motion`. Header and footer carry KRB · Khemraj Bhattarai branding.
+- **Icon:** original 3D app icon (अ plate, Roman "a" key, KRB sun) generated from code in every platform size.
+- **Fix:** browser output no longer leaks JavaScript prototype functions for words like `constructor`, `toString` or `valueOf`.
+- **Fix:** `nepali_translit.__version__` now reports the real package version (was 0.1.0); tests keep Python, web and desktop versions in sync.
+- **Performance:** longest-first token order is computed once (Python and JavaScript).
+- Pages deployment now uses the shared app bundle script (`scripts/build-app-bundle.mjs`). Engine APIs are unchanged.
+
 ## 1.0.1 – 2026-12-20
 - Synced release-state documentation with reality: GitHub release `v1.0.0` and PyPI `nepali-translit` 1.0.0 (Trusted Publishing with provenance) were already published on 2026-12-12.
 - Updated README install instructions to PyPI, plus roadmap, progress and release checklist.

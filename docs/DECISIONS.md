@@ -38,3 +38,12 @@ A transient GitHub Actions artifact-metadata lookup race caused a Pages deployme
 
 ## 2026-12-12 — Final release-readiness re-audit
 The current `main` head is `7f76e7719c4f8a78b27ba12d107b2675e0b81058`. CI run 49018074714 passed all Python matrix jobs and their configured test/build steps; Pages run 49018074557 passed deployment and Chromium browser smoke. The GitHub refs/tags endpoint returned no tags and the releases endpoint returned an empty list. Exact PyPI project-name availability could not be established. Stable v1.0 remains blocked by unrecorded case-by-case linguistic acceptance evidence and external PyPI Trusted Publisher/package ownership setup. Do not publish or claim a stable release.
+
+## 2026-12-29 — All-platform apps from one web app
+The owner requires full apps on Windows, macOS, Linux, Web, Android and iOS. The browser pad is already the complete product, so every platform ships that same offline bundle (`scripts/build-app-bundle.mjs`): Electron for desktop, Capacitor 7 for Android/iOS, PWA for the web. The Python engine/CLI/GUI stays for library users. No paid signing or store accounts: desktop builds are unsigned, the APK is debug-signed and the iOS IPA is unsigned. Pattern follows KRB Nepali Patro.
+
+## 2026-12-29 — Icon and 3D design
+The icon is drawn in code (Noto glyph outlines, OFL, recorded in THIRD_PARTY_NOTICES) — no other app's artwork. UI motion (tilt, lift, glare) is pointer-only and fully disabled under `prefers-reduced-motion`. Service worker is network-first so new deployments are picked up immediately while the app still works offline.
+
+## 2026-12-29 — Prototype-safe lookups
+JavaScript lookups into mapping, dictionary and correction tables use own-property checks; plain-object indexing let `constructor`/`toString` return functions.
