@@ -21,7 +21,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: mkdir -p _site/web _site/data
       - run: cp index.html _site/index.html
-      - run: cp web/* _site/web/
+      - run: cp -R web/. _site/web/
       - run: cp data/*.json _site/data/
       - uses: actions/upload-pages-artifact@v3
         with:
