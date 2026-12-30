@@ -50,3 +50,6 @@ JavaScript lookups into mapping, dictionary and correction tables use own-proper
 
 ## 2026-12-29 — Desktop smoke via the app itself
 Instead of a separate test harness, `desktop/main.js` has a `KRB_SMOKE=1` mode that types into the real window and exits 0/1. It runs in CI on all three desktop OSes, needs no extra dependencies and ships no behaviour change for users. Drafts are stored in localStorage only (no network), consistent with the no-telemetry rule.
+
+## 2026-12-30 — Update popup without electron-updater
+Shared JS popup (GitHub Releases API, 6 s timeout, 6 h interval) works identically on web, Electron and Capacitor and needs no dependency; it opens the direct installer. electron-updater silent install deferred (unsigned macOS can't self-install anyway). Zips dropped from releases per owner mandate.
