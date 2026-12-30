@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.0] - 2026-12-30
+### Added
+- In-app update popup from GitHub Releases (direct installer per OS, skip-version, no telemetry); web "Reload" popup for new service-worker versions.
+- Quiet offline notice and retry with backoff.
+### Changed
+- Releases ship direct files only (Setup .exe, portable .exe, .dmg, .AppImage, .deb, .apk, .ipa); zips removed.
+- Safe-area insets and dynamic viewport height.
+
 ## 1.2.0 – 2026-12-29
 - **New:** "Save .txt" button saves the Nepali text as a file (desktop, web); "Share" button appears where the device supports sharing (Android, iOS, modern browsers).
 - **New:** your typed Roman text is kept as a device-local draft and restored after a reload or app restart (never sent anywhere).

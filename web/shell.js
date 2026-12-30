@@ -3,6 +3,7 @@
 // App shell: 3D tilt, keyboard shortcut, install button and offline support.
 // No analytics, no network calls beyond loading this app's own files.
 import { APP_VERSION } from "./version.js";
+import { startUpdateChecks, showPopup } from "./updater.js";
 
 const versionNode = document.querySelector("#app-version");
 if (versionNode) versionNode.textContent = "v" + APP_VERSION;
@@ -62,5 +63,20 @@ const inAppShell = Boolean(window.Capacitor) || location.protocol === "app:";
 if ("serviceWorker" in navigator && webOrigin && !inAppShell) {
   addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").catch(() => { /* offline mode unavailable; app still works online */ });
+  });
+}
+
+/* Quiet online/offline notice: the app keeps working either way. */
+const netNote = document.querySelector("#net");
+const showNet = () => { if (netNote) netNote.textContent = navigator.onLine ? "" : "इन्टरनेट छैन — जोडिएपछि आफैं हुन्छ"; };
+addEventListener("online", showNet); addEventListener("offline", showNet); showNet();
+
+/* Update popups: new release (GitHub) and new web version ready (service worker). */
+startUpdateChecks();
+if ("serviceWorker" in navigator && webOrigin && !inAppShell) {
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController) return;
+    showPopup({ title: "नयाँ संस्करण तयार छ", body: "New version is ready — reload to use it.", primary: "Reload", onPrimary: () => location.reload(), secondary: "पछि · Later" });
   });
 }

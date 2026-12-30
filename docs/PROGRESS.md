@@ -1,13 +1,13 @@
 # Project progress
 
-Last updated: 2026-12-29 (v1.2.0)
+Last updated: 2026-12-29 (v1.3.0)
 
 ## Platform status (पूर्ण / आंशिक / छैन)
 | Platform | Status | File / where | Notes |
 |---|---|---|---|
 | Web (PWA) | पूर्ण | GitHub Pages, installable, offline | Full typing pad, suggestions, personal dictionary |
-| Windows | आंशिक | `KRB-Nepali-Translit-Setup-<v>.exe`, `-win.zip` | Electron, same full app; unsigned; CI launches the window and checks नमस्ते (v1.2.0) |
-| macOS | आंशिक | `-mac-arm64/x64.dmg/.zip` | Unsigned (right-click → Open); CI launch smoke (v1.2.0) |
+| Windows | आंशिक | `Setup-<v>.exe`, `-win-portable.exe` | Electron, same full app; unsigned; CI launches the window and checks नमस्ते (v1.2.0) |
+| macOS | आंशिक | `-mac-arm64/x64.dmg` | Unsigned (right-click → Open); CI launch smoke (v1.2.0) |
 | Linux | आंशिक | `.AppImage`, `.deb` (x64, arm64) | CI launch smoke under xvfb (v1.2.0) |
 | Android | आंशिक | `-android.apk` (debug-signed) | Capacitor; full app offline; device test pending |
 | iOS | आंशिक | `-ios-unsigned.ipa` | Must be signed by the user (no paid account) |
@@ -15,6 +15,7 @@ Last updated: 2026-12-29 (v1.2.0)
 "आंशिक" = built from the full web app in CI but not yet verified running on that OS by automated or manual test.
 
 ## Next step (अर्को कदम)
+0. (v1.3.0) Update popup opens the direct installer; true silent auto-install via electron-updater (latest*.yml are now attached) is still to do. Verify the mandate: startup-time measurement, Android emulator smoke.
 1. Desktop smoke is in CI (v1.2.0): once it is green on all three OS in a tagged build, move Windows/macOS/Linux rows to पूर्ण. Next: smoke the packaged AppImage itself.
 2. Android emulator smoke (load app, type `namaste`, expect नमस्ते).
 3. Desktop niceties: remember window size, native "copy" menu, auto-update from GitHub Releases (electron-updater, free).

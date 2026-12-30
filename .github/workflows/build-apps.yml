@@ -53,7 +53,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p out
-          cp desktop/release/*.exe desktop/release/*.zip desktop/release/*.dmg out/ 2>/dev/null || true
+          cp desktop/release/*.exe desktop/release/*.dmg desktop/release/latest*.yml out/ 2>/dev/null || true
           cp desktop/release/*.AppImage desktop/release/*.deb out/ 2>/dev/null || true
           ls -la out
           test -n "$(ls out)"
