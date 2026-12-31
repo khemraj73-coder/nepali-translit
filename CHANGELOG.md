@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.4.0] - 2026-12-31
+### Added
+- Premium About dialog: Khemraj Bhattarai · KRB — Developer • Builder • Innovator, version, privacy, license, shortcuts, manual "Check for updates".
+- Theme switch (Auto / Light / Dark), text size A−/A+, and output mode now remembered on this device.
+- Paste button and Ctrl/⌘ + Shift + V; character counter; Esc closes the suggestion list.
+- SHA256SUMS attached to every release (built from the release's own files).
+### Fixed
+- Copy now falls back to the legacy clipboard path in webviews where navigator.clipboard is missing.
+- Output mode no longer resets to "Nepali + EN" on every reload.
+- Header no longer cramps on narrow phones; short landscape screens fit (dialog scrolls).
+### Changed
+- License is now the KRB Source-Available License (proprietary, © 2026 Khemraj Bhattarai); MIT grant for releases up to v1.3.0 is kept in docs/LICENSE-MIT-pre-1.4.0.txt; third-party data stays MIT.
+- Footer/branding updated; engine API (translit, findKnownLocativePhrase, correctOrthography) unchanged.
+
 ## [1.3.0] - 2026-12-30
 ### Added
 - In-app update popup from GitHub Releases (direct installer per OS, skip-version, no telemetry); web "Reload" popup for new service-worker versions.

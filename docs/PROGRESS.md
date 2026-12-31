@@ -1,6 +1,6 @@
 # Project progress
 
-Last updated: 2026-12-29 (v1.3.0)
+Last updated: 2026-12-31 (v1.4.0)
 
 ## Platform status (पूर्ण / आंशिक / छैन)
 | Platform | Status | File / where | Notes |
@@ -15,6 +15,7 @@ Last updated: 2026-12-29 (v1.3.0)
 "आंशिक" = built from the full web app in CI but not yet verified running on that OS by automated or manual test.
 
 ## Next step (अर्को कदम)
+-1. (v1.4.0) Add electron-updater silent install; Android emulator smoke; iOS ipa still depends on macOS runner availability; consider PyPI metadata review for the new license.
 0. (v1.3.0) Update popup opens the direct installer; true silent auto-install via electron-updater (latest*.yml are now attached) is still to do. Verify the mandate: startup-time measurement, Android emulator smoke.
 1. Desktop smoke is in CI (v1.2.0): once it is green on all three OS in a tagged build, move Windows/macOS/Linux rows to पूर्ण. Next: smoke the packaged AppImage itself.
 2. Android emulator smoke (load app, type `namaste`, expect नमस्ते).

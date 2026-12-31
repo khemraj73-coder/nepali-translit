@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-KRB-Source-Available
 // Copyright (c) 2026 Khemraj Bhattarai
 // Assemble the self-contained app bundle used by GitHub Pages, the desktop (Electron)
 // and mobile (Capacitor) apps: index.html -> web/, plus the shared JSON data.

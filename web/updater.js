@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-KRB-Source-Available
 // Copyright (c) 2026 Khemraj Bhattarai
 // Update check against the public GitHub Releases API (no account, no telemetry, nothing personal sent).
 // Never blocks startup; silent when offline; retries with backoff when the connection returns.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-KRB-Source-Available
 // Copyright (c) 2026 Khemraj Bhattarai
 /** Own-property lookup so words such as "constructor" never hit Object.prototype. */
 const own = (table, key) => (table && Object.hasOwn(table, key) ? table[key] : undefined);

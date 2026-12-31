@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: LicenseRef-KRB-Source-Available
 # Copyright (c) 2026 Khemraj Bhattarai
 """Rasterise icon SVGs: python render.py SRC.svg OUT.png SIZE [SRC OUT SIZE ...]"""
 import asyncio

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-KRB-Source-Available
 // Copyright (c) 2026 Khemraj Bhattarai
 // App shell: 3D tilt, keyboard shortcut, install button and offline support.
 // No analytics, no network calls beyond loading this app's own files.
