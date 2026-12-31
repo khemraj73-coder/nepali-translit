@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-KRB-Source-Available
 // Copyright (c) 2026 Khemraj Bhattarai
 export const USER_DICTIONARY_STORAGE_KEY = "nepali-translit:user-dictionary:v1";
 const KEY_PATTERN = /^[a-z~]+(?:'[a-z]+)?$/i;

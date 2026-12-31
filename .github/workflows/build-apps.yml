@@ -157,3 +157,23 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: KRB-Nepali-Translit-*-ios-unsigned.ipa
+
+  checksums:
+    # Tagged runs only: publish SHA256SUMS for every installer attached to the release.
+    if: always() && startsWith(github.ref, 'refs/tags/v')
+    needs: [desktop, android, ios]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build SHA256SUMS from the release's own files
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          mkdir sums && cd sums
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*' --clobber || true
+          rm -f SHA256SUMS *.zip
+          test -n "$(ls)"
+          sha256sum * > ../SHA256SUMS
+          cat ../SHA256SUMS
+          cd ..
+          gh release upload "$TAG" SHA256SUMS --repo "$GITHUB_REPOSITORY" --clobber

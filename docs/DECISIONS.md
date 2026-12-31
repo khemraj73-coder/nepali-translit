@@ -53,3 +53,6 @@ Instead of a separate test harness, `desktop/main.js` has a `KRB_SMOKE=1` mode t
 
 ## 2026-12-30 — Update popup without electron-updater
 Shared JS popup (GitHub Releases API, 6 s timeout, 6 h interval) works identically on web, Electron and Capacitor and needs no dependency; it opens the direct installer. electron-updater silent install deferred (unsigned macOS can't self-install anyway). Zips dropped from releases per owner mandate.
+
+## 2026-12-31 — Relicense to KRB Source-Available (v1.4.0)
+Owner directive: proprietary source-available, © 2026 Khemraj Bhattarai. Past MIT releases are not withdrawn; third-party data keeps MIT. Rollback: restore docs/LICENSE-MIT-pre-1.4.0.txt as LICENSE.

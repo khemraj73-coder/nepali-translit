@@ -1,6 +1,8 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-KRB-Source-Available
 // Copyright (c) 2026 Khemraj Bhattarai
 import { findKnownLocativePhrase, translit } from "./translit.js";
+import { loadPrefs, savePrefs, nextTheme, SIZE_MIN, SIZE_MAX } from "./prefs.js";
+import { openAbout } from "./about.js";
 import { clearUserDictionary, loadUserDictionary, saveUserDictionary } from "./user-dictionary.js";
 
 const [mapping, dictionary, orthographyCorrections] = await Promise.all([
@@ -19,6 +21,25 @@ const storage = (() => {
   try { return window.localStorage; } catch { return null; }
 })();
 const overrides = loadUserDictionary(storage);
+const prefs = loadPrefs(storage);
+const charCount = document.querySelector("#char-count");
+const themeButton = document.querySelector("#theme");
+const THEME_LABEL = { auto: "◐ Auto", light: "☀ Light", dark: "☾ Dark" };
+function applyPrefs() {
+  if (prefs.theme === "auto") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", prefs.theme);
+  document.documentElement.style.setProperty("--out-size", prefs.size + "px");
+  themeButton.textContent = THEME_LABEL[prefs.theme];
+  document.querySelector("#size-down").disabled = prefs.size <= SIZE_MIN;
+  document.querySelector("#size-up").disabled = prefs.size >= SIZE_MAX;
+}
+mode.value = prefs.mode;
+applyPrefs();
+themeButton.addEventListener("click", () => { prefs.theme = nextTheme(prefs.theme); savePrefs(storage, prefs); applyPrefs(); });
+document.querySelector("#size-down").addEventListener("click", () => { prefs.size -= 2; savePrefs(storage, prefs); applyPrefs(); });
+document.querySelector("#size-up").addEventListener("click", () => { prefs.size += 2; savePrefs(storage, prefs); applyPrefs(); });
+document.querySelector("#about").addEventListener("click", openAbout);
+mode.addEventListener("change", () => { prefs.mode = mode.value; savePrefs(storage, prefs); });
 const englishWords = new Set("a an and are as at be by can class do for from good have hello how i in is it meeting my of on or photo please project school so the this to today tomorrow we what with you your".split(" "));
 const specialChoices = { pani: ["पानी", "पनि", "pani"] };
 
@@ -101,6 +122,7 @@ function render() {
     output.append(span);
   }
   wordCount.textContent = words + " शब्द";
+  charCount.textContent = Array.from(output.textContent).length + " अक्षर";
   status.textContent = source.value ? "रूपान्तरण पूरा भयो" : "तयार";
 }
 source.addEventListener("input", render);
@@ -120,14 +142,39 @@ document.querySelector("#reset-dictionary").addEventListener("click", () => {
   render();
   status.textContent = "व्यक्तिगत शब्द छनोट हटाइयो";
 });
+/* Clipboard write with a fallback for webviews/older browsers where navigator.clipboard is missing or refused. */
+async function writeClipboard(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* try legacy path */ }
+  const area = document.createElement("textarea");
+  area.value = text; area.setAttribute("readonly", ""); area.style.cssText = "position:fixed;left:-9999px;top:0";
+  document.body.append(area); area.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch { ok = false; }
+  area.remove();
+  return ok;
+}
 document.querySelector("#copy").addEventListener("click", async () => {
   if (!output.textContent.trim()) { status.textContent = "कपी गर्ने केही छैन — पहिले केही टाइप गर्नुहोस्।"; return; }
+  status.textContent = (await writeClipboard(output.textContent)) ? "कपी भयो!" : "कपी गर्न सकिएन — output छानेर कपी गर्नुहोस्।";
+});
+async function pasteInput() {
   try {
-    await navigator.clipboard.writeText(output.textContent);
-    status.textContent = "कपी भयो!";
+    const text = await navigator.clipboard.readText();
+    if (!text) { status.textContent = "क्लिपबोर्ड खाली छ"; return; }
+    const start = source.selectionStart ?? source.value.length, end = source.selectionEnd ?? start;
+    source.setRangeText(text, start, end, "end");
+    source.dispatchEvent(new Event("input", { bubbles: true }));
+    source.focus();
+    status.textContent = "टाँसियो";
   } catch {
-    status.textContent = "कपी गर्न सकिएन — output छानेर कपी गर्नुहोस्।";
+    source.focus();
+    status.textContent = "यो ठाउँमा सिधै टाँस्न अनुमति छैन — Ctrl/⌘ + V प्रयोग गर्नुहोस्।";
   }
+}
+document.querySelector("#paste").addEventListener("click", pasteInput);
+document.addEventListener("keydown", (event) => {
+  if (event.key.toLowerCase() === "v" && event.shiftKey && (event.ctrlKey || event.metaKey)) { event.preventDefault(); pasteInput(); }
+  else if (event.key === "Escape" && suggestions.classList.contains("visible")) closeSuggestions();
 });
 document.querySelector("#save-txt").addEventListener("click", () => {
   const text = output.textContent;
